@@ -1,0 +1,33 @@
+name: Unzip assets
+on:
+  push:
+    paths: ['.github/workflows/unzip-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download assets-2205 --pattern assets.zip --dir /tmp/dl
+          mkdir -p /tmp/extract
+          unzip -q /tmp/dl/assets.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 2 -print | head -100
+          SRC=/tmp/extract
+          if [ ! -d "$SRC/assets" ]; then
+            for d in "$SRC"/*/; do if [ -d "${d}assets" ]; then SRC="${d%/}"; break; fi; done
+          fi
+          rm -rf assets
+          if [ -d "$SRC/assets" ]; then mv "$SRC/assets" assets; else mkdir assets; cp -a "$SRC"/. assets/; rm -f assets/robots.txt assets/sitemap.xml assets/index.html; fi
+          for f in robots.txt sitemap.xml; do if [ -f "$SRC/$f" ]; then cp "$SRC/$f" "$f"; fi; done
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Update assets, robots.txt and sitemap.xml from assets.zip"
+          git push
+          gh release delete assets-2205 --yes --cleanup-tag || true
