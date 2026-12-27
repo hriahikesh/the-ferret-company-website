@@ -1,0 +1,21 @@
+name: Cleanup extracted
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp -f extracted/robots.txt robots.txt
+          cp -f extracted/sitemap.xml sitemap.xml
+          rm -rf extracted .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'Move robots and sitemap to root, remove extracted'
+          git push
