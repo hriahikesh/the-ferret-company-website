@@ -1,0 +1,8 @@
+# THE FERRET COMPANY — preview store
+# Deploy note: copy this file to the site root as /robots.txt and
+# replace the Sitemap line below with the absolute sitemap URL
+# once the final domain is live.
+User-agent: *
+Allow: /
+
+Sitemap: sitemap.xml

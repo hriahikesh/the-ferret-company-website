@@ -1,7 +1,9 @@
 /* THE FERRET COMPANY — site script (consolidated from index.html, order preserved) */
 /* Product photos live in assets/ next to this file — upload both together */
 var IMG={};
-["tee-abstract-face-beige","tee-abstract-face-maroon","tee-abstract-face-olive","tee-abstract-face-sage","tee-abstract-face-white","tee-abstract-face","tee-alpine-travel-beige","tee-alpine-travel-maroon","tee-alpine-travel-olive","tee-alpine-travel-sage","tee-alpine-travel-white","tee-alpine-travel","tee-cat-detail-beige","tee-cat-detail-maroon","tee-cat-detail-olive","tee-cat-detail-sage","tee-cat-detail-white","tee-cat-detail","tee-cat-sidecar-beige","tee-cat-sidecar-maroon","tee-cat-sidecar-olive","tee-cat-sidecar-sage","tee-cat-sidecar-white","tee-cat-sidecar","tee-front-beige","tee-front-maroon","tee-front-olive","tee-front-sage","tee-front-white","tee-front","tee-geometric-tiger-beige","tee-geometric-tiger-maroon","tee-geometric-tiger-olive","tee-geometric-tiger-sage","tee-geometric-tiger-white","tee-geometric-tiger","tee-geometry-astronaut-beige","tee-geometry-astronaut-maroon","tee-geometry-astronaut-olive","tee-geometry-astronaut-sage","tee-geometry-astronaut-white","tee-geometry-astronaut","tee-geometry-butterfly-beige","tee-geometry-butterfly-maroon","tee-geometry-butterfly-olive","tee-geometry-butterfly-sage","tee-geometry-butterfly-white","tee-geometry-butterfly","tee-geometry-meditation-beige","tee-geometry-meditation-maroon","tee-geometry-meditation-olive","tee-geometry-meditation-sage","tee-geometry-meditation-white","tee-geometry-meditation","tee-geometry-owl-beige","tee-geometry-owl-maroon","tee-geometry-owl-olive","tee-geometry-owl-sage","tee-geometry-owl-white","tee-geometry-owl","tee-geometry-ribcage-beige","tee-geometry-ribcage-maroon","tee-geometry-ribcage-olive","tee-geometry-ribcage-sage","tee-geometry-ribcage-white","tee-geometry-ribcage","tee-geometry-snake-beige","tee-geometry-snake-maroon","tee-geometry-snake-olive","tee-geometry-snake-sage","tee-geometry-snake-white","tee-geometry-snake","tee-geometry-temple-beige","tee-geometry-temple-maroon","tee-geometry-temple-olive","tee-geometry-temple-sage","tee-geometry-temple-white","tee-geometry-temple","tee-geometry-tiger-beige","tee-geometry-tiger-maroon","tee-geometry-tiger-olive","tee-geometry-tiger-sage","tee-geometry-tiger-white","tee-geometry-tiger","tee-geometry-wave-beige","tee-geometry-wave-maroon","tee-geometry-wave-olive","tee-geometry-wave-sage","tee-geometry-wave-white","tee-geometry-wave","tee-moon-phases-beige","tee-moon-phases-maroon","tee-moon-phases-olive","tee-moon-phases-sage","tee-moon-phases-white","tee-moon-phases","tee-pet-biker-beige","tee-pet-biker-maroon","tee-pet-biker-olive","tee-pet-biker-sage","tee-pet-biker-white","tee-pet-biker","tee-retro-sunset-wave-beige","tee-retro-sunset-wave-maroon","tee-retro-sunset-wave-olive","tee-retro-sunset-wave-sage","tee-retro-sunset-wave-white","tee-retro-sunset-wave","tee-sacred-geometry-colour-beige","tee-sacred-geometry-colour-maroon","tee-sacred-geometry-colour-olive","tee-sacred-geometry-colour-sage","tee-sacred-geometry-colour-white","tee-sacred-geometry-colour","tee-samurai-ink-beige","tee-samurai-ink-maroon","tee-samurai-ink-olive","tee-samurai-ink-sage","tee-samurai-ink-white","tee-samurai-ink","tee-samurai-sample-beige","tee-samurai-sample-maroon","tee-samurai-sample-olive","tee-samurai-sample-sage","tee-samurai-sample-white","tee-samurai-sample","tee-vintage-film-tokyo-beige","tee-vintage-film-tokyo-maroon","tee-vintage-film-tokyo-olive","tee-vintage-film-tokyo-sage","tee-vintage-film-tokyo-white","tee-vintage-film-tokyo","hero-samurai-sample","hero-samurai-sample-white","hero-samurai-sample-beige","hero-samurai-sample-olive","hero-samurai-sample-maroon","hero-samurai-sample-sage","hero-geometric-tiger","hero-geometric-tiger-white","hero-geometric-tiger-beige","hero-geometric-tiger-olive","hero-geometric-tiger-maroon","hero-geometric-tiger-sage","hero-moon-phases","hero-moon-phases-white","hero-moon-phases-beige","hero-moon-phases-olive","hero-moon-phases-maroon","hero-moon-phases-sage","hero-cat-sidecar","hero-cat-sidecar-white","hero-cat-sidecar-beige","hero-cat-sidecar-olive","hero-cat-sidecar-maroon","hero-cat-sidecar-sage","sacred-geometry-colour","vintage-film-tokyo","samurai-ink","geometric-tiger","retro-sunset-wave","moon-phases","abstract-face","alpine-travel","pet-biker","geometry-meditation","geometry-tiger","geometry-owl","geometry-astronaut","geometry-wave","geometry-ribcage","geometry-butterfly","geometry-temple","geometry-snake","samurai-artwork","cat-sidecar"].forEach(function(k){IMG[k]="assets/"+k+".webp?v=35";});
+function regImg(k){IMG[k]="assets/"+k+".webp?v=36";}
+["tee-front","tee-front-white","tee-front-beige","tee-front-olive",
+ "tee-front-maroon","tee-front-sage"].forEach(regImg);
 
 function icon(n){
   var p={
@@ -24,50 +26,41 @@ function icon(n){
     +'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[n]||"")+'</svg>';
 }
 
-/* Approved designs only — every photo shows the design on the tee */
+/* Fresh Drop 01 — twelve new designs, three boards, one palette:
+   rust, teal, gold and cream, with a small crescent hidden in each.
+   Every print is solid and opaque, so it reads clearly on all six colours. */
 var PRODUCTS=[
- {id:"sacred-geometry-colour",name:"Sacred Geometry Oversized Tee",cat:"sacred",
-  desc:"A meditating figure inside gold, rust and teal geometry. The design that started the whole collection."},
- {id:"vintage-film-tokyo",name:"Vintage Film Tokyo Oversized Tee",cat:"creative",
-  desc:"A candid street frame from Tokyo, 1997 — film borders, warm light, no posing."},
- {id:"samurai-ink",name:"Samurai Ink Oversized Tee",cat:"creative",
-  desc:"Hand-drawn anime ink, a lone swordsman under a brushed circle. Quiet, sharp, unmistakable."},
- {id:"geometric-tiger",name:"Geometric Tiger Oversized Tee",cat:"creative",
-  desc:"A tiger built from shards of rust, teal and gold. Wild, but make it geometry."},
- {id:"retro-sunset-wave",name:"Retro Sunset Wave Oversized Tee",cat:"creative",
-  desc:"An '82 sunset over a rolling wave, palms on the side. A postcard you can wear."},
- {id:"moon-phases",name:"Moon Phases Oversized Tee",cat:"creative",
-  desc:"The moon, phase by phase, down the centre of the back. The quietest design in the drop."},
- {id:"abstract-face",name:"Abstract Face Oversized Tee",cat:"creative",
-  desc:"Colour brushwork and dripping paint — a face that refuses to sit still."},
- {id:"alpine-travel",name:"Alpine Travel Oversized Tee",cat:"creative",
-  desc:"A vintage national-park poster: peaks, pines and one still lake. Est. 1972, explore more."},
- {id:"pet-biker",name:"Pet Biker Oversized Tee",cat:"creative",
-  desc:"Helmet on, paws on the handlebar. For riders whose favourite co-pilot has whiskers."},
- {id:"geometry-meditation",name:"Meditation Geometry Oversized Tee",cat:"sacred",
-  desc:"Fine-line meditation inside concentric sacred circles, chakras drawn down the spine."},
- {id:"geometry-tiger",name:"Tiger Geometry Oversized Tee",cat:"sacred",
-  desc:"A tiger's face mapped in compass lines and triangles — symmetry with teeth."},
- {id:"geometry-owl",name:"Owl Geometry Oversized Tee",cat:"sacred",
-  desc:"An owl under twin moons, leaves below, every feather measured in fine line."},
- {id:"geometry-astronaut",name:"Astronaut Geometry Oversized Tee",cat:"sacred",
-  desc:"An astronaut drifting through orbital geometry — planets, moons and one long tether."},
- {id:"geometry-wave",name:"Wave Geometry Oversized Tee",cat:"sacred",
-  desc:"A great wave drawn in contour lines under a rising sun. Calm, then not calm."},
- {id:"geometry-ribcage",name:"Ribcage Geometry Oversized Tee",cat:"sacred",
-  desc:"Ribs and spine inside a geometric frame — anatomy as architecture."},
- {id:"geometry-butterfly",name:"Butterfly Geometry Oversized Tee",cat:"sacred",
-  desc:"Wings full of eyes and constellations, perfectly mirrored down the middle."},
- {id:"geometry-temple",name:"Temple Geometry Oversized Tee",cat:"sacred",
-  desc:"A temple at sunrise, rays and steps drawn like a blueprint for devotion."},
- {id:"geometry-snake",name:"Snake Geometry Oversized Tee",cat:"sacred",
-  desc:"A serpent coiled through circles and a crescent moon — old symbol, fine lines."},
- {id:"samurai-sample",name:"Samurai Full-Back Oversized Tee",cat:"sample",badge:"Sample piece",
-  desc:"Our first sample: the samurai at full-back size, edge to edge with no box around the art."},
- {id:"cat-sidecar",name:"Cat Sidecar Chest-Print Tee",cat:"sample",badge:"Sample piece",
-  desc:"Goggles on, scarf flying — the cat rides in the sidecar as a small chest print, with the tail mark on the other side."}
+ {id:"ronin-moon",name:"Ronin Moon Oversized Tee",cat:"ink",
+  desc:"A lone ronin under a gold moon, rust scarf in the wind, maple leaves falling. Ink, ember and quiet resolve."},
+ {id:"shard-tiger",name:"Shard Tiger Oversized Tee",cat:"pop",
+  desc:"A tiger face built from shards of rust, teal and gold. It does the staring, so you don't have to."},
+ {id:"chakra-mandala",name:"Chakra Mandala Oversized Tee",cat:"sacred",
+  desc:"A meditating figure inside gold and teal mandala rings, seven chakras lit down the spine."},
+ {id:"koi-wave",name:"Koi Wave Oversized Tee",cat:"ink",
+  desc:"Two koi — one ember, one teal — circling inside a curling wave. Balance, but make it splash."},
+ {id:"ferret-burrow",name:"Ferret Burrow Oversized Tee",cat:"pop",badge:"House favourite",
+  desc:"The ferret himself, scarf on, popping out of the burrow among wildflowers. Obviously."},
+ {id:"owl-mandala",name:"Owl Mandala Oversized Tee",cat:"sacred",
+  desc:"Wings wide under twin moons — an owl built from mandalas, leaves and starlight."},
+ {id:"kitsune",name:"Kitsune Oversized Tee",cat:"ink",
+  desc:"The nine-tailed fox spirit among sakura and moonlight, tails like painted fire."},
+ {id:"sunset-wave",name:"Sunset Wave Oversized Tee",cat:"pop",
+  desc:"A striped '82 sunset over teal waves and palms — a postcard that goes everywhere with you."},
+ {id:"serpent-moon",name:"Serpent Moon Oversized Tee",cat:"sacred",
+  desc:"A teal serpent coiled around a gold crescent, flowers and sacred circles in orbit."},
+ {id:"cat-biker",name:"Cat Biker Oversized Tee",cat:"ink",
+  desc:"Helmet on, goggles down, scarf flying. The cat rides; the road behaves."},
+ {id:"celestial-moth",name:"Celestial Moth Oversized Tee",cat:"sacred",
+  desc:"Wings full of eyes and constellations, perfectly mirrored. Night, drawn in geometry."},
+ {id:"astronaut-orbit",name:"Astronaut Orbit Oversized Tee",cat:"pop",
+  desc:"Floating past rust planets and gold orbits, tether curling like a tail. Space, ferret-approved."}
 ];
-var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",sample:"Sample Pieces"};
+PRODUCTS.forEach(function(p){
+  ["","-white","-beige","-olive","-maroon","-sage"].forEach(function(s){
+    regImg("tee-"+p.id+s);});
+  regImg("art-"+p.id);
+});
+var CATS={all:"All Oversized Tees",ink:"Ink & Story",sacred:"Sacred Geometry",pop:"Colour Pop"};
 var PRICE=1099, SIZES=["S","M","L","XL","XXL"];
 var COLOURS=[
  {name:"Black",hex:"#232323"},{name:"White",hex:"#ffffff"},
@@ -75,9 +68,8 @@ var COLOURS=[
  {name:"Maroon",hex:"#6e2434"},{name:"Sage",hex:"#a9bfa8"}
 ];
 /* cards open in a mix of colours, not a wall of black */
-/* fine white-line designs open on dark tees so the original artwork reads as drawn */
-var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Black","Maroon","Sage",
- "Black","Olive","Black","Maroon","Black","Maroon","Olive","Black","Olive","Maroon","Maroon","Black"];
+var DEFAULT_COLOURS=["Maroon","Black","Olive","White","Sage","Maroon",
+ "Black","Beige","Olive","White","Black","Maroon"];
 function defaultColour(p){var i=PRODUCTS.indexOf(p);
   return DEFAULT_COLOURS[((i%DEFAULT_COLOURS.length)+DEFAULT_COLOURS.length)%DEFAULT_COLOURS.length];}
 function cardColourOf(p){return cardColour[p.id]||state.fColour||defaultColour(p);}
@@ -121,12 +113,9 @@ function variantImg(base,colour){
 }
 PRODUCTS.forEach(function(p){p.img=productImg(p,defaultColour(p));});
 function productImg(p,colour){return variantImg("tee-"+p.id,colour);}
-/* hero uses the same ghost-mannequin photos, whole garment in frame,
-   light cream background — no model, both sleeves clear, no halo */
-function heroImg(p,colour){return variantImg("hero-"+p.id,colour);}
-function preloadHeroColours(id){
-  COLOURS.forEach(function(c){var i=new Image();i.src=variantImg("hero-"+id,c.name);});
-}
+/* hero uses the same tee photos, whole garment in frame */
+function heroImg(p,colour){return productImg(p,colour);}
+function preloadHeroColours(id){preloadColours("tee-"+id);}
 function preloadColours(base){
   if(preloaded[base])return; preloaded[base]=true;
   COLOURS.forEach(function(c){var i=new Image();i.src=variantImg(base,c.name);});
@@ -138,10 +127,8 @@ function esc(t){return String(t).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function shortName(p){return p.name.replace(" Oversized Tee","").replace(" Chest-Print Tee","");}
 function altText(p,colour){
-  colour=(colour||"Black").toLowerCase();
-  return p.id==="cat-sidecar"
-    ? p.name+" — small chest print on a "+colour+" oversized T-shirt, front view"
-    : p.name+" — full-back print on a "+colour+" oversized T-shirt";
+  return p.name+" — big back print on a "+(colour||"Black").toLowerCase()
+    +" oversized T-shirt";
 }
 function priceRow(p,colour){
   return '<div class="price-row"><p class="price">'+money(PRICE)+'</p>'
@@ -193,12 +180,12 @@ function secHead(kicker,title,sub,linkHref,linkText){
 }
 function tilesHTML(){
   var cols=[
-    {key:"creative",n:"8 designs",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
-     text:"Colour, film, ink — and one cat with a driving licence."},
-    {key:"sacred",n:"10 designs",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
-     text:"Fine lines, compasses and quiet cosmic energy."},
-    {key:"sample",n:"2 designs",img:IMG["tee-cat-sidecar-sage"],name:"Sample Pieces",
-     text:"First off the press — the two that started the burrow."}
+    {key:"ink",n:"4 designs",img:IMG["tee-ronin-moon-maroon"],name:"Ink & Story",
+     text:"Ronin, koi, a nine-tailed fox — and one cat with a driving licence."},
+    {key:"sacred",n:"4 designs",img:IMG["tee-owl-mandala-maroon"],name:"Sacred Geometry",
+     text:"Mandalas, moons and quiet cosmic energy, in full colour."},
+    {key:"pop",n:"4 designs",img:IMG["tee-ferret-burrow-sage"],name:"Colour Pop",
+     text:"A shard tiger, a sunset, an astronaut — and the ferret himself."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
@@ -208,40 +195,40 @@ function tilesHTML(){
   }).join("")+'</div>';
 }
 var ARTICLES=[
- {id:"fresh-drops",date:"December 2026",img:IMG["tee-sacred-geometry-colour"],
+ {id:"fresh-drops",date:"December 2026",img:IMG["tee-chakra-mandala-olive"],
   title:"Fresh T-Shirt Drops Every Month: What's New at T.F.Co",
   excerpt:"New ideas. New graphics. New T-shirts. Every month. Fashion moves fast — we decided to move with it, one board at a time.",
-  body:["Drop 01 is twenty designs across two boards: creative variety in colour, and sacred geometry in fine white line. It is a lot for a first drop, and that is the point — a ferret never sits in one corner.",
+  body:["Drop 01 is twelve fresh designs across three boards: Ink & Story, Sacred Geometry and Colour Pop. Different worlds, one palette — rust, teal, gold and cream — and a small crescent hidden in every single design.",
         "After launch, the plan is simple: a fresh board every month. Some months colour, some months line work, some months a theme nobody saw coming. Each design stays on the same heavyweight 240 GSM oversized tee, so your size never changes — only the art does.",
         "Join the burrow list in the footer and you will hear about each drop before it opens."]},
- {id:"why-we-wear-art",date:"December 2026",img:IMG["tee-geometry-meditation-sage"],
+ {id:"why-we-wear-art",date:"December 2026",img:IMG["tee-owl-mandala-maroon"],
   title:"Why We Wear Art on Our Backs",
   excerpt:"The front of the tee whispers. The back does the talking. On quiet logos, loud artwork, and why we put the story behind you.",
   body:["Most logos shout from the chest. Ours is a small tail curled into a C, sitting quietly on the left side. The artwork gets the back — big and centred inside the print area, with no box around it.",
-        "There is something honest about art you cannot see while wearing it. You chose it, you carry it, and it speaks to everyone walking behind you. Sacred geometry, samurai ink, a cat in a sidecar — the back is where the story lives.",
+        "There is something honest about art you cannot see while wearing it. You chose it, you carry it, and it speaks to everyone walking behind you. A ronin under a gold moon, an owl under twin crescents, a ferret in a burrow — the back is where the story lives.",
         "That is the whole idea of THE FERRET COMPANY: subtle in front, curious at the back."]},
- {id:"wash-test",date:"December 2026",img:IMG["tee-samurai-sample-maroon"],
+ {id:"wash-test",date:"December 2026",img:IMG["tee-ronin-moon-maroon"],
   title:"Before We Sell a Single Tee: The Wash Test",
-  excerpt:"A big print on a thin tee is a one-wash story. So the Samurai and Cat Sidecar samples get washed, worn and checked before Drop 01 opens.",
-  body:["Quality first is easy to say. The wash test is where we prove it. The Samurai full-back sample and the Cat Sidecar chest sample go through repeated washes, and we check three things: does the 240 GSM cotton hold its shape, does the print crack or fade, and does the oversized fall stay clean.",
+  excerpt:"A big print on a thin tee is a one-wash story. So the first samples get washed, worn and checked before Drop 01 opens.",
+  body:["Quality first is easy to say. The wash test is where we prove it. The first printed samples go through repeated washes, and we check three things: does the 240 GSM cotton hold its shape, does the print crack or fade, and does the oversized fall stay clean.",
         "If anything fails, the drop waits until it passes. We would rather launch late than sell a tee you stop wearing after two washes.",
         "When the samples pass, checkout opens and the burrow list hears first."]}
 ];
 ARTICLES[0].gallery=[
- ["tee-sacred-geometry-colour","Sacred Geometry — board one of Drop 01","Sacred Geometry full-back print on a black oversized T-shirt"],
- ["tee-geometric-tiger-maroon","Geometric Tiger — colour board","Geometric Tiger full-back print on a maroon oversized T-shirt"],
- ["tee-cat-sidecar-sage","Cat Sidecar — the small chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
- ["tee-geometry-owl-olive","Owl Geometry — fine line board","Owl Geometry full-back print on an olive oversized T-shirt"]];
+ ["tee-chakra-mandala-olive","Chakra Mandala — sacred geometry in colour","Chakra Mandala back print on an olive oversized T-shirt"],
+ ["tee-shard-tiger","Shard Tiger — the colour board","Shard Tiger back print on a black oversized T-shirt"],
+ ["tee-ferret-burrow-sage","Ferret Burrow — the house favourite","Ferret Burrow back print on a sage oversized T-shirt"],
+ ["tee-owl-mandala-maroon","Owl Mandala — twin moons","Owl Mandala back print on a maroon oversized T-shirt"]];
 ARTICLES[1].gallery=[
- ["tee-geometry-meditation-sage","Meditation Geometry — art on the back","Meditation Geometry full-back print on a sage oversized T-shirt"],
+ ["tee-owl-mandala-maroon","Owl Mandala — art on the back","Owl Mandala back print on a maroon oversized T-shirt"],
  ["tee-front-maroon","Front: small tail-C mark, left chest","Front of the maroon oversized T-shirt with the small tail-C chest mark"],
- ["tee-samurai-ink","Samurai Ink — quiet in front, story behind","Samurai Ink full-back print on a black oversized T-shirt"],
- ["tee-sacred-geometry-colour","Sacred Geometry — the design that started it","Sacred Geometry full-back print on a black oversized T-shirt"]];
+ ["tee-ronin-moon-maroon","Ronin Moon — quiet in front, story behind","Ronin Moon back print on a maroon oversized T-shirt"],
+ ["tee-chakra-mandala-olive","Chakra Mandala — geometry in colour","Chakra Mandala back print on an olive oversized T-shirt"]];
 ARTICLES[2].gallery=[
- ["tee-samurai-sample-maroon","Samurai sample — full-back, no box","Samurai full-back sample print on a maroon oversized T-shirt"],
- ["tee-cat-sidecar-sage","Cat Sidecar sample — chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
+ ["tee-ronin-moon-maroon","Ronin Moon — big back print, no box","Ronin Moon back print on a maroon oversized T-shirt"],
+ ["tee-cat-biker-white","Cat Biker — print checked wash after wash","Cat Biker back print on a white oversized T-shirt"],
  ["tee-front-olive","The tee itself — heavyweight cotton front","Front of the olive oversized T-shirt with the small tail-C chest mark"],
- ["tee-moon-phases","Moon Phases — print checked wash after wash","Moon Phases full-back print on a black oversized T-shirt"]];
+ ["tee-koi-wave-white","Koi Wave — solid colour on white","Koi Wave back print on a white oversized T-shirt"]];
 function articleCard(a){
   return '<a class="article" href="#/journal/'+a.id+'">'
     +'<img src="'+a.img+'" alt="" loading="lazy" decoding="async" width="1600" height="2000">'
@@ -277,7 +264,7 @@ function trustStrip(){
 
 function tickerHTML(){
   var words=["Curious by nature","Small tail, big back","240 GSM heavyweight",
-             "Drop 01 · 20 designs","₹1,099 flat","Made in India"];
+             "Drop 01 · 12 fresh designs","₹1,099 flat","Made in India"];
   var run=words.map(function(w){return '<span>'+w+'</span><i aria-hidden="true">✦</i>';}).join("");
   return '<div class="ticker" aria-hidden="true"><div class="ticker__track">'
     +'<div class="ticker__run">'+run+'</div><div class="ticker__run">'+run+'</div>'
@@ -285,21 +272,21 @@ function tickerHTML(){
 }
 function pageHome(){
   var heroSlides=[
-    {id:"samurai-sample",theme:"ink",tag:"Sample piece · Full-back",
-     cta:"Shop Samurai",head:'Samurai<br><span class="accent">Full-Back</span>',
-     sub:"Ink and ember across the whole back, edge to edge, no box around the art. The ferret approves. Quietly."},
-    {id:"geometric-tiger",theme:"rust",tag:"Creative Variety",
-     cta:"Shop Tiger",head:'Geometric<br><span class="outline">Tiger</span>',
+    {id:"ronin-moon",theme:"ink",tag:"Ink & Story",
+     cta:"Shop Ronin",head:'Ronin<br><span class="accent">Moon</span>',
+     sub:"A lone ronin under a gold moon, rust scarf in the wind. The ferret approves. Quietly."},
+    {id:"shard-tiger",theme:"rust",tag:"Colour Pop",
+     cta:"Shop Tiger",head:'Shard<br><span class="outline">Tiger</span>',
      sub:"A tiger built from shards of rust, teal and gold. It does the staring, so you don't have to."},
-    {id:"moon-phases",theme:"midnight",tag:"Creative Variety",
-     cta:"Shop Moon",head:'Moon<br><span class="accent">Phases</span>',
-     sub:"The moon, phase by phase, down the centre of the back — for night owls and other nocturnal creatures."},
-    {id:"cat-sidecar",theme:"cream",tag:"Sample piece · Chest print",
-     cta:"Shop Cat",head:'Cat<br><span class="accent">Sidecar</span>',
-     sub:"Goggles on, scarf flying. A cat, a sidecar, zero explanation — small on the chest, big on charm."}
+    {id:"owl-mandala",theme:"midnight",tag:"Sacred Geometry",
+     cta:"Shop Owl",head:'Owl<br><span class="accent">Mandala</span>',
+     sub:"Wings wide under twin moons — mandalas, leaves and starlight across the whole back."},
+    {id:"ferret-burrow",theme:"cream",tag:"House favourite",
+     cta:"Shop Ferret",head:'Ferret<br><span class="accent">Burrow</span>',
+     sub:"Scarf on, popping out of the burrow among wildflowers. The boss, on a tee."}
   ];
-  var newDrops=["samurai-sample","sacred-geometry-colour","geometric-tiger","cat-sidecar",
-                "geometry-meditation","vintage-film-tokyo","geometry-owl","retro-sunset-wave"].map(byId);
+  var newDrops=["ronin-moon","ferret-burrow","chakra-mandala","koi-wave",
+                "shard-tiger","owl-mandala","cat-biker","sunset-wave"].map(byId);
   return ''
   +'<section class="hero">'
   +'<div class="carousel hero-carousel" id="heroCarousel" tabindex="0" role="region" '
@@ -314,7 +301,7 @@ function pageHome(){
         +(i===0?'<h1 class="display">':'<h2 class="display">')+h.head+(i===0?'</h1>':'</h2>')
         +'<p class="hero-slide__sub">'+h.sub+'</p>'
         +'<div class="hero-slide__ctas"><a class="btn" href="#/product/'+prod.id+'">'+h.cta+'</a>'
-        +'<a class="btn btn--outline" href="#/shop">See all 20</a></div>'
+        +'<a class="btn btn--outline" href="#/shop">See all 12</a></div>'
         +'</div>'
         +'<div class="hero-slide__media"><img data-hero-img="'+prod.id+'" data-colour="Black" src="'
         +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1600" height="2000"'
@@ -341,7 +328,7 @@ function pageHome(){
   +'<section class="section section--soft"><div class="wrap">'
   + secHead("Fresh from the burrow","Eight to start with",
       "Tap a colour dot to see each tee in that colour. Fair warning: ferrets hoard.",
-      "#/shop","View all 20")
+      "#/shop","View all 12")
   +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
   +'</div></section>'
 
@@ -434,7 +421,7 @@ function safeDecode(t){try{return decodeURIComponent(t||"");}catch(e){return t||
 function pageSearch(q){
   q=q||"";
   var hits=searchHits(q);
-  var suggest=["samurai","tiger","geometry","cat","moon","wave"].map(function(w){
+  var suggest=["ronin","tiger","owl","ferret","koi","moon"].map(function(w){
     return '<a href="#/search/'+w+'">'+w+'</a>';}).join("");
   if(!q.trim()){
     return '<div class="wrap"><div class="empty-state"><h2>Search the drop</h2>'
@@ -445,7 +432,7 @@ function pageSearch(q){
     return '<div class="wrap"><div class="empty-state"><h2>No results for “'+esc(q)+'”</h2>'
       +'<p>No Drop 01 design matches that. Check the spelling, or try one of these:</p>'
       +'<div class="suggest">'+suggest+'</div>'
-      +'<p style="margin-top:24px"><a class="btn btn--outline" href="#/shop">See all 20 designs</a></p>'
+      +'<p style="margin-top:24px"><a class="btn btn--outline" href="#/shop">See all 12 designs</a></p>'
       +'</div></div>';
   }
   return '<div class="wrap"><div class="page-head"><p class="kicker">Search</p>'
@@ -456,14 +443,14 @@ function pageSearch(q){
 function pageNotFound(what){
   return '<div class="wrap"><div class="empty-state"><h2>Page not found</h2>'
     +'<p>'+esc(what||"That page does not exist.")+' The drop is still here though.</p>'
-    +'<p><a class="btn" href="#/shop">See all 20 designs</a> '
+    +'<p><a class="btn" href="#/shop">See all 12 designs</a> '
     +'<a class="btn btn--outline" href="#/home">Go home</a></p></div></div>';
 }
 var FAQ_ITEMS=[
- ["When does the store open?","After the Samurai and Cat Sidecar samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
+ ["When does the store open?","After the first printed samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
  ["What will a tee cost?","The Drop 01 preview price is ₹1,099 flat for every design, sizes S–XXL. The final price is confirmed when checkout opens."],
  ["What colours and sizes?","Black, white, beige, olive, maroon and sage, in S, M, L, XL and XXL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
- ["What is on the front?","Only the small tail-C mark on the wearer's left chest. The artwork is big and centred on the back, with no box around it. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
+ ["What is on the front?","Only the small tail-C mark on the wearer's left chest. Every design is big and centred on the back, solid colour with no box around it — and clear on every tee colour, white included."],
  ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has indicative measurements; the final chart is confirmed with the approved sample."],
  ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade. The wash test checks exactly this before we sell a single tee."],
  ["Shipping and delivery?","Shipping across India is planned from launch, with free shipping and cash on delivery intended — both confirmed at checkout when the store opens. Use the pincode checker on a product page for the planned delivery window."],
@@ -495,15 +482,15 @@ function pageCollections(){
     ["Caps","A small tail mark in rust and teal."],
     ["Tote bags","Everyday carry with gallery artwork."],
     ["Mugs","Morning chai with the ferret."],
-    ["Stickers","Laptops, bottles, diaries — packs of all twenty designs."],
+    ["Stickers","Laptops, bottles, diaries — packs of all twelve designs."],
     ["Pet gear","Bandanas and tiny tees for the real sidecar club."],
     ["Posters","The art from your back, framed on your wall."],
     ["Socks","Geometry and paw patterns, down to your feet."]];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Shop by collection</p><h1>Collections</h1>'
-  +'<p>Two boards, one story — colourful, different and connected. Plus the two sample pieces.</p></div>'
+  +'<p>Three boards, one story — colourful, different and connected by one palette.</p></div>'
   +'<section class="section section--tight"><nav class="collection-index" aria-label="Collections">'
-  +[["creative","Creative Variety","8 designs"],["sacred","Sacred Geometry","10 designs"],["sample","Sample Pieces","2 designs"]]
+  +[["ink","Ink & Story","4 designs"],["sacred","Sacred Geometry","4 designs"],["pop","Colour Pop","4 designs"]]
     .map(function(c){return '<a href="#/shop/'+c[0]+'"><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span aria-hidden="true">→</span></a>';}).join("")
   +'</nav></section>'
   +'<section class="section section--flush">'
@@ -519,12 +506,12 @@ function pageAbout(){
   +'<div class="page-head"><p class="kicker">Hello, we are</p><h1>About us</h1>'
   +'<p>A ferret never sits in one corner. Neither do we.</p></div>'
   +'<section class="section"><div class="split">'
-  +'<img src="'+IMG["tee-sacred-geometry-colour"]+'" alt="Sacred Geometry full-back print on a black oversized T-shirt">'
+  +'<img src="'+IMG["tee-chakra-mandala-olive"]+'" alt="Chakra Mandala back print on an olive oversized T-shirt">'
   +'<div class="rte"><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d)">THE FERRET COMPANY · T.F.Co</p>'
   +'<h2 class="display" style="font-size:clamp(36px,4.4vw,52px);margin:8px 0 16px">Every kind of art, one heavy tee</h2>'
-  +'<p>THE FERRET COMPANY is built on curiosity. One collection holds sacred geometry, a Tokyo film frame, '
-  +'samurai ink and a cat on a bike — because that is how taste actually works: every kind, all connected '
-  +'by one heavyweight tee and a small tail mark.</p>'
+    +'<p>THE FERRET COMPANY is built on curiosity. One drop holds a ronin, two koi, sacred geometry, '
+  +'a shard tiger and the ferret himself — because that is how taste actually works: every kind, all '
+  +'connected by one palette, one heavyweight tee and a small tail mark.</p>'
   +'<p>The brand whispers on the chest; the art speaks on the back. No giant logos — just the tail, '
   +'curled into a C.</p>'
   +'<p>Drop 01 opens after the sample passes its wash test. After that, fresh designs every month, '
@@ -550,7 +537,7 @@ function pageAbout(){
 
 function pageContact(){
   var faqs=[
-    ["When does the store open?","First the Samurai and Cat Sidecar samples arrive, then the wash test. If fabric and print both pass, checkout opens. Join the burrow list in the footer to hear first."],
+    ["When does the store open?","First the printed samples arrive, then the wash test. If fabric and print both pass, checkout opens. Join the burrow list in the footer to hear first."],
     ["What will it cost?","The Drop 01 preview price is "+money(PRICE)+" flat — 240 GSM heavyweight cotton, oversized fit, S–XXL. Free shipping and COD are planned at launch and confirmed at checkout."],
     ["Only T-shirts?","Tees first, then everything: hoodies, caps, totes, mugs, stickers, pet gear, posters and socks. See the Collections page."],
     ["Will there be more designs?","Yes — a fresh board every month after launch. If a style is on your mind, tell us in the form."],
@@ -585,19 +572,9 @@ function pageContact(){
 }
 
 function productViews(p){
-  var isCat=p.id==="cat-sidecar";
-  var defs=isCat?[
-    {key:"main",base:"tee-cat-sidecar",label:"Front",
-     caption:"Front — small chest print"},
-    {key:"detail",base:"tee-cat-detail",label:"Chest detail",crop:[1.3,"50% 42%"],
-     caption:"Chest detail — cat print + tail mark"},
-    {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"60% 36%"],
-     caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
-    {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
-     caption:"Fit — oversized drop shoulder, usual size"}
-  ]:[
+  var defs=[
     {key:"main",base:"tee-"+p.id,label:"Back",
-     caption:"Back — full artwork, centred, no box"},
+     caption:"Back — big solid artwork, centred, no box"},
     {key:"second",base:"tee-front",label:"Front",
      caption:"Front — small tail-C, left chest"},
     {key:"detail",base:"tee-"+p.id,label:"Artwork",
@@ -612,8 +589,7 @@ function productViews(p){
       : v.key==="main" ? altText(p,state.colour)
       : v.key==="fabric" ? "Close-up of the "+state.colour.toLowerCase()+" 240 GSM cotton fabric and hem"
       : v.key==="fit" ? "Front of the "+state.colour.toLowerCase()+" oversized tee showing the drop-shoulder fit"
-      : (isCat ? "Close-up of the Cat Sidecar chest print and tail mark on a "+state.colour.toLowerCase()+" tee"
-               : "Front of the "+state.colour.toLowerCase()+" tee with the small tail-C chest mark");
+      : "Front of the "+state.colour.toLowerCase()+" tee with the small tail-C chest mark";
   });
   return defs;
 }
@@ -622,7 +598,6 @@ function pageProduct(id){
   var related=PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat===p.cat;}).slice(0,4);
   if(related.length<4)PRODUCTS.forEach(function(x){
     if(related.length<4&&x.id!==p.id&&related.indexOf(x)===-1)related.push(x);});
-  var isCat=p.id==="cat-sidecar";
   var views=productViews(p);
   var wished=!!wishEntry(p.id);
   return '<div class="wrap">'
@@ -631,7 +606,7 @@ function pageProduct(id){
   +'<a href="#/shop">Oversized Tees</a> / <a href="#/shop/'+p.cat+'">'+CATS[p.cat]+'</a> / '+shortName(p)+'</nav>'
   +'<div class="product">'
   +'<div class="product__media">'
-  +'<div class="carousel product-carousel'+(p.id==="moon-phases"?" is-moon":"")+'" id="productCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Product photos — swipe, tap arrows, or use arrow keys. Tap a photo to zoom.">'
+  +'<div class="carousel product-carousel" id="productCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Product photos — swipe, tap arrows, or use arrow keys. Tap a photo to zoom.">'
   +'<div class="carousel__track">'
   + views.map(function(v){
       return '<div class="carousel__slide view-'+v.key+'">'
@@ -642,16 +617,16 @@ function pageProduct(id){
   +'<span class="view-caption" id="viewCaption">'+views[0].caption+'</span>'
   +'<span class="zoom-hint">Swipe · tap to zoom</span></div>'
   + carouselDots(views.length)
-  +'<div class="thumbs'+(p.id==="moon-phases"?" is-moon":"")+'">'
+  +'<div class="thumbs">'
   + views.map(function(v){
       return '<button class="thumb'+(v.key==="main"?" on":"")+'" data-view="'+v.key+'" aria-pressed="'+(v.key==="main")+'">'
         +'<span class="thumb__img view-'+v.key+'"><img data-thumb-img="'+v.key+'" src="'+variantImg(v.base,state.colour)+'" alt="" decoding="async"></span>'
         +'<span class="thumb__label">'+v.label+'</span></button>';
     }).join("")
   +'</div>'
-  +'<p class="colour-note" style="margin-top:12px">Ghost-mannequin photos in every colour show the placement — the final print is checked on the physical sample before launch. '
-  +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right. '
-         :'Front carries only the small tail-C on the left chest; the art is centred on the back. ')
+  +'<p class="colour-note" style="margin-top:12px">Photos in every colour show the placement — '
+  +'the final print is checked on the physical sample before launch. '
+  +'Front carries only the small tail-C on the left chest; the art is big and centred on the back. '
   +'On-body photos come with the sample shoot before launch.</p>'
   +'</div>'
   +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
@@ -696,9 +671,9 @@ function pageProduct(id){
   +'and will be confirmed at checkout. Nothing is charged or shipped during this preview.</p></div>'
   +'<div class="accordion">'
   +'<details open><summary>Product details</summary><p>240 GSM heavyweight cotton, oversized drop-shoulder fit, boxy body, wide sleeves. '
-  +(isCat
-    ? 'Cat Sidecar printed small on the wearer\'s left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
-    : 'Only the small tail-C mark on the wearer\'s left chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
+  +'Only the small tail-C mark on the wearer\'s left chest. Big solid artwork centred on the back, '
+  +'with no visible box around it and the same clear colours on every tee, white included. '
+  +'Same placement in all six colours, sizes S–XXL.'
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
   +'Do not bleach. Do not iron directly on the print. Dry in shade. The sample wash test checks shape, print cracking and fade before launch.</p></details>'
@@ -787,9 +762,9 @@ function renderHeaderIcons(){
 }
 var CATNAV=[
   ["#/shop","All Tees","shop"],
-  ["#/shop/creative","Creative Variety","creative"],
+  ["#/shop/ink","Ink & Story","ink"],
   ["#/shop/sacred","Sacred Geometry","sacred"],
-  ["#/shop/sample","Sample Pieces","sample"],
+  ["#/shop/pop","Colour Pop","pop"],
   ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ];
 document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
@@ -797,8 +772,8 @@ document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
 }).join("");
 document.getElementById("drawerNav").innerHTML=[
   ["#/home","Home",""],["#/shop","All Tees","shop"],
-  ["#/shop/creative","Creative Variety","creative"],["#/shop/sacred","Sacred Geometry","sacred"],
-  ["#/shop/sample","Sample Pieces","sample"],
+  ["#/shop/ink","Ink & Story","ink"],["#/shop/sacred","Sacred Geometry","sacred"],
+  ["#/shop/pop","Colour Pop","pop"],
   ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ].map(function(n){
   return '<a href="'+n[0]+'" data-nav="'+n[2]+'">'+n[1]+'<span aria-hidden="true">→</span></a>';
@@ -818,14 +793,14 @@ function buildSearch(boxId,inputId){
   var box=document.getElementById(boxId);
   box.innerHTML=icon("search")
     +'<input id="'+inputId+'" type="search" autocomplete="off" '
-    +'placeholder="Search samurai, tiger, geometry, cat…" aria-label="Search products">'
+    +'placeholder="Search ronin, tiger, owl, ferret…" aria-label="Search products">'
     +'<div class="search-results" id="'+inputId+'Results"></div>';
   var input=document.getElementById(inputId), results=document.getElementById(inputId+"Results");
   function render(){
     var q=input.value.trim();
     if(!q){
       results.innerHTML='<p class="search-empty">Try a design:</p><div class="suggest" style="justify-content:flex-start;padding:0 8px 8px">'
-        +["samurai","tiger","geometry","cat","moon"].map(function(w){
+        +["ronin","tiger","owl","ferret","koi"].map(function(w){
             return '<a href="#/search/'+w+'">'+w+'</a>';}).join("")+'</div>';
       results.classList.add("show"); return;
     }
@@ -834,7 +809,7 @@ function buildSearch(boxId,inputId){
       return '<a class="search-hit" href="#/product/'+p.id+'"><img src="'+p.img+'" alt="">'
         +'<span><b>'+p.name+'</b><span>'+money(PRICE)+' · '+CATS[p.cat]+'</span></span></a>';
     }).join("")+(hits.length>6?'<a class="search-all" href="#/search/'+encodeURIComponent(q)+'">See all '+hits.length+' results</a>':"")
-     :'<p class="search-empty">No designs match “'+esc(q)+'”. Try “samurai”, “tiger” or “geometry”.</p>';
+     :'<p class="search-empty">No designs match “'+esc(q)+'”. Try “ronin”, “tiger” or “owl”.</p>';
     results.classList.add("show");
   }
   input.addEventListener("input",function(){
@@ -1372,7 +1347,7 @@ function bindPage(){
       var pp=currentProduct(); if(!pp)return;
       var c=b.getAttribute("data-colour"), im=new Image();
       im.src=productImg(pp,c);
-      var im2=new Image(); im2.src=variantImg(pp.id==="cat-sidecar"?"tee-cat-sidecar":"tee-front",c);
+      var im2=new Image(); im2.src=variantImg("tee-front",c);
     });
   });
   app.querySelectorAll("[data-qty]").forEach(function(b){
@@ -1558,7 +1533,7 @@ function toggleWish(id){
 }
 
 function drawerSuggestions(){
-  var picks=["samurai-sample","sacred-geometry-colour","cat-sidecar","geometric-tiger","geometry-owl"].map(byId);
+  var picks=["ronin-moon","ferret-burrow","chakra-mandala","shard-tiger","owl-mandala"].map(byId);
   return '<div class="drawer-suggest"><h3>Start with these</h3>'
     +picks.map(function(p){
       var c=defaultColour(p);
