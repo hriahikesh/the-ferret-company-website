@@ -1,0 +1,33 @@
+name: Update assets
+on:
+  push:
+    paths:
+      - '.github/workflows/update-assets.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download assets-20261228-0134 --pattern assets.zip --dir /tmp/assets-release
+          rm -rf assets
+          mkdir -p /tmp/assets-extract
+          unzip -q /tmp/assets-release/assets.zip -d /tmp/assets-extract
+          if [ -d /tmp/assets-extract/assets ]; then
+            mv /tmp/assets-extract/assets assets
+          else
+            mkdir assets
+            cp -a /tmp/assets-extract/. assets/
+          fi
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace assets"
+          git push
+          gh release delete assets-20261228-0134 --yes --cleanup-tag
