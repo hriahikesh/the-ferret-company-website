@@ -1,0 +1,32 @@
+name: Update website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-website.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index and assets
+        run: |
+          set -e
+          mv -f the-ferret-company-website.html index.html
+          rm -rf /tmp/assets-extract assets
+          mkdir -p /tmp/assets-extract assets
+          unzip -q -o assets.zip -d /tmp/assets-extract
+          rm -rf /tmp/assets-extract/__MACOSX
+          if [ -d /tmp/assets-extract/assets ]; then
+            cp -a /tmp/assets-extract/assets/. assets/
+          else
+            cp -a /tmp/assets-extract/. assets/
+          fi
+          rm -f assets.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update website index and assets" || exit 0
+          git push
