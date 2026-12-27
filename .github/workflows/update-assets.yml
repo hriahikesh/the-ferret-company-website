@@ -1,0 +1,28 @@
+name: Update assets
+on:
+  push:
+    paths:
+      - '.github/workflows/update-assets.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets from release zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download assets-20261228b --pattern assets.zip --dir /tmp
+          rm -rf assets extracted
+          mkdir extracted
+          unzip -q /tmp/assets.zip -d extracted
+          if [ -d extracted/assets ]; then mv extracted/assets assets; else mv extracted assets; fi
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'Update assets from assets.zip'
+          git push
+          gh release delete assets-20261228b --yes --cleanup-tag
