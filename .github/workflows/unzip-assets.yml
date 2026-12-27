@@ -1,0 +1,32 @@
+name: Unzip assets
+on:
+  push:
+    paths:
+      - '.github/workflows/unzip-assets.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unzip assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download assets-2356 --pattern assets.zip --dir /tmp/dl
+          ls -lh /tmp/dl
+          rm -rf assets_tmp assets
+          mkdir assets_tmp
+          unzip -q /tmp/dl/assets.zip -d assets_tmp
+          ls -R assets_tmp | head -100
+          if [ -d assets_tmp/assets ]; then cp -R assets_tmp/assets assets; else mkdir assets; cp -R assets_tmp/. assets/; fi
+          if [ -f assets_tmp/robots.txt ]; then cp assets_tmp/robots.txt robots.txt; fi
+          if [ -f assets_tmp/sitemap.xml ]; then cp assets_tmp/sitemap.xml sitemap.xml; fi
+          rm -rf assets_tmp .github
+          gh release delete assets-2356 --yes --cleanup-tag || true
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update assets from assets.zip" && git push; fi
