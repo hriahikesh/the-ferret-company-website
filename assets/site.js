@@ -1,7 +1,7 @@
 /* THE FERRET COMPANY — site script (consolidated from index.html, order preserved) */
 /* Product photos live in assets/ next to this file — upload both together */
 var IMG={};
-["tee-abstract-face-beige","tee-abstract-face-maroon","tee-abstract-face-olive","tee-abstract-face-sage","tee-abstract-face-white","tee-abstract-face","tee-alpine-travel-beige","tee-alpine-travel-maroon","tee-alpine-travel-olive","tee-alpine-travel-sage","tee-alpine-travel-white","tee-alpine-travel","tee-cat-detail-beige","tee-cat-detail-maroon","tee-cat-detail-olive","tee-cat-detail-sage","tee-cat-detail-white","tee-cat-detail","tee-cat-sidecar-beige","tee-cat-sidecar-maroon","tee-cat-sidecar-olive","tee-cat-sidecar-sage","tee-cat-sidecar-white","tee-cat-sidecar","tee-front-beige","tee-front-maroon","tee-front-olive","tee-front-sage","tee-front-white","tee-front","tee-geometric-tiger-beige","tee-geometric-tiger-maroon","tee-geometric-tiger-olive","tee-geometric-tiger-sage","tee-geometric-tiger-white","tee-geometric-tiger","tee-geometry-astronaut-beige","tee-geometry-astronaut-maroon","tee-geometry-astronaut-olive","tee-geometry-astronaut-sage","tee-geometry-astronaut-white","tee-geometry-astronaut","tee-geometry-butterfly-beige","tee-geometry-butterfly-maroon","tee-geometry-butterfly-olive","tee-geometry-butterfly-sage","tee-geometry-butterfly-white","tee-geometry-butterfly","tee-geometry-meditation-beige","tee-geometry-meditation-maroon","tee-geometry-meditation-olive","tee-geometry-meditation-sage","tee-geometry-meditation-white","tee-geometry-meditation","tee-geometry-owl-beige","tee-geometry-owl-maroon","tee-geometry-owl-olive","tee-geometry-owl-sage","tee-geometry-owl-white","tee-geometry-owl","tee-geometry-ribcage-beige","tee-geometry-ribcage-maroon","tee-geometry-ribcage-olive","tee-geometry-ribcage-sage","tee-geometry-ribcage-white","tee-geometry-ribcage","tee-geometry-snake-beige","tee-geometry-snake-maroon","tee-geometry-snake-olive","tee-geometry-snake-sage","tee-geometry-snake-white","tee-geometry-snake","tee-geometry-temple-beige","tee-geometry-temple-maroon","tee-geometry-temple-olive","tee-geometry-temple-sage","tee-geometry-temple-white","tee-geometry-temple","tee-geometry-tiger-beige","tee-geometry-tiger-maroon","tee-geometry-tiger-olive","tee-geometry-tiger-sage","tee-geometry-tiger-white","tee-geometry-tiger","tee-geometry-wave-beige","tee-geometry-wave-maroon","tee-geometry-wave-olive","tee-geometry-wave-sage","tee-geometry-wave-white","tee-geometry-wave","tee-moon-phases-beige","tee-moon-phases-maroon","tee-moon-phases-olive","tee-moon-phases-sage","tee-moon-phases-white","tee-moon-phases","tee-pet-biker-beige","tee-pet-biker-maroon","tee-pet-biker-olive","tee-pet-biker-sage","tee-pet-biker-white","tee-pet-biker","tee-retro-sunset-wave-beige","tee-retro-sunset-wave-maroon","tee-retro-sunset-wave-olive","tee-retro-sunset-wave-sage","tee-retro-sunset-wave-white","tee-retro-sunset-wave","tee-sacred-geometry-colour-beige","tee-sacred-geometry-colour-maroon","tee-sacred-geometry-colour-olive","tee-sacred-geometry-colour-sage","tee-sacred-geometry-colour-white","tee-sacred-geometry-colour","tee-samurai-ink-beige","tee-samurai-ink-maroon","tee-samurai-ink-olive","tee-samurai-ink-sage","tee-samurai-ink-white","tee-samurai-ink","tee-samurai-sample-beige","tee-samurai-sample-maroon","tee-samurai-sample-olive","tee-samurai-sample-sage","tee-samurai-sample-white","tee-samurai-sample","tee-vintage-film-tokyo-beige","tee-vintage-film-tokyo-maroon","tee-vintage-film-tokyo-olive","tee-vintage-film-tokyo-sage","tee-vintage-film-tokyo-white","tee-vintage-film-tokyo","hero-samurai-sample","hero-samurai-sample-white","hero-samurai-sample-beige","hero-samurai-sample-olive","hero-samurai-sample-maroon","hero-samurai-sample-sage","hero-geometric-tiger","hero-geometric-tiger-white","hero-geometric-tiger-beige","hero-geometric-tiger-olive","hero-geometric-tiger-maroon","hero-geometric-tiger-sage","hero-moon-phases","hero-moon-phases-white","hero-moon-phases-beige","hero-moon-phases-olive","hero-moon-phases-maroon","hero-moon-phases-sage","hero-cat-sidecar","hero-cat-sidecar-white","hero-cat-sidecar-beige","hero-cat-sidecar-olive","hero-cat-sidecar-maroon","hero-cat-sidecar-sage","sacred-geometry-colour","vintage-film-tokyo","samurai-ink","geometric-tiger","retro-sunset-wave","moon-phases","abstract-face","alpine-travel","pet-biker","geometry-meditation","geometry-tiger","geometry-owl","geometry-astronaut","geometry-wave","geometry-ribcage","geometry-butterfly","geometry-temple","geometry-snake","samurai-artwork","cat-sidecar"].forEach(function(k){IMG[k]="assets/"+k+".webp?v=37";});
+["tee-abstract-face-beige","tee-abstract-face-maroon","tee-abstract-face-olive","tee-abstract-face-sage","tee-abstract-face-white","tee-abstract-face","tee-alpine-travel-beige","tee-alpine-travel-maroon","tee-alpine-travel-olive","tee-alpine-travel-sage","tee-alpine-travel-white","tee-alpine-travel","tee-cat-detail-beige","tee-cat-detail-maroon","tee-cat-detail-olive","tee-cat-detail-sage","tee-cat-detail-white","tee-cat-detail","tee-cat-sidecar-beige","tee-cat-sidecar-maroon","tee-cat-sidecar-olive","tee-cat-sidecar-sage","tee-cat-sidecar-white","tee-cat-sidecar","tee-front-beige","tee-front-maroon","tee-front-olive","tee-front-sage","tee-front-white","tee-front","tee-geometric-tiger-beige","tee-geometric-tiger-maroon","tee-geometric-tiger-olive","tee-geometric-tiger-sage","tee-geometric-tiger-white","tee-geometric-tiger","tee-geometry-astronaut-beige","tee-geometry-astronaut-maroon","tee-geometry-astronaut-olive","tee-geometry-astronaut-sage","tee-geometry-astronaut-white","tee-geometry-astronaut","tee-geometry-butterfly-beige","tee-geometry-butterfly-maroon","tee-geometry-butterfly-olive","tee-geometry-butterfly-sage","tee-geometry-butterfly-white","tee-geometry-butterfly","tee-geometry-meditation-beige","tee-geometry-meditation-maroon","tee-geometry-meditation-olive","tee-geometry-meditation-sage","tee-geometry-meditation-white","tee-geometry-meditation","tee-geometry-owl-beige","tee-geometry-owl-maroon","tee-geometry-owl-olive","tee-geometry-owl-sage","tee-geometry-owl-white","tee-geometry-owl","tee-geometry-ribcage-beige","tee-geometry-ribcage-maroon","tee-geometry-ribcage-olive","tee-geometry-ribcage-sage","tee-geometry-ribcage-white","tee-geometry-ribcage","tee-geometry-snake-beige","tee-geometry-snake-maroon","tee-geometry-snake-olive","tee-geometry-snake-sage","tee-geometry-snake-white","tee-geometry-snake","tee-geometry-temple-beige","tee-geometry-temple-maroon","tee-geometry-temple-olive","tee-geometry-temple-sage","tee-geometry-temple-white","tee-geometry-temple","tee-geometry-tiger-beige","tee-geometry-tiger-maroon","tee-geometry-tiger-olive","tee-geometry-tiger-sage","tee-geometry-tiger-white","tee-geometry-tiger","tee-geometry-wave-beige","tee-geometry-wave-maroon","tee-geometry-wave-olive","tee-geometry-wave-sage","tee-geometry-wave-white","tee-geometry-wave","tee-moon-phases-beige","tee-moon-phases-maroon","tee-moon-phases-olive","tee-moon-phases-sage","tee-moon-phases-white","tee-moon-phases","tee-pet-biker-beige","tee-pet-biker-maroon","tee-pet-biker-olive","tee-pet-biker-sage","tee-pet-biker-white","tee-pet-biker","tee-retro-sunset-wave-beige","tee-retro-sunset-wave-maroon","tee-retro-sunset-wave-olive","tee-retro-sunset-wave-sage","tee-retro-sunset-wave-white","tee-retro-sunset-wave","tee-sacred-geometry-colour-beige","tee-sacred-geometry-colour-maroon","tee-sacred-geometry-colour-olive","tee-sacred-geometry-colour-sage","tee-sacred-geometry-colour-white","tee-sacred-geometry-colour","tee-samurai-ink-beige","tee-samurai-ink-maroon","tee-samurai-ink-olive","tee-samurai-ink-sage","tee-samurai-ink-white","tee-samurai-ink","tee-samurai-sample-beige","tee-samurai-sample-maroon","tee-samurai-sample-olive","tee-samurai-sample-sage","tee-samurai-sample-white","tee-samurai-sample","tee-vintage-film-tokyo-beige","tee-vintage-film-tokyo-maroon","tee-vintage-film-tokyo-olive","tee-vintage-film-tokyo-sage","tee-vintage-film-tokyo-white","tee-vintage-film-tokyo","hero-samurai-sample","hero-samurai-sample-white","hero-samurai-sample-beige","hero-samurai-sample-olive","hero-samurai-sample-maroon","hero-samurai-sample-sage","hero-geometric-tiger","hero-geometric-tiger-white","hero-geometric-tiger-beige","hero-geometric-tiger-olive","hero-geometric-tiger-maroon","hero-geometric-tiger-sage","hero-moon-phases","hero-moon-phases-white","hero-moon-phases-beige","hero-moon-phases-olive","hero-moon-phases-maroon","hero-moon-phases-sage","hero-cat-sidecar","hero-cat-sidecar-white","hero-cat-sidecar-beige","hero-cat-sidecar-olive","hero-cat-sidecar-maroon","hero-cat-sidecar-sage","sacred-geometry-colour","vintage-film-tokyo","samurai-ink","geometric-tiger","retro-sunset-wave","moon-phases","abstract-face","alpine-travel","pet-biker","geometry-meditation","geometry-tiger","geometry-owl","geometry-astronaut","geometry-wave","geometry-ribcage","geometry-butterfly","geometry-temple","geometry-snake","samurai-artwork","cat-sidecar"].forEach(function(k){IMG[k]="assets/"+k+".webp?v=39";});
 
 function icon(n){
   var p={
@@ -217,7 +217,7 @@ var ARTICLES=[
  {id:"why-we-wear-art",date:"December 2026",img:IMG["tee-geometry-meditation-sage"],
   title:"Why We Wear Art on Our Backs",
   excerpt:"The front of the tee whispers. The back does the talking. On quiet logos, loud artwork, and why we put the story behind you.",
-  body:["Most logos shout from the chest. Ours is a small tail curled into a C, sitting quietly on the left side. The artwork gets the back — big and centred inside the print area, with no box around it.",
+  body:["Most logos shout from the chest. Ours is a small tail curled into a C, sitting quietly on the right side. The artwork gets the back — big and centred inside the print area, with no box around it.",
         "There is something honest about art you cannot see while wearing it. You chose it, you carry it, and it speaks to everyone walking behind you. Sacred geometry, samurai ink, a cat in a sidecar — the back is where the story lives.",
         "That is the whole idea of THE FERRET COMPANY: subtle in front, curious at the back."]},
  {id:"wash-test",date:"December 2026",img:IMG["tee-samurai-sample-maroon"],
@@ -234,7 +234,7 @@ ARTICLES[0].gallery=[
  ["tee-geometry-owl-olive","Owl Geometry — fine line board","Owl Geometry full-back print on an olive oversized T-shirt"]];
 ARTICLES[1].gallery=[
  ["tee-geometry-meditation-sage","Meditation Geometry — art on the back","Meditation Geometry full-back print on a sage oversized T-shirt"],
- ["tee-front-maroon","Front: small tail-C mark, left chest","Front of the maroon oversized T-shirt with the small tail-C chest mark"],
+ ["tee-front-maroon","Front: small tail-C mark, right chest","Front of the maroon oversized T-shirt with the small tail-C chest mark"],
  ["tee-samurai-ink","Samurai Ink — quiet in front, story behind","Samurai Ink full-back print on a black oversized T-shirt"],
  ["tee-sacred-geometry-colour","Sacred Geometry — the design that started it","Sacred Geometry full-back print on a black oversized T-shirt"]];
 ARTICLES[2].gallery=[
@@ -349,8 +349,8 @@ function pageHome(){
 
   +'<section class="section"><div class="wrap fit">'
   +'<figure class="fit__media" style="margin:0">'
-  +'<img src="'+IMG["tee-front-maroon"]+'" alt="Front of the maroon oversized T-shirt with the small cream tail-C mark on the left chest">'
-  +'<figcaption>Front: one small tail, left chest — the rest is a surprise</figcaption></figure>'
+  +'<img src="'+IMG["tee-front-maroon"]+'" alt="Front of the maroon oversized T-shirt with the small cream tail-C mark on the right chest">'
+  +'<figcaption>Front: one small tail, right chest — the rest is a surprise</figcaption></figure>'
   +'<div><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d);margin:0 0 8px">Anatomy of a Ferret tee</p>'
     +'<h2 class="display" style="font-size:clamp(38px,4.6vw,56px)">Heavy fabric.<br>Clean fall.</h2>'
   +'<p class="fit__lede">Built like a burrow: sturdy outside, comfortable inside. '
@@ -358,7 +358,7 @@ function pageHome(){
   +'<div class="spec-list">'
   +'<div><b>Fabric</b><span>240 GSM heavyweight cotton</span></div>'
   +'<div><b>Fit</b><span>Oversized drop shoulder, boxy body, wide sleeves</span></div>'
-  +'<div><b>Front</b><span>One small tail-C, left chest. That\'s it. That\'s the logo.</span></div>'
+  +'<div><b>Front</b><span>One small tail-C, right chest. That\'s it. That\'s the logo.</span></div>'
   +'<div><b>Colours</b><span>Black · White · Beige · Olive · Maroon · Sage</span></div>'
   +'<div><b>Back</b><span>Big centred artwork, collar to hem, no box, no apologies</span></div>'
   +'<div><b>Sizes</b><span>S · M · L · XL · XXL</span></div>'
@@ -463,7 +463,7 @@ var FAQ_ITEMS=[
  ["When does the store open?","After the Samurai and Cat Sidecar samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
  ["What will a tee cost?","The Drop 01 preview price is ₹1,099 flat for every design, sizes S–XXL. The final price is confirmed when checkout opens."],
  ["What colours and sizes?","Black, white, beige, olive, maroon and sage, in S, M, L, XL and XXL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
- ["What is on the front?","Only the small tail-C mark on the wearer's left chest. The artwork is big and centred on the back, with no box around it. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
+ ["What is on the front?","Only the small tail-C mark on the right chest. The artwork is big and centred on the back, with no box around it. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
  ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has indicative measurements; the final chart is confirmed with the approved sample."],
  ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade. The wash test checks exactly this before we sell a single tee."],
  ["Shipping and delivery?","Shipping across India is planned from launch, with free shipping and cash on delivery intended — both confirmed at checkout when the store opens. Use the pincode checker on a product page for the planned delivery window."],
@@ -536,7 +536,7 @@ function pageAbout(){
   +'<table class="spec-table">'
   +'<tr><th>Fabric</th><td>240 GSM heavyweight cotton — thick enough to hold its shape and drape clean</td></tr>'
   +'<tr><th>Fit</th><td>Oversized, drop shoulder, boxy body, sleeves past the elbow</td></tr>'
-  +'<tr><th>Front</th><td>Small tail-C mark, left chest</td></tr>'
+  +'<tr><th>Front</th><td>Small tail-C mark, right chest</td></tr>'
   +'<tr><th>Colours</th><td>Black, white, beige, olive, maroon and sage — pick yours on each product page</td></tr>'
   +'<tr><th>Back</th><td>Big artwork centred on the back, starting below the collar and running toward the hem — no visible box around the art</td></tr>'
   +'<tr><th>Sizes</th><td>S, M, L, XL, XXL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
@@ -589,9 +589,9 @@ function productViews(p){
   var defs=isCat?[
     {key:"main",base:"tee-cat-sidecar",label:"Front",
      caption:"Front — small chest print"},
-    {key:"detail",base:"tee-cat-detail",label:"Chest detail",crop:[1.3,"50% 42%"],
+    {key:"detail",base:"tee-cat-detail",label:"Chest detail",crop:[1.3,"50% 26%"],
      caption:"Chest detail — cat print + tail mark"},
-    {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"60% 36%"],
+    {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"63% 29%"],
      caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
      caption:"Fit — oversized drop shoulder, usual size"}
@@ -599,10 +599,10 @@ function productViews(p){
     {key:"main",base:"tee-"+p.id,label:"Back",
      caption:"Back — full artwork, centred, no box"},
     {key:"second",base:"tee-front",label:"Front",
-     caption:"Front — small tail-C, left chest"},
+     caption:"Front — small tail-C, right chest"},
     {key:"detail",base:"tee-"+p.id,label:"Artwork",
      caption:"Artwork detail — full design, centred on the back"},
-    {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"60% 36%"],
+    {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"63% 29%"],
      caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
      caption:"Fit — oversized drop shoulder, usual size"}
@@ -651,7 +651,7 @@ function pageProduct(id){
   +'</div>'
   +'<p class="colour-note" style="margin-top:12px">Ghost-mannequin photos in every colour show the placement — the final print is checked on the physical sample before launch. '
   +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right. '
-         :'Front carries only the small tail-C on the left chest; the art is centred on the back. ')
+         :'Front carries only the small tail-C on the right chest; the art is centred on the back. ')
   +'On-body photos come with the sample shoot before launch.</p>'
   +'</div>'
   +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
@@ -697,8 +697,8 @@ function pageProduct(id){
   +'<div class="accordion">'
   +'<details open><summary>Product details</summary><p>240 GSM heavyweight cotton, oversized drop-shoulder fit, boxy body, wide sleeves. '
   +(isCat
-    ? 'Cat Sidecar printed small on the wearer\'s left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
-    : 'Only the small tail-C mark on the wearer\'s left chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
+    ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
+    : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
   +'Do not bleach. Do not iron directly on the print. Dry in shade. The sample wash test checks shape, print cracking and fade before launch.</p></details>'
