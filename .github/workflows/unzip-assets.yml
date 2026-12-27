@@ -18,12 +18,11 @@ jobs:
           unzip -o /tmp/assets.zip -d /tmp/assets-extract
           rm -rf /tmp/assets-extract/__MACOSX
           find /tmp/assets-extract -name .DS_Store -delete
-          count=$(find /tmp/assets-extract -mindepth 1 -maxdepth 1 | wc -l)
-          first=$(find /tmp/assets-extract -mindepth 1 -maxdepth 1 | head -n 1)
-          if [ "$count" -eq 1 ] && [ -d "$first" ]; then cp -a "$first"/. assets/; else cp -a /tmp/assets-extract/. assets/; fi
+          if [ -d /tmp/assets-extract/assets ]; then cp -a /tmp/assets-extract/assets/. assets/; else cp -a /tmp/assets-extract/. assets/; fi
+          for f in robots.txt sitemap.xml; do if [ -f "/tmp/assets-extract/$f" ]; then cp -a "/tmp/assets-extract/$f" "$f"; fi; done
           find assets -type f | sort
           du -sh assets
-          ls -lh assets
+          ls -lh assets robots.txt sitemap.xml
       - name: Verify references and full-size designs
         run: |
           set -euo pipefail
@@ -50,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets
+          git add -A assets robots.txt sitemap.xml
           git status --short
           git diff --cached --stat
           if git diff --cached --quiet; then echo "No asset changes"; else git commit -m "Update assets with full-size designs" && git push; fi
