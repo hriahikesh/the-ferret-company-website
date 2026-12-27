@@ -112,7 +112,7 @@ function loadStore(){
   }catch(e){}
 }
 var state={size:"M",qty:1,sort:"featured",colour:"Black",view:"main",fColour:"",fSize:""};
-/* every design is photographed in all six colours: tee-<id>.webp is black,
+/* every design is shown ghost-mannequin style in all six colours: tee-<id>.webp is black,
    tee-<id>-white.webp etc. are the same design on that colour */
 function variantImg(base,colour){
   var key=colour==="Black" ? base : base+"-"+colour.toLowerCase();
@@ -120,8 +120,8 @@ function variantImg(base,colour){
 }
 PRODUCTS.forEach(function(p){p.img=productImg(p,defaultColour(p));});
 function productImg(p,colour){return variantImg("tee-"+p.id,colour);}
-/* hero uses full-frame studio-style photos of the same tees, whole
-   garment in frame — no cut-out, no halo */
+/* hero uses the same ghost-mannequin photos, whole garment in frame,
+   light cream background — no model, both sleeves clear, no halo */
 function heroImg(p,colour){return variantImg("hero-"+p.id,colour);}
 function preloadHeroColours(id){
   COLOURS.forEach(function(c){var i=new Image();i.src=variantImg("hero-"+id,c.name);});
@@ -178,8 +178,11 @@ function cardHTML(p,rank){
       }).join("")
     +'</div></div></div></div>';
 }
+var TAIL='<svg class="tail-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+  +'<path d="M20.5 3.5c-6.5.6-12 4.6-13.4 10.2-.9 3.6 1.6 6.8 5.2 6.8 3 0 5.2-2.2 5.2-4.9 0-2.4-1.8-4.1-4-4.1-1.9 0-3.4 1.4-3.4 3.2"'
+  +' stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function secHead(kicker,title,sub,linkHref,linkText){
-  return '<div class="sec-head"><div><p class="kicker">'+kicker+'</p><h2>'+title+'</h2>'
+  return '<div class="sec-head"><div><p class="kicker">'+TAIL+kicker+'</p><h2>'+title+'</h2>'
     +(sub?'<p>'+sub+'</p>':"")+'</div>'
     +(linkHref?'<a class="view-all" href="'+linkHref+'">'+linkText+'</a>':"")
     +'</div>';
@@ -187,17 +190,17 @@ function secHead(kicker,title,sub,linkHref,linkText){
 function tilesHTML(){
   var cols=[
     {key:"creative",n:"8 designs",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
-     text:"Colour, film, ink, retro and the road."},
+     text:"Colour, film, ink — and one cat with a driving licence."},
     {key:"sacred",n:"10 designs",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
-     text:"Fine line and compass geometry."},
+     text:"Fine lines, compasses and quiet cosmic energy."},
     {key:"sample",n:"2 designs",img:IMG["tee-cat-sidecar-sage"],name:"Sample Pieces",
-     text:"First off the press."}
+     text:"First off the press — the two that started the burrow."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
       +'<img src="'+c.img+'" alt="'+c.name+' collection — oversized T-shirt" width="1600" height="2000">'
       +'<span class="tile__body"><small>'+c.n+'</small><h3>'+c.name+'</h3>'
-      +'<p>'+c.text+'</p><span class="tile__cta">View</span></span></a>';
+      +'<p>'+c.text+'</p><span class="tile__cta">Take a look</span></span></a>';
   }).join("")+'</div>';
 }
 var ARTICLES=[
@@ -257,10 +260,10 @@ function carouselDots(n){
 }
 function trustStrip(){
   var items=[
-    ["layers","Heavyweight Cotton","Thick fabric, oversized drop-shoulder fit"],
-    ["check","6 Colours · S–XXL","Black, white, beige, olive, maroon and sage"],
-    ["shield","Small Front, Big Back","Tail mark on the chest, artwork behind"],
-    ["truck","Shipping at Launch","Free shipping and COD planned"]
+    ["layers","240 GSM Heavyweight","Thick cotton, clean oversized fall — no see-through nonsense"],
+    ["check","6 Colours · S–XXL","Black to sage, sized for every burrow"],
+    ["shield","Small Front, Big Back","A tiny tail on the chest, the whole story behind"],
+    ["truck","Shipping at Launch","Free shipping and COD planned, India-wide"]
   ];
   return '<section class="trust"><div class="wrap trust__grid">'
     +items.map(function(t){
@@ -268,20 +271,28 @@ function trustStrip(){
     }).join("")+'</div></section>';
 }
 
+function tickerHTML(){
+  var words=["Curious by nature","Small tail, big back","240 GSM heavyweight",
+             "Drop 01 · 20 designs","₹1,099 flat","Made in India"];
+  var run=words.map(function(w){return '<span>'+w+'</span><i aria-hidden="true">✦</i>';}).join("");
+  return '<div class="ticker" aria-hidden="true"><div class="ticker__track">'
+    +'<div class="ticker__run">'+run+'</div><div class="ticker__run">'+run+'</div>'
+    +'</div></div>';
+}
 function pageHome(){
   var heroSlides=[
     {id:"samurai-sample",theme:"ink",tag:"Sample piece · Full-back",
      cta:"Shop Samurai",head:'Samurai<br><span class="accent">Full-Back</span>',
-     sub:"Our first sample — ink and ember across the whole back, edge to edge, no box around the art."},
+     sub:"Ink and ember across the whole back, edge to edge, no box around the art. The ferret approves. Quietly."},
     {id:"geometric-tiger",theme:"rust",tag:"Creative Variety",
      cta:"Shop Tiger",head:'Geometric<br><span class="outline">Tiger</span>',
-     sub:"A tiger built from shards of rust, teal and gold. Wild, but make it geometry."},
+     sub:"A tiger built from shards of rust, teal and gold. It does the staring, so you don't have to."},
     {id:"moon-phases",theme:"midnight",tag:"Creative Variety",
      cta:"Shop Moon",head:'Moon<br><span class="accent">Phases</span>',
-     sub:"The moon, phase by phase, down the centre of the back. The quietest design in the drop."},
+     sub:"The moon, phase by phase, down the centre of the back — for night owls and other nocturnal creatures."},
     {id:"cat-sidecar",theme:"cream",tag:"Sample piece · Chest print",
      cta:"Shop Cat",head:'Cat<br><span class="accent">Sidecar</span>',
-     sub:"Goggles on, scarf flying — a small chest print, with the tail mark on the other side."}
+     sub:"Goggles on, scarf flying. A cat, a sidecar, zero explanation — small on the chest, big on charm."}
   ];
   var newDrops=["samurai-sample","sacred-geometry-colour","geometric-tiger","cat-sidecar",
                 "geometry-meditation","vintage-film-tokyo","geometry-owl","retro-sunset-wave"].map(byId);
@@ -299,10 +310,10 @@ function pageHome(){
         +(i===0?'<h1 class="display">':'<h2 class="display">')+h.head+(i===0?'</h1>':'</h2>')
         +'<p class="hero-slide__sub">'+h.sub+'</p>'
         +'<div class="hero-slide__ctas"><a class="btn" href="#/product/'+prod.id+'">'+h.cta+'</a>'
-        +'<a class="btn btn--outline" href="#/shop">All 20 designs</a></div>'
+        +'<a class="btn btn--outline" href="#/shop">See all 20</a></div>'
         +'</div>'
         +'<div class="hero-slide__media"><img data-hero-img="'+prod.id+'" data-colour="Black" src="'
-        +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1600" height="1280"'
+        +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1600" height="2000"'
         +(i===0?' fetchpriority="high"':'')+' decoding="async"></div>'
         +'</div>';
     }).join("")
@@ -317,11 +328,15 @@ function pageHome(){
   +'<span class="heroColourName">Black</span></div>'
   +'</div></section>'
 
-  +'<section class="section"><div class="wrap">'+tilesHTML()+'</div></section>'
+  + tickerHTML()
+  +'<section class="section"><div class="wrap">'
+  + secHead("Three boards, one burrow","Pick your corner",
+      "Every design lives on the same heavy tee — only the art changes.",null,"")
+  + tilesHTML()+'</div></section>'
 
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("The drop","Eight to start with",
-      "Tap a colour dot to see each tee in that colour.",
+  + secHead("Fresh from the burrow","Eight to start with",
+      "Tap a colour dot to see each tee in that colour. Fair warning: ferrets hoard.",
       "#/shop","View all 20")
   +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
   +'</div></section>'
@@ -331,15 +346,17 @@ function pageHome(){
   +'<section class="section"><div class="wrap fit">'
   +'<figure class="fit__media" style="margin:0">'
   +'<img src="'+IMG["tee-front-maroon"]+'" alt="Front of the maroon oversized T-shirt with the small cream tail-C mark on the left chest">'
-  +'<figcaption>Front: small tail-C mark, left chest — nothing else</figcaption></figure>'
-  +'<div><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d);margin:0 0 8px">The tee itself</p>'
-  +'<h2 class="display" style="font-size:clamp(38px,4.6vw,56px)">Heavy fabric.<br>Clean fall.</h2>'
+  +'<figcaption>Front: one small tail, left chest — the rest is a surprise</figcaption></figure>'
+  +'<div><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d);margin:0 0 8px">Anatomy of a Ferret tee</p>'
+    +'<h2 class="display" style="font-size:clamp(38px,4.6vw,56px)">Heavy fabric.<br>Clean fall.</h2>'
+  +'<p class="fit__lede">Built like a burrow: sturdy outside, comfortable inside. '
+  +'One small tail up front, the whole personality round the back.</p>'
   +'<div class="spec-list">'
   +'<div><b>Fabric</b><span>240 GSM heavyweight cotton</span></div>'
   +'<div><b>Fit</b><span>Oversized drop shoulder, boxy body, wide sleeves</span></div>'
-  +'<div><b>Front</b><span>Small tail-C mark, left chest only</span></div>'
+  +'<div><b>Front</b><span>One small tail-C, left chest. That\'s it. That\'s the logo.</span></div>'
   +'<div><b>Colours</b><span>Black · White · Beige · Olive · Maroon · Sage</span></div>'
-  +'<div><b>Back</b><span>Big centred artwork, below the collar toward the hem, no box</span></div>'
+  +'<div><b>Back</b><span>Big centred artwork, collar to hem, no box, no apologies</span></div>'
   +'<div><b>Sizes</b><span>S · M · L · XL · XXL</span></div>'
   +'</div>'
   +'<button class="btn btn--outline" data-size-guide type="button">Size guide</button>'
@@ -359,7 +376,7 @@ function pageShop(filter){
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Oversized tees</p>'
   +'<h1>'+CATS[filter]+'</h1>'
-  +'<p>Six colours, sizes S–XXL. Small tail on the chest, full art on the back.</p></div>'
+  +'<p>Six colours, sizes S–XXL. Small tail on the chest, full art on the back — pick your personality.</p></div>'
   +'<div class="toolbar">'
   + Object.keys(CATS).map(function(k){
       return '<button class="filter-btn'+(filter===k?" on":"")+'" data-filter="'+k+'">'
@@ -571,7 +588,7 @@ function productViews(p){
     {key:"detail",base:"tee-cat-detail",label:"Chest detail",crop:[1.3,"50% 42%"],
      caption:"Chest detail — cat print + tail mark"},
     {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"60% 36%"],
-     caption:"Fabric close-up — heavyweight cotton and tail mark"},
+     caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
      caption:"Fit — oversized drop shoulder, usual size"}
   ]:[
@@ -579,10 +596,10 @@ function productViews(p){
      caption:"Back — full artwork, centred, no box"},
     {key:"second",base:"tee-front",label:"Front",
      caption:"Front — small tail-C, left chest"},
-    {key:"detail",base:(p.id==="samurai-sample"?"samurai-artwork":p.id),label:"Artwork",
-     caption:"The artwork itself — tap to zoom"},
+    {key:"detail",base:"tee-"+p.id,label:"Artwork",
+     caption:"Artwork detail — full design, centred on the back"},
     {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"60% 36%"],
-     caption:"Fabric close-up — heavyweight cotton and tail mark"},
+     caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
      caption:"Fit — oversized drop shoulder, usual size"}
   ];
@@ -627,10 +644,10 @@ function pageProduct(id){
         +'<span class="thumb__label">'+v.label+'</span></button>';
     }).join("")
   +'</div>'
-  +'<p class="colour-note" style="margin-top:12px">Preview mockups in every colour show the placement — the final print is checked on the physical sample before launch. '
+  +'<p class="colour-note" style="margin-top:12px">Ghost-mannequin photos in every colour show the placement — the final print is checked on the physical sample before launch. '
   +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right. '
          :'Front carries only the small tail-C on the left chest; the art is centred on the back. ')
-  +'Model photos come with the sample shoot before launch.</p>'
+  +'On-body photos come with the sample shoot before launch.</p>'
   +'</div>'
   +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
   +'<p class="previewing" id="previewingLabel">Previewing: '+state.colour+' · Size '+state.size+'</p>'
@@ -1367,7 +1384,7 @@ function bindPage(){
       app.querySelectorAll('[data-quick="'+p.id+'"]').forEach(function(x){
         var on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);});
       addToCart(p.id,b.getAttribute("data-qsize"),1,colour);
-      toast(shortName(p)+" ("+colour+", "+b.getAttribute("data-qsize")+") added to cart.");
+      toast(shortName(p)+" ("+colour+", "+b.getAttribute("data-qsize")+") — tucked into your cart.");
     });
   });
   app.querySelectorAll("[data-wish]").forEach(function(b){
@@ -1494,10 +1511,10 @@ function addToCart(id,size,qty,colour){
 }
 function addCurrent(buyNow){
   var p=currentProduct(); if(!p)return;
-  if(!state.size){toast("Please select a size first.");return;}
+  if(!state.size){toast("Pick a size first — ferrets are picky about fit.");return;}
   addToCart(p.id,state.size,state.qty,state.colour);
   if(buyNow){renderCart();openDrawer("cartDrawer");}
-  else toast(shortName(p)+" ("+state.colour+", "+state.size+") added to cart.");
+  else toast(shortName(p)+" ("+state.colour+", "+state.size+") — tucked into your cart.");
 }
 function toggleWish(id){
   var p=byId(id), entry=wishEntry(id), cp=currentProduct();
@@ -1511,7 +1528,7 @@ function toggleWish(id){
     toast("Wishlist updated — "+shortName(p)+" in "+colour+", size "+size+".");
   }else{
     wishlist.push({id:id,colour:colour,size:size});
-    toast(shortName(p)+" ("+colour+", size "+size+") saved to wishlist.");
+    toast(shortName(p)+" saved — the ferret will guard it.");
   }
   saveStore(); renderHeaderIcons(); renderWishlist();
   app.querySelectorAll('[data-wish="'+id+'"]').forEach(function(b){
@@ -1538,7 +1555,7 @@ function renderCart(){
   document.getElementById("cartTitle").textContent="Your cart"+(n?" ("+n+")":"");
   if(!cart.length){
     body.innerHTML='<div class="cart-empty">'+icon("bag")
-      +'<p>Your cart is empty.</p><a class="btn" href="#/shop">Shop tees</a></div>'
+      +'<p>Your cart is empty. The ferret is judging, gently.</p><a class="btn" href="#/shop">Fill the burrow</a></div>'
       +drawerSuggestions();
     foot.innerHTML=""; return;
   }
