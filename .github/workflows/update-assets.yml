@@ -1,0 +1,30 @@
+name: Update assets
+on:
+  push:
+    paths: ['.github/workflows/update-assets.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets from release zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download assets-20261228-0108 -p assets.zip -D /tmp --clobber
+          rm -rf assets extracted __MACOSX
+          mkdir extracted
+          unzip -q /tmp/assets.zip -d extracted
+          rm -rf extracted/__MACOSX
+          if [ -d extracted/assets ]; then mv extracted/assets assets; rm -rf extracted; else mv extracted assets; fi
+          rm -rf assets/__MACOSX
+          find assets -name .DS_Store -delete
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Replace assets"
+          git push
+          gh release delete assets-20261228-0108 --yes --cleanup-tag
