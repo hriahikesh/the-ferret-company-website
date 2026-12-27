@@ -1443,6 +1443,141 @@ b,strong{font-weight:500}
   .announce{font-size:10.5px;letter-spacing:.03em}
 }
 </style>
+
+<style>
+/* ===== swipe galleries (product / journal / hero) + review fixes ===== */
+/* captions: readable size and contrast, normal weight */
+.card__cat,.card__colour-name,.thumb__label,.colour-note,.tax-note,.preview-note,
+.rating,.quick p,.breadcrumb,.footer__bottom,.toolbar .count,.drawer__foot p,
+.article time,.prose .meta,.view-caption,.zoom-hint,.filters .flabel,
+.sec-head .kicker,.page-head .kicker,.field-label,.badge,.vendor,.hero__tag{
+  font-size:13px;color:#444444;font-weight:400;letter-spacing:.04em}
+.view-caption,.zoom-hint{color:#FAFAF7;font-size:13px}
+.vendor,.hero__tag{color:var(--ink)}
+.badge{color:#fff}
+.sec-head .kicker,.page-head .kicker{letter-spacing:.08em}
+.card__title{font-weight:400}
+.announce{font-size:12px}
+.logo__sub,.footer__brand small{font-size:12.5px}
+.icon-btn small{font-size:12.5px;color:#444444}
+@media (max-width:880px){.announce{font-size:12px}.icon-btn small{font-size:11.5px}}
+
+/* generic scroll-snap carousel */
+.carousel{position:relative;outline-offset:3px;width:100%;min-width:0;max-width:100%}
+.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero__media{min-width:0;overflow:hidden}
+@media (min-width:881px){.hero__media{height:560px}}
+.product{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.product__media{min-width:0}
+.prose{min-width:0}
+.carousel:focus-visible{outline:2px solid var(--ink)}
+.carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  cursor:grab;touch-action:pan-x pan-y}
+.carousel__track::-webkit-scrollbar{display:none}
+.carousel__track.dragging{cursor:grabbing;scroll-snap-type:none}
+.carousel__slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;
+  scroll-snap-stop:always;position:relative;overflow:hidden}
+.carousel__slide img{display:block;width:100%;height:100%;object-fit:contain;
+  pointer-events:none;user-select:none;-webkit-user-drag:none}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:7;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:26px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 2px 10px rgba(23,23,23,.14);cursor:pointer}
+.car-btn:hover{background:#fff}
+.car-btn:disabled{opacity:.32;cursor:default;box-shadow:none}
+.car-btn--prev{left:12px}.car-btn--next{right:12px}
+.car-counter{position:absolute;top:12px;right:12px;z-index:7;
+  background:rgba(23,23,23,.88);color:#FAFAF7;font-size:13px;font-weight:400;
+  padding:6px 11px;border-radius:99px;pointer-events:none}
+.carousel__bar{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:4px}
+.car-dot{width:30px;height:30px;border:0;background:transparent;padding:0;
+  display:grid;place-items:center;cursor:pointer}
+.car-dot::after{content:"";width:8px;height:8px;border-radius:99px;background:#B9B2A2;
+  transition:width .18s ease,background .18s ease}
+.car-dot.on::after{width:22px;background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.car-dot::after{transition:none}}
+
+/* product gallery */
+.product-carousel{border:1px solid #D9D3C6;border-radius:14px;background:#E7E3D9;overflow:hidden}
+.product-carousel .carousel__slide{aspect-ratio:4/5;cursor:zoom-in}
+.product-carousel .view-detail img{transform:scale(1.85);transform-origin:50% 42%}
+.product-carousel .view-fabric img{transform:scale(2);transform-origin:68% 74%}
+.product-carousel .view-fit img{transform:scale(1.12);transform-origin:50% 30%}
+@media(hover:hover) and (pointer:fine){
+  .product-carousel .view-main:hover img,.product-carousel .view-second:hover img{transform:scale(1.12)}
+  .product-carousel .view-detail:hover img{transform:scale(2.05)}
+  .product-carousel .view-fabric:hover img{transform:scale(2.25)}
+  .product-carousel .view-fit:hover img{transform:scale(1.28)}
+}
+/* Moon Phases: the column is tall — gentler detail crop keeps top+bottom moons in frame */
+.product-carousel.is-moon .view-detail img{transform:scale(1.28);transform-origin:50% 48%}
+.thumbs.is-moon .thumb__img.view-detail img{transform:scale(1.32);transform-origin:50% 48%}
+@media(hover:hover) and (pointer:fine){
+  .product-carousel.is-moon .view-detail:hover img{transform:scale(1.42)}
+}
+.product-carousel .view-caption{left:12px;bottom:12px;z-index:6}
+.product-carousel .zoom-hint{left:12px;top:12px;right:auto;bottom:auto;z-index:6}
+.product-carousel .view-caption{max-width:calc(100% - 24px)}
+.thumbs{margin-top:8px}
+
+/* hero gallery */
+.hero__media .carousel,.hero__media .carousel__track{height:100%}
+.hero__media .carousel__slide{height:100%}
+.hero__card{z-index:6}
+.hero__media .carousel__bar{position:absolute;right:12px;bottom:12px;z-index:7;margin:0;
+  background:rgba(255,255,255,.9);border-radius:99px;padding:1px 8px}
+.hero__media .car-dot{width:26px;height:26px}
+@media (max-width:880px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .product{grid-template-columns:minmax(0,1fr)}
+  .hero__media .car-btn{width:40px;height:40px}
+  .hero__card{max-width:calc(100% - 150px)}
+}
+
+/* journal gallery */
+.journal-carousel{border:1px solid #D9D3C6;border-radius:14px;background:#E7E3D9;
+  overflow:hidden;margin:0 0 8px}
+.journal-carousel .carousel__slide{aspect-ratio:4/3;cursor:zoom-in}
+.journal-carousel .carousel__bar{position:absolute;right:12px;bottom:12px;z-index:7;margin:0;
+  background:rgba(255,255,255,.9);border-radius:99px;padding:1px 8px}
+.journal-carousel .car-dot{width:26px;height:26px}
+.journal-caption{position:absolute;left:12px;bottom:12px;z-index:6;max-width:62%;
+  background:rgba(23,23,23,.88);color:#FAFAF7;font-size:13px;font-weight:400;
+  padding:8px 13px;border-radius:6px;pointer-events:none}
+.prose .journal-carousel{margin-bottom:24px}
+
+/* lightbox prev/next + dots */
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);
+  font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.lb-nav:disabled{opacity:.3;cursor:default}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-dots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.lb-dots .car-dot::after{background:#6E6A5E}
+.lb-dots .car-dot.on::after{background:#FAFAF7}
+.lightbox figcaption{font-size:14px;font-weight:400}
+.lightbox .lb-scroll,.lightbox img{max-height:calc(100dvh - 196px)}
+.lightbox img.zoomed{max-height:none}
+@media (max-width:880px){
+  .lb-nav{width:44px;height:44px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .journal-caption{max-width:52%}
+}
+
+/* shop filters: collapsed behind a toggle on phone */
+.filters-toggle{display:none}
+@media (max-width:880px){
+  .filters-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;
+    margin-top:16px;padding:12px 16px;border:1.5px solid var(--line);border-radius:8px;
+    background:#fff;font-size:14px;font-weight:400;color:var(--ink);text-align:left;cursor:pointer}
+  .filters-toggle .filters-summary{color:#444444;font-size:13px}
+  .filters-toggle .filters-arrow{margin-left:auto;transition:transform .18s ease}
+  .filters-toggle[aria-expanded="true"] .filters-arrow{transform:rotate(180deg)}
+  .filters{display:none}
+  .filters.open{display:flex}
+}
+</style>
 </head>
 <body>
 
@@ -1575,11 +1710,13 @@ b,strong{font-weight:500}
   </div>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image zoom">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom">
   <div class="lb-btns"><button type="button" id="lbZoom">Zoom in</button>
   <button type="button" id="lbClose">Close ✕</button></div>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous picture">‹</button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next picture">›</button>
   <figure><div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
-  <figcaption id="lbCap"></figcaption></figure>
+  <figcaption id="lbCap"></figcaption><div class="lb-dots" id="lbDots"></div></figure>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1792,6 +1929,21 @@ var ARTICLES=[
         "If anything fails, the drop waits until it passes. We would rather launch late than sell a tee you stop wearing after two washes.",
         "When the samples pass, checkout opens and the burrow list hears first."]}
 ];
+ARTICLES[0].gallery=[
+ ["tee-sacred-geometry-colour","Sacred Geometry — board one of Drop 01","Sacred Geometry full-back print on a black oversized T-shirt"],
+ ["tee-geometric-tiger-maroon","Geometric Tiger — colour board","Geometric Tiger full-back print on a maroon oversized T-shirt"],
+ ["tee-cat-sidecar-sage","Cat Sidecar — the small chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
+ ["tee-geometry-owl-olive","Owl Geometry — fine line board","Owl Geometry full-back print on an olive oversized T-shirt"]];
+ARTICLES[1].gallery=[
+ ["tee-geometry-meditation-sage","Meditation Geometry — art on the back","Meditation Geometry full-back print on a sage oversized T-shirt"],
+ ["tee-front-maroon","Front: small tail-C mark, left chest","Front of the maroon oversized T-shirt with the small tail-C chest mark"],
+ ["tee-samurai-ink","Samurai Ink — quiet in front, story behind","Samurai Ink full-back print on a black oversized T-shirt"],
+ ["tee-sacred-geometry-colour","Sacred Geometry — the design that started it","Sacred Geometry full-back print on a black oversized T-shirt"]];
+ARTICLES[2].gallery=[
+ ["tee-samurai-sample-maroon","Samurai sample — full-back, no box","Samurai full-back sample print on a maroon oversized T-shirt"],
+ ["tee-cat-sidecar-sage","Cat Sidecar sample — chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
+ ["tee-front-olive","The tee itself — heavyweight cotton front","Front of the olive oversized T-shirt with the small tail-C chest mark"],
+ ["tee-moon-phases","Moon Phases — print checked wash after wash","Moon Phases full-back print on a black oversized T-shirt"]];
 function articleCard(a){
   return '<a class="article" href="#/journal/'+a.id+'">'
     +'<img src="'+a.img+'" alt="" loading="lazy" decoding="async" width="720" height="900">'
@@ -1802,6 +1954,17 @@ function articleCard(a){
 
 <script>
 /* ================= PAGES ================= */
+function carouselArrows(n){
+  return '<button type="button" class="car-btn car-btn--prev" data-car-prev aria-label="Previous picture">‹</button>'
+    +'<button type="button" class="car-btn car-btn--next" data-car-next aria-label="Next picture">›</button>'
+    +'<span class="car-counter" data-car-counter>1 / '+n+'</span>';
+}
+function carouselDots(n){
+  var out='<div class="carousel__bar" role="group" aria-label="Choose picture">';
+  for(var i=0;i<n;i++)out+='<button type="button" class="car-dot'+(i===0?" on":"")
+    +'" data-car-dot="'+i+'" aria-label="Go to picture '+(i+1)+' of '+n+'"></button>';
+  return out+'</div>';
+}
 function trustStrip(){
   var items=[
     ["layers","Heavyweight Cotton","Thick fabric, oversized drop-shoulder fit"],
@@ -1816,6 +1979,7 @@ function trustStrip(){
 }
 
 function pageHome(){
+  var heroDesigns=["samurai-sample","sacred-geometry-colour","geometric-tiger","geometry-meditation"].map(byId);
   var newDrops=["samurai-sample","sacred-geometry-colour","geometric-tiger","cat-sidecar",
                 "geometry-meditation","vintage-film-tokyo","geometry-owl","retro-sunset-wave"].map(byId);
   return ''
@@ -1837,10 +2001,17 @@ function pageHome(){
   +'<span id="heroColourName" style="text-transform:none;letter-spacing:0">Black</span></div>'
   +'</div>'
   +'<div class="hero__media">'
-  +'<img id="heroImg" src="'+IMG["tee-samurai-sample"]+'" alt="Samurai full-back artwork on a black oversized T-shirt" width="720" height="900" fetchpriority="high" decoding="async">'
-  +'<a class="hero__card" href="#/product/samurai-sample">'
+  +'<div class="carousel" id="heroCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured tees — swipe or use arrow keys">'
+  +'<div class="carousel__track">'
+  + heroDesigns.map(function(p,i){
+      return '<div class="carousel__slide"><img data-hero-img="'+p.id+'" data-colour="Black" src="'
+        +productImg(p,"Black")+'" alt="'+altText(p,"Black")+'" width="720" height="900"'
+        +(i===0?' fetchpriority="high"':' loading="lazy"')+' decoding="async"></div>';
+    }).join("")
+  +'</div>'+carouselArrows(heroDesigns.length)+carouselDots(heroDesigns.length)+'</div>'
+  +'<a class="hero__card" id="heroCard" href="#/product/samurai-sample">'
   +'<img id="heroCardImg" src="'+IMG["tee-samurai-sample"]+'" alt="">'
-  +'<span style="color:inherit"><b>Samurai Full-Back Tee</b>'
+  +'<span style="color:inherit"><b id="heroCardName">Samurai Full-Back Tee</b>'
   +'<span>'+money(PRICE)+'</span></span></a>'
   +'</div></div></section>'
 
@@ -1899,7 +2070,12 @@ function pageShop(filter){
   +'<option value="az"'+(state.sort==="az"?" selected":"")+'>Name, A–Z</option>'
   +'<option value="za"'+(state.sort==="za"?" selected":"")+'>Name, Z–A</option>'
   +'</select></label></div>'
-  +'<div class="filters" aria-label="Filters">'
+  +'<button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="shopFilters">'
+  +'<span>Filters</span><span class="filters-summary">'
+  +(active?[(state.fColour?"Colour: "+state.fColour:""),(state.fSize?"Size: "+state.fSize:"")].filter(Boolean).join(" · ")
+          :"Colour &amp; size")
+  +'</span><span class="filters-arrow" aria-hidden="true">▾</span></button>'
+  +'<div class="filters" id="shopFilters" aria-label="Filters">'
   +'<div class="fgroup"><span class="flabel">Colour preview</span><div class="fchips">'
   + COLOURS.map(function(c){
       return '<button type="button" class="fswatch'+(state.fColour===c.name?" on":"")+'" data-fcolour="'+c.name+'" '
@@ -2086,34 +2262,64 @@ function pageContact(){
     }).join("")+'</div></div></section></div>';
 }
 
+function productViews(p){
+  var isCat=p.id==="cat-sidecar";
+  var defs=isCat?[
+    {key:"main",base:"tee-cat-sidecar",label:"Front",
+     caption:"Front — small chest print"},
+    {key:"detail",base:"tee-cat-detail",label:"Chest detail",
+     caption:"Chest detail — cat print + tail mark"},
+    {key:"fabric",base:"tee-front",label:"Fabric",
+     caption:"Fabric — 240 GSM heavyweight cotton"},
+    {key:"fit",base:"tee-front",label:"Fit",
+     caption:"Fit — oversized drop shoulder, usual size"}
+  ]:[
+    {key:"main",base:"tee-"+p.id,label:"Back",
+     caption:"Back — full artwork, centred, no box"},
+    {key:"second",base:"tee-front",label:"Front",
+     caption:"Front — small tail-C, left chest"},
+    {key:"detail",base:"tee-"+p.id,label:"Artwork",
+     caption:"Artwork detail — print close-up"},
+    {key:"fabric",base:"tee-front",label:"Fabric",
+     caption:"Fabric — 240 GSM heavyweight cotton"},
+    {key:"fit",base:"tee-front",label:"Fit",
+     caption:"Fit — oversized drop shoulder, usual size"}
+  ];
+  defs.forEach(function(v){
+    v.alt=v.key==="detail" ? "Artwork detail — "+altText(p,state.colour)
+      : v.key==="main" ? altText(p,state.colour)
+      : v.key==="fabric" ? "Close-up of the "+state.colour.toLowerCase()+" 240 GSM cotton fabric and hem"
+      : v.key==="fit" ? "Front of the "+state.colour.toLowerCase()+" oversized tee showing the drop-shoulder fit"
+      : (isCat ? "Close-up of the Cat Sidecar chest print and tail mark on a "+state.colour.toLowerCase()+" tee"
+               : "Front of the "+state.colour.toLowerCase()+" tee with the small tail-C chest mark");
+  });
+  return defs;
+}
 function pageProduct(id){
   var p=byId(id); if(!p)return pageNotFound("That design does not exist.");
   var related=PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat===p.cat;}).slice(0,4);
   if(related.length<4)PRODUCTS.forEach(function(x){
     if(related.length<4&&x.id!==p.id&&related.indexOf(x)===-1)related.push(x);});
   var isCat=p.id==="cat-sidecar";
-  var views=isCat?[
-    {key:"main",base:"tee-cat-sidecar",label:"Front"},
-    {key:"detail",base:"tee-cat-detail",label:"Chest detail"},
-    {key:"fabric",base:"tee-front",label:"Fabric"},
-    {key:"fit",base:"tee-front",label:"Fit"}
-  ]:[
-    {key:"main",base:"tee-"+p.id,label:"Back"},
-    {key:"second",base:"tee-front",label:"Front"},
-    {key:"detail",base:"tee-"+p.id,label:"Artwork"},
-    {key:"fabric",base:"tee-front",label:"Fabric"},
-    {key:"fit",base:"tee-front",label:"Fit"}
-  ];
+  var views=productViews(p);
   var wished=!!wishEntry(p.id);
   return '<div class="wrap">'
   +'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/home">Home</a> / '
   +'<a href="#/shop">Oversized Tees</a> / <a href="#/shop/'+p.cat+'">'+CATS[p.cat]+'</a> / '+shortName(p)+'</nav>'
   +'<div class="product">'
-  +'<div class="product__media"><div class="zoom-wrap view-main" id="zoomWrap" role="button" tabindex="0" aria-label="Zoom product image">'
-  +'<img id="productImg" data-colour="'+state.colour+'" src="'+productImg(p,state.colour)+'" alt="'+altText(p,state.colour)+'" decoding="async">'
-  +'<span class="view-caption" id="viewCaption">'+(isCat?"Front — small chest print":"Back — full artwork, centred, no box")+'</span>'
-  +'<span class="zoom-hint">Tap to zoom</span></div>'
-  +'<div class="thumbs">'
+  +'<div class="product__media">'
+  +'<div class="carousel product-carousel'+(p.id==="moon-phases"?" is-moon":"")+'" id="productCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Product photos — swipe, tap arrows, or use arrow keys. Tap a photo to zoom.">'
+  +'<div class="carousel__track">'
+  + views.map(function(v){
+      return '<div class="carousel__slide view-'+v.key+'" data-slide-view="'+v.key+'">'
+        +'<img data-slide-img="'+v.key+'" data-colour="'+state.colour+'" src="'
+        +variantImg(v.base,state.colour)+'" alt="'+v.alt+'" decoding="async"></div>';
+    }).join("")
+  +'</div>'+carouselArrows(views.length)
+  +'<span class="view-caption" id="viewCaption">'+views[0].caption+'</span>'
+  +'<span class="zoom-hint">Swipe · tap to zoom</span></div>'
+  + carouselDots(views.length)
+  +'<div class="thumbs'+(p.id==="moon-phases"?" is-moon":"")+'">'
   + views.map(function(v){
       return '<button class="thumb'+(v.key==="main"?" on":"")+'" data-view="'+v.key+'" aria-pressed="'+(v.key==="main")+'">'
         +'<span class="thumb__img view-'+v.key+'"><img data-thumb-img="'+v.key+'" src="'+variantImg(v.base,state.colour)+'" alt="" decoding="async"></span>'
@@ -2202,7 +2408,15 @@ function pageJournal(id){
     +'<nav class="breadcrumb" style="padding:0 0 24px"><a href="#/home">Home</a> / <a href="#/journal">Journal</a></nav>'
     +'<h1 style="font-size:clamp(30px,4.4vw,44px);font-weight:600;margin-bottom:8px;line-height:1.15">'+a.title+'</h1>'
     +'<p class="meta">'+a.date+' · THE FERRET COMPANY</p>'
-    +'<img src="'+a.img+'" alt="">'
+    +'<div class="carousel journal-carousel" id="journalCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Article photos — swipe or use arrow keys. Tap a photo to zoom.">'
+    +'<div class="carousel__track">'
+    + a.gallery.map(function(g){
+        return '<div class="carousel__slide" data-caption="'+esc(g[1])+'">'
+          +'<img src="'+IMG[g[0]]+'" alt="'+esc(g[2])+'" decoding="async"></div>';
+      }).join("")
+    +'</div>'+carouselArrows(a.gallery.length)
+    +'<span class="journal-caption" id="journalCaption">'+esc(a.gallery[0][1])+'</span>'
+    + carouselDots(a.gallery.length)+'</div>'
     + a.body.map(function(p){return '<p>'+p+'</p>';}).join("")
     +'<p style="margin-top:32px"><a class="btn" href="#/shop">Shop tees</a></p>'
     +'</article></section></div>';
@@ -2342,14 +2556,26 @@ var TITLES={home:"THE FERRET COMPANY — Oversized Graphic Tees | T.F.Co",
 
 function route(){
   clearToast();
-  var hash=(location.hash||"#/home").replace(/^#\//,"");
+  var rawHash=(location.hash||"#/home").replace(/^#\//,"");
+  var qPos=rawHash.indexOf("?"), hash=qPos>-1?rawHash.slice(0,qPos):rawHash;
+  var params={};
+  if(qPos>-1)rawHash.slice(qPos+1).split("&").forEach(function(kv){
+    var eq=kv.indexOf("="); if(eq<0)return;
+    try{params[decodeURIComponent(kv.slice(0,eq))]=decodeURIComponent(kv.slice(eq+1).replace(/\+/g," "));}catch(e){}
+  });
   var parts=hash.split("/"), page=parts[0]||"home", arg=parts[1]||null;
   var html, title=TITLES[page]||TITLES.home, navKey=page;
   /* reset card/filter previews BEFORE rendering, so nothing leaks
      into this page's cards or related products */
   if(page!=="shop"){state.fColour="";state.fSize="";}
   cardColour={}; explicitColour={};
-  if(page==="search"){html=pageSearch(arg||"");title="Search — THE FERRET COMPANY";navKey="shop";}
+  if(page==="shop"&&params.colour&&COLOURS.some(function(c){return c.name===params.colour;}))
+    state.fColour=params.colour;
+  if(page==="shop"&&params.size&&SIZES.indexOf(params.size)>-1)state.fSize=params.size;
+  if(params.q&&(page==="shop"||page==="search")){
+    html=pageSearch(params.q);title="Search — THE FERRET COMPANY";navKey="shop";page="search";
+  }
+  else if(page==="search"){html=pageSearch(arg||"");title="Search — THE FERRET COMPANY";navKey="shop";}
   else if(page==="faq"){html=pageFaq();title="FAQ — THE FERRET COMPANY";}
   else if(page==="track"){html=pageTrack();title="Track your order — THE FERRET COMPANY";}
   else if(page==="shop"){
@@ -2375,7 +2601,7 @@ function route(){
   else if(page==="home"||page===""){page="home";html=pageHome();navKey="";}
   else{html=pageNotFound("That page does not exist.");title="Not found — THE FERRET COMPANY";}
   document.title=title;
-  var syncQ=(page==="search")?decodeURIComponent(arg||""):"";
+  var syncQ=params.q||((page==="search")?decodeURIComponent(arg||""):"");
   document.querySelectorAll(".search-box input").forEach(function(o){o.value=syncQ;});
   document.querySelectorAll(".search-results").forEach(function(r){r.classList.remove("show");});
   app.innerHTML='<div class="page">'+html+'</div>';
@@ -2397,7 +2623,183 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 
+/* ================= SWIPE CAROUSELS ================= */
+var productCar=null, heroCar=null, journalCar=null, heroColour="Black";
+function bindCarousel(root,onChange){
+  if(!root)return null;
+  var track=root.querySelector(".carousel__track"),
+      slides=root.querySelectorAll(".carousel__slide"),
+      dots=root.querySelectorAll("[data-car-dot]"),
+      prev=root.querySelector("[data-car-prev]"),
+      next=root.querySelector("[data-car-next]"),
+      counter=root.querySelector("[data-car-counter]"),
+      idx=0, reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!dots.length&&root.parentElement)
+    dots=root.parentElement.querySelectorAll(":scope > .carousel__bar [data-car-dot]");
+  function sync(){
+    dots.forEach(function(d,i){d.classList.toggle("on",i===idx);});
+    if(prev)prev.disabled=idx===0;
+    if(next)next.disabled=idx===slides.length-1;
+    if(counter)counter.textContent=(idx+1)+" / "+slides.length;
+    root.setAttribute("data-car-index",idx);
+    if(onChange)onChange(idx);
+  }
+  var progTarget=null, progTimer=null;
+  function go(i,smooth){
+    idx=Math.max(0,Math.min(slides.length-1,i));
+    var rapid=progTarget!==null&&progTarget!==idx;
+    progTarget=idx;
+    clearTimeout(progTimer);
+    progTimer=setTimeout(function(){progTarget=null;},700);
+    track.scrollTo({left:idx*track.clientWidth,
+      behavior:(smooth===false||reduced||rapid)?"auto":"smooth"});
+    sync();
+  }
+  var scrollTick=false;
+  track.addEventListener("scroll",function(){
+    if(scrollTick)return; scrollTick=true;
+    requestAnimationFrame(function(){
+      scrollTick=false;
+      if(!track.clientWidth)return;
+      var i=Math.round(track.scrollLeft/track.clientWidth);
+      if(progTarget!==null&&i!==progTarget)return;
+      if(i===progTarget)progTarget=null;
+      if(i!==idx){idx=Math.max(0,Math.min(slides.length-1,i));sync();}
+    });
+  },{passive:true});
+  if(prev)prev.addEventListener("click",function(){go(idx-1);});
+  if(next)next.addEventListener("click",function(){go(idx+1);});
+  dots.forEach(function(d){
+    d.addEventListener("click",function(){go(parseInt(d.getAttribute("data-car-dot"),10));});
+  });
+  root.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();go(idx+1);}
+    else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();go(idx-1);}
+  });
+  /* mouse drag (touch swipe is native scroll-snap) */
+  var drag=null;
+  track.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse")return;
+    drag={x:e.clientX,left:track.scrollLeft,moved:0};
+  });
+  track.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var dx=e.clientX-drag.x;
+    if(Math.abs(dx)>4){drag.moved=Math.abs(dx);track.classList.add("dragging");}
+    if(drag.moved)track.scrollLeft=drag.left-dx;
+  });
+  function endDrag(){
+    if(!drag)return;
+    var moved=drag.moved; drag=null;
+    track.classList.remove("dragging");
+    if(moved>8){root.setAttribute("data-dragged-at",Date.now());go(idx);}
+  }
+  track.addEventListener("pointerup",endDrag);
+  track.addEventListener("pointercancel",endDrag);
+  track.addEventListener("pointerleave",endDrag);
+  var resizeTick=null;
+  window.addEventListener("resize",function(){
+    if(!document.body.contains(root))return;
+    clearTimeout(resizeTick);
+    resizeTick=setTimeout(function(){go(idx,false);},120);
+  });
+  sync();
+  return {go:go,index:function(){return idx;},count:slides.length,
+    wasDragged:function(){
+      return Date.now()-parseInt(root.getAttribute("data-dragged-at")||"0",10)<350;}};
+}
+
+/* ================= LIGHTBOX (prev/next, dots, swipe, keyboard) ================= */
+var lbItems=[], lbIdx=0, lbOnNav=null, lbSwipedAt=0;
+function updateLightbox(){
+  var item=lbItems[lbIdx]; if(!item)return;
+  var li=document.getElementById("lbImg");
+  li.src=item.src; li.alt=item.alt||"";
+  li.classList.remove("zoomed");
+  document.getElementById("lbScroll").classList.remove("zoomed");
+  document.getElementById("lbZoom").textContent="Zoom in";
+  document.getElementById("lbCap").textContent=
+    (lbIdx+1)+" / "+lbItems.length+(item.caption?" · "+item.caption:item.alt?" · "+item.alt:"");
+  document.getElementById("lbPrev").disabled=lbIdx===0;
+  document.getElementById("lbNext").disabled=lbIdx===lbItems.length-1;
+  var dots=document.getElementById("lbDots"), out="";
+  for(var i=0;i<lbItems.length;i++)
+    out+='<button type="button" class="car-dot'+(i===lbIdx?" on":"")
+      +'" data-lb-dot="'+i+'" aria-label="Go to picture '+(i+1)+' of '+lbItems.length+'"></button>';
+  dots.innerHTML=out;
+}
+function lbGo(i){
+  lbIdx=Math.max(0,Math.min(lbItems.length-1,i));
+  updateLightbox();
+  if(lbOnNav)lbOnNav(lbIdx);
+}
+function openLightbox(items,idx,onNav){
+  lbItems=items; lbIdx=idx||0; lbOnNav=onNav||null;
+  updateLightbox();
+  document.getElementById("lightbox").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeLightbox(){
+  document.getElementById("lightbox").classList.remove("show");
+  document.body.style.overflow="";
+}
+
 function bindPage(){
+  productCar=null; heroCar=null; journalCar=null;
+  var filtersToggle=document.getElementById("filtersToggle");
+  if(filtersToggle)filtersToggle.addEventListener("click",function(){
+    var panel=document.getElementById("shopFilters");
+    var open=panel.classList.toggle("open");
+    filtersToggle.setAttribute("aria-expanded",open);
+  });
+  var heroEl=document.getElementById("heroCarousel");
+  if(heroEl){
+    heroColour="Black";
+    heroCar=bindCarousel(heroEl,function(i){
+      var img=heroEl.querySelectorAll("[data-hero-img]")[i]; if(!img)return;
+      var p=byId(img.getAttribute("data-hero-img")); if(!p)return;
+      var card=document.getElementById("heroCard"),
+          cardImg=document.getElementById("heroCardImg"),
+          cardName=document.getElementById("heroCardName");
+      if(card)card.href="#/product/"+p.id;
+      if(cardImg)cardImg.src=img.src;
+      if(cardName)cardName.textContent=shortName(p)+" Tee";
+      preloadColours("tee-"+p.id);
+    });
+  }
+  var journalEl=document.getElementById("journalCarousel");
+  if(journalEl){
+    journalCar=bindCarousel(journalEl,function(i){
+      var slide=journalEl.querySelectorAll(".carousel__slide")[i],
+          cap=document.getElementById("journalCaption");
+      if(slide&&cap)cap.textContent=slide.getAttribute("data-caption")||"";
+    });
+    journalEl.querySelector(".carousel__track").addEventListener("click",function(){
+      if(journalCar.wasDragged())return;
+      var items=[];
+      journalEl.querySelectorAll(".carousel__slide").forEach(function(slide){
+        var img=slide.querySelector("img");
+        items.push({src:img.src,alt:img.alt,caption:slide.getAttribute("data-caption")||""});
+      });
+      openLightbox(items,journalCar.index(),function(i){journalCar.go(i);});
+    });
+  }
+  var productEl=document.getElementById("productCarousel");
+  if(productEl){
+    productCar=bindCarousel(productEl,function(i){
+      var p=currentProduct(); if(!p)return;
+      var v=productViews(p)[i]; if(!v)return;
+      state.view=v.key;
+      syncProductChrome();
+    });
+    productEl.querySelector(".carousel__track").addEventListener("click",function(){
+      if(productCar.wasDragged())return;
+      var p=currentProduct(); if(!p)return;
+      var items=productViews(p).map(function(v){
+        return {src:variantImg(v.base,state.colour),alt:v.alt,caption:v.caption};});
+      openLightbox(items,productCar.index(),function(i){productCar.go(i);});
+    });
+  }
   app.querySelectorAll("[data-fcolour]").forEach(function(b){
     b.addEventListener("click",function(){
       var c=b.getAttribute("data-fcolour");
@@ -2418,17 +2820,22 @@ function bindPage(){
       state.fColour="";state.fSize="";cardColour={};explicitColour={};route();
     });
   });
-  if(document.getElementById("heroImg"))preloadColours("tee-samurai-sample");
+  if(heroEl)preloadColours("tee-samurai-sample");
   app.querySelectorAll("[data-hero-colour]").forEach(function(b){
     b.addEventListener("click",function(){
-      var c=b.getAttribute("data-hero-colour"), p=byId("samurai-sample");
+      heroColour=b.getAttribute("data-hero-colour");
       app.querySelectorAll("[data-hero-colour]").forEach(function(x){
         x.classList.toggle("on",x===b);});
-      var hi=document.getElementById("heroImg"), hc=document.getElementById("heroCardImg"),
+      app.querySelectorAll("[data-hero-img]").forEach(function(img){
+        var p=byId(img.getAttribute("data-hero-img")); if(!p)return;
+        img.src=productImg(p,heroColour); img.alt=altText(p,heroColour);
+        img.setAttribute("data-colour",heroColour);
+      });
+      var current=heroEl?heroEl.querySelectorAll("[data-hero-img]")[heroCar?heroCar.index():0]:null,
+          hc=document.getElementById("heroCardImg"),
           hn=document.getElementById("heroColourName");
-      if(hi){hi.src=productImg(p,c);hi.alt=altText(p,c);}
-      if(hc)hc.src=productImg(p,c);
-      if(hn)hn.textContent=c;
+      if(hc&&current)hc.src=current.src;
+      if(hn)hn.textContent=heroColour;
     });
   });
   var pinBtn=document.getElementById("pinCheck");
@@ -2487,20 +2894,6 @@ function bindPage(){
     img.onerror=function(){toast("Could not build the card — try again in a moment.");};
     img.src=productImg(p,state.colour);
   });
-  var zw=document.getElementById("zoomWrap");
-  if(zw){
-    var openZoom=function(){
-      var img=document.getElementById("productImg");
-      var lb=document.getElementById("lightbox"), li=document.getElementById("lbImg");
-      li.src=img.src; li.alt=img.alt; li.classList.remove("zoomed");
-      document.getElementById("lbScroll").classList.remove("zoomed");
-      document.getElementById("lbZoom").textContent="Zoom in";
-      document.getElementById("lbCap").textContent=img.alt;
-      lb.classList.add("show"); document.body.style.overflow="hidden";
-    };
-    zw.addEventListener("click",openZoom);
-    zw.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openZoom();}});
-  }
   app.querySelectorAll("[data-filter]").forEach(function(b){
     b.addEventListener("click",function(){
       var k=b.getAttribute("data-filter");
@@ -2570,8 +2963,11 @@ function bindPage(){
   });
   app.querySelectorAll("[data-view]").forEach(function(b){
     b.addEventListener("click",function(){
-      state.view=b.getAttribute("data-view");
-      showProductView();
+      var p=currentProduct(); if(!p)return;
+      var views=productViews(p), idx=0;
+      views.forEach(function(v,i){if(v.key===b.getAttribute("data-view"))idx=i;});
+      state.view=views[idx].key;
+      if(productCar)productCar.go(idx); else showProductView();
     });
   });
   app.querySelectorAll("[data-size-guide]").forEach(function(b){
@@ -2626,43 +3022,32 @@ function setCardColour(id,colour){
   cardColour[id]=colour;
   syncCardColour(id);
 }
-function showProductView(){
+function syncProductChrome(){
   var p=currentProduct(); if(!p)return;
-  var isCat=p.id==="cat-sidecar";
-  var bases={main:"tee-"+p.id,second:isCat?"tee-cat-detail":"tee-front",
-             detail:isCat?"tee-cat-detail":"tee-"+p.id,fabric:"tee-front",fit:"tee-front"};
-  var captions={
-    main:isCat?"Front — small chest print":"Back — full artwork, centred, no box",
-    second:"Front — small tail-C, left chest",
-    detail:isCat?"Chest detail — cat print + tail mark":"Artwork detail — print close-up",
-    fabric:"Fabric — 240 GSM heavyweight cotton",
-    fit:"Fit — oversized drop shoulder, usual size"
-  };
+  var views=productViews(p), current=null;
+  views.forEach(function(v){if(v.key===state.view)current=v;});
   app.querySelectorAll("[data-view]").forEach(function(b){
     var on=b.getAttribute("data-view")===state.view;
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);
   });
-  app.querySelectorAll("[data-thumb-img]").forEach(function(img){
-    img.src=variantImg(bases[img.getAttribute("data-thumb-img")],state.colour);
-  });
-  var zw=document.getElementById("zoomWrap");
-  if(zw)zw.className="zoom-wrap view-"+state.view;
   var cap=document.getElementById("viewCaption");
-  if(cap)cap.textContent=captions[state.view]||"";
-  var img=document.getElementById("productImg");
-  if(img){
-    img.src=variantImg(bases[state.view],state.colour);
+  if(cap&&current)cap.textContent=current.caption;
+}
+function showProductView(){
+  var p=currentProduct(); if(!p)return;
+  var views=productViews(p), bases={};
+  views.forEach(function(v){bases[v.key]=v;});
+  syncProductChrome();
+  app.querySelectorAll("[data-thumb-img]").forEach(function(img){
+    var v=bases[img.getAttribute("data-thumb-img")];
+    if(v)img.src=variantImg(v.base,state.colour);
+  });
+  app.querySelectorAll("[data-slide-img]").forEach(function(img){
+    var v=bases[img.getAttribute("data-slide-img")]; if(!v)return;
+    img.src=variantImg(v.base,state.colour);
+    img.alt=v.alt;
     img.setAttribute("data-colour",state.colour);
-    img.style.objectPosition="center";
-    img.alt=state.view==="detail" ? "Artwork detail — "+altText(p,state.colour)
-      : state.view==="main" ? altText(p,state.colour)
-      : state.view==="fabric" ? "Close-up of the "+state.colour.toLowerCase()+" 240 GSM cotton fabric and hem"
-      : state.view==="fit" ? "Front of the "+state.colour.toLowerCase()+" oversized tee showing the drop-shoulder fit"
-      : (isCat ? "Close-up of the Cat Sidecar chest print and tail mark on a "
-                 +state.colour.toLowerCase()+" tee"
-               : "Front of the "+state.colour.toLowerCase()
-                 +" tee with the small tail-C chest mark");
-  }
+  });
 }
 function updateStickyMeta(){
   var m=document.getElementById("stickyMeta"), p=currentProduct();
@@ -2671,7 +3056,7 @@ function updateStickyMeta(){
   if(pv&&p)pv.textContent="Previewing: "+state.colour+" · Size "+state.size;
 }
 function currentProduct(){
-  var parts=(location.hash||"").replace(/^#\//,"").split("/");
+  var parts=(location.hash||"").replace(/^#\//,"").split("?")[0].split("/");
   return parts[0]==="product"?byId(parts[1]):null;
 }
 function addToCart(id,size,qty,colour){
@@ -2900,9 +3285,18 @@ document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeAll();});
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){closeAll();
-    document.getElementById("lightbox").classList.remove("show");
-    document.body.style.overflow="";}
+  var lbOpen=document.getElementById("lightbox").classList.contains("show");
+  if(lbOpen&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
+    e.preventDefault(); lbGo(lbIdx+(e.key==="ArrowRight"?1:-1)); return;
+  }
+  if(e.key==="Escape"){closeAll(); closeLightbox(); return;}
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+  if(document.body.classList.contains("drawer-open"))return;
+  if(document.querySelector(".modal.show"))return;
+  var car=productCar||journalCar;
+  if(car){e.preventDefault();car.go(car.index()+(e.key==="ArrowRight"?1:-1));}
 });
 
 /* newsletter + copy */
@@ -2929,19 +3323,36 @@ form.addEventListener("submit",function(e){
 });
 });
 
-document.getElementById("lbClose").addEventListener("click",function(){
-  document.getElementById("lightbox").classList.remove("show");
-  document.body.style.overflow="";
+document.getElementById("lbClose").addEventListener("click",closeLightbox);
+document.getElementById("lbPrev").addEventListener("click",function(){lbGo(lbIdx-1);});
+document.getElementById("lbNext").addEventListener("click",function(){lbGo(lbIdx+1);});
+document.getElementById("lbDots").addEventListener("click",function(e){
+  var d=e.target.closest?e.target.closest("[data-lb-dot]"):null;
+  if(d)lbGo(parseInt(d.getAttribute("data-lb-dot"),10));
 });
+(function(){
+  var startX=null;
+  var scroller=document.getElementById("lbScroll");
+  scroller.addEventListener("pointerdown",function(e){startX=e.clientX;});
+  scroller.addEventListener("pointerup",function(e){
+    if(startX===null)return;
+    var dx=e.clientX-startX; startX=null;
+    if(document.getElementById("lbImg").classList.contains("zoomed"))return;
+    if(Math.abs(dx)>42){lbSwipedAt=Date.now();lbGo(lbIdx+(dx<0?1:-1));}
+  });
+})();
 function toggleLbZoom(){
   var li=document.getElementById("lbImg"), on=li.classList.toggle("zoomed");
   document.getElementById("lbScroll").classList.toggle("zoomed",on);
   document.getElementById("lbZoom").textContent=on?"Zoom out":"Zoom in";
 }
 document.getElementById("lbZoom").addEventListener("click",toggleLbZoom);
-document.getElementById("lbImg").addEventListener("click",toggleLbZoom);
+document.getElementById("lbImg").addEventListener("click",function(){
+  if(Date.now()-lbSwipedAt<350)return;
+  toggleLbZoom();
+});
 document.getElementById("lightbox").addEventListener("click",function(e){
-  if(e.target===this){this.classList.remove("show");document.body.style.overflow="";}
+  if(e.target===this)closeLightbox();
 });
 loadStore();
 renderHeaderIcons();
