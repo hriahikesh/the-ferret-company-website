@@ -6,17 +6,24 @@ permissions:
 jobs:
   unzip:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Replace assets from archive
         run: |
+          asset_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="assets-upload-20261227") | .assets[] | select(.name=="assets.zip") | .id')
+          echo "Release asset id: $asset_id"
+          test -n "$asset_id"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > /tmp/assets.zip
+          ls -l /tmp/assets.zip
           python3 - <<'PY'
           import pathlib, shutil, zipfile
           root = pathlib.Path.cwd()
           dest = pathlib.Path('/tmp/unzipped')
           shutil.rmtree(dest, ignore_errors=True)
           dest.mkdir(parents=True)
-          with zipfile.ZipFile(root / 'assets.zip') as z:
+          with zipfile.ZipFile('/tmp/assets.zip') as z:
               for info in z.infolist():
                   p = pathlib.PurePosixPath(info.filename)
                   assert not p.is_absolute() and '..' not in p.parts, info.filename
@@ -43,10 +50,9 @@ jobs:
               for name in ('robots.txt', 'sitemap.xml'):
                   if (dest / name).is_file():
                       shutil.copyfile(dest / name, root / name)
-          (root / 'assets.zip').unlink()
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A assets assets.zip robots.txt sitemap.xml
+          git add -A assets robots.txt sitemap.xml
           git diff --cached --quiet && echo 'No changes' || git commit -m 'Replace assets from archive'
           git push
