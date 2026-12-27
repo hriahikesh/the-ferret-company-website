@@ -1,0 +1,50 @@
+name: Deploy website update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index and assets
+        run: |
+          set -eux
+          ls -la
+          rm -rf /tmp/unzip
+          mkdir -p /tmp/unzip
+          unzip -q assets.zip -d /tmp/unzip
+          find /tmp/unzip -maxdepth 3 -print | head -n 200
+          if [ -d /tmp/unzip/assets ]; then
+            SRC=/tmp/unzip/assets
+          else
+            DIRS=$(find /tmp/unzip -mindepth 1 -maxdepth 1 -type d ! -name __MACOSX | wc -l)
+            FILES=$(find /tmp/unzip -mindepth 1 -maxdepth 1 -type f ! -name .DS_Store | wc -l)
+            if [ "$DIRS" -eq 1 ] && [ "$FILES" -eq 0 ]; then
+              SRC=$(find /tmp/unzip -mindepth 1 -maxdepth 1 -type d ! -name __MACOSX)
+              if [ -d "$SRC/assets" ]; then SRC="$SRC/assets"; fi
+            else
+              SRC=/tmp/unzip
+            fi
+          fi
+          echo "Asset source: $SRC"
+          rm -rf assets
+          mkdir assets
+          cp -a "$SRC"/. assets/
+          rm -rf assets/__MACOSX assets/assets
+          find assets -name .DS_Store -delete
+          find assets -type f | sort | head -n 200
+          echo "Asset file count: $(find assets -type f | wc -l)"
+          mv -f the-ferret-company-website.html index.html
+          rm -f assets.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html assets assets.zip the-ferret-company-website.html
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update website: black buttons, rust accent and refreshed assets"
+            git push
+          fi
