@@ -153,7 +153,7 @@ function cardHTML(p,rank){
     +'<div class="card__media">'
     +'<a href="#/product/'+p.id+'" aria-label="'+p.name+'">'
     +(p.badge?'<span class="badge">'+p.badge+'</span>':"")
-    +'<img data-card-img="'+p.id+'" data-colour="'+colour+'" src="'+productImg(p,colour)+'" alt="'+altText(p,colour)+'" width="1080" height="1350">'
+    +'<img data-card-img="'+p.id+'" data-colour="'+colour+'" src="'+productImg(p,colour)+'" alt="'+altText(p,colour)+'" width="1600" height="2000">'
     +(rank?'<span class="rank">'+rank+'</span>':"")
     +'</a>'
     +'<button class="wish-btn'+(wished?" on":"")+'" data-wish="'+p.id+'" '
@@ -196,7 +196,7 @@ function tilesHTML(){
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
-      +'<img src="'+c.img+'" alt="'+c.name+' collection — oversized T-shirt" width="720" height="900">'
+      +'<img src="'+c.img+'" alt="'+c.name+' collection — oversized T-shirt" width="1600" height="2000">'
       +'<span class="tile__body"><small>'+c.n+'</small><h3>'+c.name+'</h3>'
       +'<p>'+c.text+'</p><span class="tile__cta">View</span></span></a>';
   }).join("")+'</div>';
@@ -238,7 +238,7 @@ ARTICLES[2].gallery=[
  ["tee-moon-phases","Moon Phases — print checked wash after wash","Moon Phases full-back print on a black oversized T-shirt"]];
 function articleCard(a){
   return '<a class="article" href="#/journal/'+a.id+'">'
-    +'<img src="'+a.img+'" alt="" loading="lazy" decoding="async" width="720" height="900">'
+    +'<img src="'+a.img+'" alt="" loading="lazy" decoding="async" width="1600" height="2000">'
     +'<span class="article__body"><time>'+a.date+'</time><h3>'+a.title+'</h3>'
     +'<p>'+a.excerpt+'</p><span class="read-more">Read article →</span></span></a>';
 }
@@ -267,57 +267,6 @@ function trustStrip(){
     +items.map(function(t){
       return '<div class="trust__item">'+icon(t[0])+'<div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>';
     }).join("")+'</div></section>';
-}
-
-/* Seller-photo sample: ONE tee (Samurai, black + white) redone as
-   full-frame studio photos for approval. Every other design keeps
-   its current photo until this style is approved. */
-var SAMPLE_PHOTOS=[
- {colour:"Black",src:"assets/sample-samurai-black.webp",
-  alt:"Samurai Full-Back Oversized Tee in black — full-frame studio photo, back view, red scarf artwork printed large across the back",
-  note:"Own backdrop, own shadow, clean edges"},
- {colour:"White",src:"assets/sample-samurai-white.webp",
-  alt:"Samurai Full-Back Oversized Tee in white — full-frame studio photo, back view, red scarf artwork printed large across the back with white fabric showing through the ink",
-  note:"No black patch behind the art"}
-];
-function sampleFigures(zoom){
-  return '<div class="sample-grid">'+SAMPLE_PHOTOS.map(function(s,i){
-    var img='<img src="'+s.src+'" alt="'+s.alt+'" width="1080" height="1353" loading="lazy" decoding="async">';
-    return '<figure class="sample-fig">'
-      +(zoom?'<button type="button" data-sample-zoom="'+i+'" aria-label="Zoom the '+s.colour.toLowerCase()+' Samurai sample photo">'+img+'</button>'
-            :'<a href="#/sample" aria-label="See the Samurai photo sample up close">'+img+'</a>')
-      +'<figcaption><b>Samurai — '+s.colour+'</b><span>'+s.note+'</span></figcaption></figure>';
-  }).join("")+'</div>';
-}
-function sampleChecks(){
-  return '<ul class="sample-checks">'
-   +["Full-frame photo — backdrop and floor shadow are in the picture, nothing pasted on",
-      "Clean garment edges — no halo, no fringe, no blurred border",
-      "Print ink sits in the fabric — no box or patch around the artwork",
-      "Black and white shot separately — different folds, not a recolour"]
-     .map(function(t){return '<li>'+icon("check")+'<span>'+t+'</span></li>';}).join("")
-   +'</ul>';
-}
-function sampleSection(){
-  return '<section class="section sample-band"><div class="wrap">'
-   + secHead("Photo sample · Approval first","One tee, shot like a seller photo",
-       "Only the Samurai tee has been redone — black and white, full-frame studio photos with their own backdrop and shadow. The other 19 designs keep their current photos until this style is approved.",
-       "#/sample","See it up close")
-   + sampleFigures(false) + sampleChecks()
-   +'<div class="sample-ctas"><a class="btn" href="#/sample">Check the sample up close</a>'
-   +'<a class="btn btn--outline" href="#/product/samurai-sample">Shop Samurai</a></div>'
-   +'</div></section>';
-}
-function pageSample(){
-  return '<section class="wrap"><div class="page-head">'
-   +'<p class="kicker">Photo sample · Approval first</p>'
-   +'<h1>Samurai, seller-photo style</h1>'
-   +'<p>One tee first: the Samurai full-back in black and white, each shot full-frame in the studio — its own backdrop, floor shadow, folds and drape. No cut-out, no recolour, no fringe, no box around the art. Tap a photo to zoom and check the edges. The other 19 designs stay as they are until this style is approved.</p>'
-   +'</div><div style="padding:28px 0 8px">'
-   + sampleFigures(true) + sampleChecks()
-   +'<div class="sample-ctas"><a class="btn" href="#/product/samurai-sample">Shop Samurai</a>'
-   +'<a class="btn btn--outline" href="#/home">Back to home</a></div>'
-   +'</div></section><div class="section--tight"></div>';
 }
 
 function pageHome(){
@@ -354,7 +303,7 @@ function pageHome(){
         +'<a class="btn btn--outline" href="#/shop">All 20 designs</a></div>'
         +'</div>'
         +'<div class="hero-slide__media"><img data-hero-img="'+prod.id+'" data-colour="Black" src="'
-        +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1440" height="1152"'
+        +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1600" height="1280"'
         +(i===0?' fetchpriority="high"':'')+' decoding="async"></div>'
         +'</div>';
     }).join("")
@@ -368,8 +317,6 @@ function pageHome(){
     }).join("")
   +'<span class="heroColourName">Black</span></div>'
   +'</div></section>'
-
-  + sampleSection()
 
   +'<section class="section"><div class="wrap">'+tilesHTML()+'</div></section>'
 
@@ -929,7 +876,6 @@ function route(){
     html=pageSearch(params.q);title="Search — THE FERRET COMPANY";navKey="";page="search";
   }
   else if(page==="search"){html=pageSearch(safeDecode(arg||""));title="Search — THE FERRET COMPANY";navKey="";}
-  else if(page==="sample"){html=pageSample();title="Samurai photo sample — THE FERRET COMPANY";navKey="";}
   else if(page==="faq"){html=pageFaq();title="FAQ — THE FERRET COMPANY";}
   else if(page==="track"){html=pageTrack();title="Track your order — THE FERRET COMPANY";}
   else if(page==="shop"){
@@ -1174,13 +1120,6 @@ function closeLightbox(){
 
 function bindPage(){
   productCar=null; heroCar=null; journalCar=null;
-  app.querySelectorAll("[data-sample-zoom]").forEach(function(b){
-    b.addEventListener("click",function(){
-      openLightbox(SAMPLE_PHOTOS.map(function(s){
-        return {src:s.src,alt:s.alt,caption:"Samurai — "+s.colour};}),
-        parseInt(b.getAttribute("data-sample-zoom"),10)||0);
-    });
-  });
   var filtersToggle=document.getElementById("filtersToggle");
   if(filtersToggle)filtersToggle.addEventListener("click",function(){
     var panel=document.getElementById("shopFilters");
