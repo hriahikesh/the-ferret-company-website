@@ -75,12 +75,13 @@ var COLOURS=[
  {name:"Maroon",hex:"#6e2434"},{name:"Sage",hex:"#a9bfa8"}
 ];
 /* cards open in a mix of colours, not a wall of black */
-var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Beige","Maroon","Sage",
- "Black","Olive","White","Beige","Black","Maroon","Sage","White","Olive","Beige","Maroon","Sage"];
+/* fine white-line designs open on dark tees so the original artwork reads as drawn */
+var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Black","Maroon","Sage",
+ "Black","Olive","Black","Maroon","Black","Maroon","Olive","Black","Olive","Maroon","Maroon","Black"];
 function defaultColour(p){var i=PRODUCTS.indexOf(p);
   return DEFAULT_COLOURS[((i%DEFAULT_COLOURS.length)+DEFAULT_COLOURS.length)%DEFAULT_COLOURS.length];}
 function cardColourOf(p){return cardColour[p.id]||state.fColour||defaultColour(p);}
-var cart=[], wishlist=[], cardColour={}, preloaded={}, promoCode="", promoMsgText="",
+var cart=[], wishlist=[], cardColour={}, cardSize={}, preloaded={}, promoCode="", promoMsgText="",
     STORE_KEY="tfco_preview_v1";
 function saveStore(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify(
@@ -170,13 +171,16 @@ function cardHTML(p,rank){
       }).join("")
     +'</div>'
     + priceRow(p,colour)
-    +'<div class="quick"><div class="quick__sizes">'
+    +'<div class="quick"><div class="quick__sizes" role="group" aria-label="Select a size for '+shortName(p)+'">'
     + SIZES.map(function(s){
-        return '<button data-quick="'+p.id+'" data-qsize="'+s+'"'
-          +(state.fSize===s?' class="on"':"")+' aria-pressed="'+(state.fSize===s)+'"'
-          +' aria-label="Add '+shortName(p)+' size '+s+' to cart">'+s+'</button>';
+        var sel=(cardSize[p.id]||state.fSize||"M")===s;
+        return '<button type="button" data-quick="'+p.id+'" data-qsize="'+s+'"'
+          +(sel?' class="on"':"")+' aria-pressed="'+sel+'"'
+          +' aria-label="Select size '+s+' for '+shortName(p)+'">'+s+'</button>';
       }).join("")
-    +'</div></div></div></div>';
+    +'</div>'
+    +'<button type="button" class="card-add-btn" data-card-add="'+p.id+'">Add to cart</button>'
+    +'</div></div></div>';
 }
 var TAIL='<svg class="tail-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
   +'<path d="M20.5 3.5c-6.5.6-12 4.6-13.4 10.2-.9 3.6 1.6 6.8 5.2 6.8 3 0 5.2-2.2 5.2-4.9 0-2.4-1.8-4.1-4-4.1-1.9 0-3.4 1.4-3.4 3.2"'
@@ -401,7 +405,7 @@ function pageShop(filter){
         +'aria-label="Preview all in '+c.name+'" title="'+c.name+'" aria-pressed="'+(state.fColour===c.name)+'">'
         +'<i style="background:'+c.hex+'"></i></button>';
     }).join("")+'</div></fieldset>'
-  +'<fieldset class="fgroup" style="border:0;margin:0;padding:0"><legend class="flabel">Your size (quick-add)</legend><div class="fchips">'
+  +'<fieldset class="fgroup" style="border:0;margin:0;padding:0"><legend class="flabel">Your size</legend><div class="fchips">'
   + SIZES.map(function(z){
       return '<button type="button" class="fchip'+(state.fSize===z?" on":"")+'" data-fsize="'+z+'" '
         +'aria-pressed="'+(state.fSize===z)+'">'+z+'</button>';
@@ -622,6 +626,7 @@ function pageProduct(id){
   var views=productViews(p);
   var wished=!!wishEntry(p.id);
   return '<div class="wrap">'
+  +'<button type="button" class="back-btn" data-back data-fallback="#/shop/'+p.cat+'" aria-label="Go back">\u2190 Back</button>'
   +'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/home">Home</a> / '
   +'<a href="#/shop">Oversized Tees</a> / <a href="#/shop/'+p.cat+'">'+CATS[p.cat]+'</a> / '+shortName(p)+'</nav>'
   +'<div class="product">'
@@ -723,6 +728,7 @@ function pageJournal(id){
   var a=null;ARTICLES.forEach(function(x){if(x.id===id)a=x;});
   if(!a)return pageNotFound("That journal article does not exist.");
   return '<div class="wrap"><section class="section"><article class="prose">'
+    +'<button type="button" class="back-btn" data-back data-fallback="#/journal" aria-label="Go back">\u2190 Back</button>'
     +'<nav class="breadcrumb" style="padding:0 0 24px"><a href="#/home">Home</a> / <a href="#/journal">Journal</a></nav>'
     +'<h1 style="font-size:clamp(30px,4.4vw,44px);font-weight:600;margin-bottom:8px;line-height:1.15">'+a.title+'</h1>'
     +'<p class="meta">'+a.date+' · THE FERRET COMPANY</p>'
@@ -1380,11 +1386,24 @@ function bindPage(){
   if(buy)buy.addEventListener("click",function(){addCurrent(true);});
   app.querySelectorAll("[data-quick]").forEach(function(b){
     b.addEventListener("click",function(){
-      var p=byId(b.getAttribute("data-quick")), colour=cardColourOf(p);
+      var p=byId(b.getAttribute("data-quick"));
+      cardSize[p.id]=b.getAttribute("data-qsize");
       app.querySelectorAll('[data-quick="'+p.id+'"]').forEach(function(x){
         var on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);});
-      addToCart(p.id,b.getAttribute("data-qsize"),1,colour);
-      toast(shortName(p)+" ("+colour+", "+b.getAttribute("data-qsize")+") — tucked into your cart.");
+    });
+  });
+  app.querySelectorAll("[data-card-add]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=byId(b.getAttribute("data-card-add")), colour=cardColourOf(p);
+      var size=cardSize[p.id]||state.fSize||"M";
+      addToCart(p.id,size,1,colour);
+      toast(shortName(p)+" ("+colour+", "+size+") \u2014 tucked into your cart.");
+    });
+  });
+  app.querySelectorAll("[data-back]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(window.history.length>1)window.history.back();
+      else location.hash=b.getAttribute("data-fallback")||"#/home";
     });
   });
   app.querySelectorAll("[data-wish]").forEach(function(b){
