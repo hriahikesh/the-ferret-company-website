@@ -1,0 +1,36 @@
+name: Unzip assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and replace assets
+        run: |
+          curl -L -o /tmp/assets.zip https://github.com/hriahikesh/the-ferret-company-website/releases/download/assets-upload-20261227-1942/assets.zip
+          rm -rf assets
+          mkdir -p assets
+          unzip -o /tmp/assets.zip -d assets
+          if [ -d assets/assets ]; then mv assets/assets/* assets/ && rmdir assets/assets; fi
+          ls -la assets
+          echo 'Tee design files:'
+          ls -lh assets/tee-*.png
+          python3 - <<'PY'
+          import re, pathlib, sys
+          html = pathlib.Path('index.html').read_text()
+          refs = sorted(set(re.findall(r'assets/[^"\' )]+', html)))
+          missing = [r for r in refs if not pathlib.Path(r).exists()]
+          print('Referenced assets:', refs)
+          print('Missing:', missing)
+          sys.exit(1 if missing else 0)
+          PY
+      - name: Commit assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          git commit -m 'Replace assets from archive' || echo 'No changes'
+          git push
