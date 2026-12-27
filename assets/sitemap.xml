@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- THE FERRET COMPANY sitemap.
+     Deploy note: copy to the site root as /sitemap.xml and replace
+     each <loc> with the absolute URL on the final domain. The store
+     uses hash routes (#/shop, #/product/...) which search engines
+     treat as one page, so only the home page is listed until real
+     product URLs exist. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>index.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
