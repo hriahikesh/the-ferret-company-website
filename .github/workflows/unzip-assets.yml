@@ -1,0 +1,52 @@
+name: Unzip assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets from archive
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil, zipfile
+          root = pathlib.Path.cwd()
+          dest = pathlib.Path('/tmp/unzipped')
+          shutil.rmtree(dest, ignore_errors=True)
+          dest.mkdir(parents=True)
+          with zipfile.ZipFile(root / 'assets.zip') as z:
+              for info in z.infolist():
+                  p = pathlib.PurePosixPath(info.filename)
+                  assert not p.is_absolute() and '..' not in p.parts, info.filename
+              z.extractall(dest)
+          for junk in [dest / '__MACOSX', dest / '.DS_Store']:
+              if junk.is_dir(): shutil.rmtree(junk)
+              elif junk.exists(): junk.unlink()
+          tops = {p.name for p in dest.iterdir()}
+          print('Archive top level:', sorted(tops))
+          if 'assets' in tops:
+              assert tops <= {'assets', 'robots.txt', 'sitemap.xml'}, tops
+              assert (dest / 'assets').is_dir()
+              source = dest / 'assets'
+          else:
+              assert 'index.html' not in tops, tops
+              assert tops, 'empty archive'
+              source = dest
+          count = sum(1 for p in source.rglob('*') if p.is_file())
+          print('Asset files:', count)
+          assert count > 0
+          shutil.rmtree(root / 'assets')
+          shutil.copytree(source, root / 'assets')
+          if source != dest:
+              for name in ('robots.txt', 'sitemap.xml'):
+                  if (dest / name).is_file():
+                      shutil.copyfile(dest / name, root / name)
+          (root / 'assets.zip').unlink()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A assets assets.zip robots.txt sitemap.xml
+          git diff --cached --quiet && echo 'No changes' || git commit -m 'Replace assets from archive'
+          git push
