@@ -158,7 +158,7 @@ h1,h2,h3,h4{margin:0}
 .cat-chip span{font-size:12.5px;color:var(--grey);font-weight:500}
 
 /* collection tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .tile{position:relative;text-decoration:none;border-radius:14px;overflow:hidden;
   background:var(--sand);display:block}
 .tile img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:center 42%;
@@ -918,7 +918,7 @@ b,strong{font-weight:600}
 .quick{margin-top:10px}
 .quick p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* collection tiles: image carries the card, panel never half-empty */
-.tile img{aspect-ratio:4/4.2}
+.tile img{aspect-ratio:16/10}
 .tile__body{padding:44px 22px 20px}
 /* thumbs: equal columns whether 4 or 5 views, detail is a real crop */
 .thumbs{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}

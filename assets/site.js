@@ -62,12 +62,12 @@ var PRODUCTS=[
   desc:"A temple at sunrise, rays and steps drawn like a blueprint for devotion."},
  {id:"geometry-snake",name:"Snake Geometry Oversized Tee",cat:"sacred",
   desc:"A serpent coiled through circles and a crescent moon — old symbol, fine lines."},
- {id:"samurai-sample",name:"Samurai Full-Back Oversized Tee",cat:"sample",badge:"Sample piece",
-  desc:"Our first sample: the samurai at full-back size, edge to edge with no box around the art."},
- {id:"cat-sidecar",name:"Cat Sidecar Chest-Print Tee",cat:"sample",badge:"Sample piece",
+ {id:"samurai-sample",name:"Samurai Full-Back Oversized Tee",cat:"creative",
+  desc:"The samurai at full-back size, edge to edge with no box around the art."},
+ {id:"cat-sidecar",name:"Cat Sidecar Chest-Print Tee",cat:"creative",
   desc:"Goggles on, scarf flying — the cat rides in the sidecar as a small chest print, with the tail mark on the other side."}
 ];
-var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",sample:"Sample Pieces"};
+var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry"};
 var PRICE=1099, SIZES=["S","M","L","XL","XXL"];
 var COLOURS=[
  {name:"Black",hex:"#232323"},{name:"White",hex:"#ffffff"},
@@ -147,7 +147,7 @@ function priceRow(p,colour){
   return '<div class="price-row"><p class="price">'+money(PRICE)+'</p>'
     +'<span class="card__colour-name" data-card-colour-name="'+p.id+'">'+colour+'</span></div>';
 }
-function cardHTML(p,rank){
+function cardHTML(p,rank,opts){
   var wished=!!wishEntry(p.id), colour=cardColourOf(p);
   return '<div class="card">'
     +'<div class="card__media">'
@@ -171,7 +171,8 @@ function cardHTML(p,rank){
       }).join("")
     +'</div>'
     + priceRow(p,colour)
-    +'<div class="quick"><div class="quick__sizes" role="group" aria-label="Select a size for '+shortName(p)+'">'
+    +((opts&&opts.simple)?""
+    :'<div class="quick"><div class="quick__sizes" role="group" aria-label="Select a size for '+shortName(p)+'">'
     + SIZES.map(function(s){
         var sel=(cardSize[p.id]||state.fSize||"M")===s;
         return '<button type="button" data-quick="'+p.id+'" data-qsize="'+s+'"'
@@ -180,7 +181,7 @@ function cardHTML(p,rank){
       }).join("")
     +'</div>'
     +'<button type="button" class="card-add-btn" data-card-add="'+p.id+'">Add to cart</button>'
-    +'</div></div></div>';
+    +'</div>')+'</div></div>';
 }
 var TAIL='<svg class="tail-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
   +'<path d="M20.5 3.5c-6.5.6-12 4.6-13.4 10.2-.9 3.6 1.6 6.8 5.2 6.8 3 0 5.2-2.2 5.2-4.9 0-2.4-1.8-4.1-4-4.1-1.9 0-3.4 1.4-3.4 3.2"'
@@ -193,12 +194,10 @@ function secHead(kicker,title,sub,linkHref,linkText){
 }
 function tilesHTML(){
   var cols=[
-    {key:"creative",n:"8 designs",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
-     text:"Colour, film, ink — and one cat with a driving licence."},
+    {key:"creative",n:"10 designs",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
+     text:"Colour, film, ink — a samurai, and one cat with a driving licence."},
     {key:"sacred",n:"10 designs",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
-     text:"Fine lines, compasses and quiet cosmic energy."},
-    {key:"sample",n:"2 designs",img:IMG["tee-cat-sidecar-sage"],name:"Sample Pieces",
-     text:"First off the press — the two that started the burrow."}
+     text:"Fine lines, compasses and quiet cosmic energy."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
@@ -238,8 +237,8 @@ ARTICLES[1].gallery=[
  ["tee-samurai-ink","Samurai Ink — quiet in front, story behind","Samurai Ink full-back print on a black oversized T-shirt"],
  ["tee-sacred-geometry-colour","Sacred Geometry — the design that started it","Sacred Geometry full-back print on a black oversized T-shirt"]];
 ARTICLES[2].gallery=[
- ["tee-samurai-sample-maroon","Samurai sample — full-back, no box","Samurai full-back sample print on a maroon oversized T-shirt"],
- ["tee-cat-sidecar-sage","Cat Sidecar sample — chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
+ ["tee-samurai-sample-maroon","Samurai Full-Back — no box around the art","Samurai full-back sample print on a maroon oversized T-shirt"],
+ ["tee-cat-sidecar-sage","Cat Sidecar — the small chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
  ["tee-front-olive","The tee itself — heavyweight cotton front","Front of the olive oversized T-shirt with the small tail-C chest mark"],
  ["tee-moon-phases","Moon Phases — print checked wash after wash","Moon Phases full-back print on a black oversized T-shirt"]];
 function articleCard(a){
@@ -285,7 +284,7 @@ function tickerHTML(){
 }
 function pageHome(){
   var heroSlides=[
-    {id:"samurai-sample",theme:"ink",tag:"Sample piece · Full-back",
+    {id:"samurai-sample",theme:"ink",tag:"Creative Variety · Full-back",
      cta:"Shop Samurai",head:'Samurai<br><span class="accent">Full-Back</span>',
      sub:"Ink and ember across the whole back, edge to edge, no box around the art. The ferret approves. Quietly."},
     {id:"geometric-tiger",theme:"rust",tag:"Creative Variety",
@@ -294,7 +293,7 @@ function pageHome(){
     {id:"moon-phases",theme:"midnight",tag:"Creative Variety",
      cta:"Shop Moon",head:'Moon<br><span class="accent">Phases</span>',
      sub:"The moon, phase by phase, down the centre of the back — for night owls and other nocturnal creatures."},
-    {id:"cat-sidecar",theme:"cream",tag:"Sample piece · Chest print",
+    {id:"cat-sidecar",theme:"cream",tag:"Creative Variety · Chest print",
      cta:"Shop Cat",head:'Cat<br><span class="accent">Sidecar</span>',
      sub:"Goggles on, scarf flying. A cat, a sidecar, zero explanation — small on the chest, big on charm."}
   ];
@@ -334,7 +333,7 @@ function pageHome(){
 
   + tickerHTML()
   +'<section class="section"><div class="wrap">'
-  + secHead("Three boards, one burrow","Pick your corner",
+  + secHead("Two boards, one burrow","Pick your corner",
       "Every design lives on the same heavy tee — only the art changes.",null,"")
   + tilesHTML()+'</div></section>'
 
@@ -469,7 +468,7 @@ var FAQ_ITEMS=[
  ["Shipping and delivery?","Shipping across India is planned from launch, with free shipping and cash on delivery intended — both confirmed at checkout when the store opens. Use the pincode checker on a product page for the planned delivery window."],
  ["Returns and size exchange?","Easy size exchange is part of the launch plan; the exact window and steps will be published on the Returns page before checkout opens. Damaged or misprinted items will be replaced or refunded."],
  ["How do I track an order?","Orders are not open yet, so there is nothing to track. Once the store launches, every order gets a tracking link by email and WhatsApp."],
- ["Only T-shirts?","Tees first, then hoodies, caps, totes, mugs, stickers, pet gear, posters and socks — see the Collections page."],
+ ["Only T-shirts?","Tees first, then hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees — see the Collections page. Joggers and full lowers are not in our print partner\u2019s catalogue yet."],
  ["How do I contact you?","Our inbox and Instagram handle are announced at launch. Until then, use the Contact page to copy a message ready to send, and join the burrow list for launch news."]
 ];
 function pageFaq(){
@@ -491,27 +490,30 @@ function pageTrack(){
 }
 
 function pageCollections(){
-  var coming=[["Hoodies","The same designs, winter edition. Heavyweight fleece, big back art."],
-    ["Caps","A small tail mark in rust and teal."],
-    ["Tote bags","Everyday carry with gallery artwork."],
-    ["Mugs","Morning chai with the ferret."],
-    ["Stickers","Laptops, bottles, diaries — packs of all twenty designs."],
-    ["Pet gear","Bandanas and tiny tees for the real sidecar club."],
-    ["Posters","The art from your back, framed on your wall."],
-    ["Socks","Geometry and paw patterns, down to your feet."]];
+  var coming=[["Hoodies","440 GSM heavyweight oversized and 320 GSM pullovers — same designs, winter edition, big back art."],
+    ["Zipper hoodies","320 GSM zip-ups with the tail mark on the chest and the story on the back."],
+    ["Sweatshirts","320 GSM crewnecks for the in-between weather."],
+    ["Shorts","240 GSM French-terry shorts, relaxed fit — our first bottom wear, made to pair with the tees."],
+    ["Acid-wash tees","The oversized tee in a 240 GSM acid wash — every piece a little different."],
+    ["Polo tees","220 GSM piqué polos with a small tail mark, for days that ask for a collar."],
+    ["Kids tees","Infant, toddler and kids sizes — the cat in the sidecar was made for this."],
+    ["Classic-fit tees","A lighter 180 GSM everyday fit for the same twenty designs."]];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Shop by collection</p><h1>Collections</h1>'
-  +'<p>Two boards, one story — colourful, different and connected. Plus the two sample pieces.</p></div>'
+  +'<p>Two boards, one story — ten designs each, colourful, different and connected.</p></div>'
   +'<section class="section section--tight"><nav class="collection-index" aria-label="Collections">'
-  +[["creative","Creative Variety","8 designs"],["sacred","Sacred Geometry","10 designs"],["sample","Sample Pieces","2 designs"]]
+  +[["creative","Creative Variety","10 designs"],["sacred","Sacred Geometry","10 designs"]]
     .map(function(c){return '<a href="#/shop/'+c[0]+'"><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span aria-hidden="true">→</span></a>';}).join("")
   +'</nav></section>'
   +'<section class="section section--flush">'
   + secHead("Coming later","Then, everything else",
-      "The store is built to grow. Each category below gets its own shelf when it is ready.","","")
+      "Same designs, more silhouettes — each category below gets its own shelf when it is ready.","","")
   +'<div class="coming">'+coming.map(function(c){
       return '<div class="coming-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><span>Coming soon</span></div>';
-    }).join("")+'</div></section></div>';
+    }).join("")+'</div>'
+  +'<p class="colour-note" style="margin-top:20px">Looking for joggers or full lowers? '
+  +'Our print partner does not make them yet — French-terry shorts are the bottom-wear pick for now, '
+  +'and joggers are first on the list the moment they land.</p></section></div>';
 }
 
 function pageAbout(){
@@ -528,7 +530,7 @@ function pageAbout(){
   +'<p>The brand whispers on the chest; the art speaks on the back. No giant logos — just the tail, '
   +'curled into a C.</p>'
   +'<p>Drop 01 opens after the sample passes its wash test. After that, fresh designs every month, '
-  +'and new categories — hoodies, caps, totes and more — as the store grows.</p>'
+  +'and new categories — hoodies, sweatshirts, shorts and more — as the store grows.</p>'
   +'<a class="btn" href="#/shop" style="margin-top:8px">Shop tees</a></div>'
   +'</div></section>'
   +'<section class="section section--flush"><div class="split">'
@@ -552,7 +554,7 @@ function pageContact(){
   var faqs=[
     ["When does the store open?","First the Samurai and Cat Sidecar samples arrive, then the wash test. If fabric and print both pass, checkout opens. Join the burrow list in the footer to hear first."],
     ["What will it cost?","The Drop 01 preview price is "+money(PRICE)+" flat — 240 GSM heavyweight cotton, oversized fit, S–XXL. Free shipping and COD are planned at launch and confirmed at checkout."],
-    ["Only T-shirts?","Tees first, then everything: hoodies, caps, totes, mugs, stickers, pet gear, posters and socks. See the Collections page."],
+    ["Only T-shirts?","Tees first, then hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees. See the Collections page. Joggers and full lowers are not in our print partner\u2019s catalogue yet."],
     ["Will there be more designs?","Yes — a fresh board every month after launch. If a style is on your mind, tell us in the form."],
     ["How do I pick a size?","Your usual size for the oversized fall, one down for a neater fit. The final size chart lands on the About page once the sample is approved."]
   ];
@@ -711,7 +713,7 @@ function pageProduct(id){
   +'</div></div></div></div>'
   +'<section class="section section--soft"><div class="wrap">'
   + secHead("Keep browsing","You may also like","","#/shop/"+p.cat,"More "+CATS[p.cat])
-  +'<div class="grid">'+related.map(function(x){return cardHTML(x);}).join("")+'</div>'
+  +'<div class="grid">'+related.map(function(x){return cardHTML(x,null,{simple:true});}).join("")+'</div>'
   +'</div></section>'
   +'<div class="sticky-spacer"></div>'
   +'<div class="sticky-buy"><div><p class="price">'+money(PRICE)+'</p><small id="stickyMeta">'+state.colour+' · Size '+state.size+'</small></div>'
@@ -789,7 +791,7 @@ var CATNAV=[
   ["#/shop","All Tees","shop"],
   ["#/shop/creative","Creative Variety","creative"],
   ["#/shop/sacred","Sacred Geometry","sacred"],
-  ["#/shop/sample","Sample Pieces","sample"],
+  ["#/collections","Collections","collections"],
   ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ];
 document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
@@ -798,8 +800,7 @@ document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
 document.getElementById("drawerNav").innerHTML=[
   ["#/home","Home",""],["#/shop","All Tees","shop"],
   ["#/shop/creative","Creative Variety","creative"],["#/shop/sacred","Sacred Geometry","sacred"],
-  ["#/shop/sample","Sample Pieces","sample"],
-  ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
+  ["#/collections","Collections","collections"],["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ].map(function(n){
   return '<a href="'+n[0]+'" data-nav="'+n[2]+'">'+n[1]+'<span aria-hidden="true">→</span></a>';
 }).join("");
@@ -900,10 +901,11 @@ function route(){
   else if(page==="faq"){html=pageFaq();title="FAQ — THE FERRET COMPANY";}
   else if(page==="track"){html=pageTrack();title="Track your order — THE FERRET COMPANY";}
   else if(page==="shop"){
+    if(arg==="sample")arg="creative";
     if(arg&&!CATS[arg]){html=pageNotFound("That collection does not exist.");title="Not found — THE FERRET COMPANY";navKey="";}
     else{html=pageShop(arg||"all");navKey=arg&&CATS[arg]&&arg!=="all"?arg:"shop";}
   }
-  else if(page==="collections"){html=pageCollections();navKey="";}
+  else if(page==="collections"){html=pageCollections();navKey="collections";}
   else if(page==="about")html=pageAbout();
   else if(page==="contact")html=pageContact();
   else if(page==="journal"){html=pageJournal(arg);navKey="";}
