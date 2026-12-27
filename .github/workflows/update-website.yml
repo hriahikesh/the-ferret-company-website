@@ -1,0 +1,38 @@
+name: Update website
+on:
+  push:
+    paths:
+      - 'staging/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply staged website update
+        run: |
+          set -euo pipefail
+          test -f staging/the-ferret-company-website.html
+          test -f staging/assets.zip
+          mv staging/the-ferret-company-website.html index.html
+          rm -rf /tmp/assets-extract
+          mkdir -p /tmp/assets-extract
+          unzip -q staging/assets.zip -d /tmp/assets-extract
+          echo "Extracted files:"
+          find /tmp/assets-extract -type f | sort
+          if [ -d /tmp/assets-extract/assets ]; then SRC=/tmp/assets-extract/assets; elif [ "$(find /tmp/assets-extract -mindepth 1 -maxdepth 1 -type d | wc -l)" = "1" ] && [ -z "$(find /tmp/assets-extract -mindepth 1 -maxdepth 1 -type f -print -quit)" ]; then SRC=$(find /tmp/assets-extract -mindepth 1 -maxdepth 1 -type d); else SRC=/tmp/assets-extract; fi
+          test -n "$(find "$SRC" -type f -print -quit)"
+          rm -rf assets
+          mkdir assets
+          cp -a "$SRC"/. assets/
+          rm -rf assets/__MACOSX
+          find assets -name .DS_Store -delete
+          rm -rf staging .github/workflows/update-website.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Update website index and assets" || echo "No changes"
+          git push
