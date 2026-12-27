@@ -1711,3 +1711,9 @@ img[data-colour]{filter:none!important}
 .product-carousel .view-detail img,
 .thumbs .thumb__img.view-detail img{transform:none}
 .product-carousel .view-detail:hover img{transform:scale(1.04)}
+
+/* ===== aligned print area: whole tee always in frame, design never cropped ===== */
+.hero-slide__media{background:#E7E3D9}
+.hero-slide__media img{object-fit:contain;object-position:center}
+.article img,.prose>img,.banner__media img{object-fit:contain;background:#E7E3D9}
+@media (max-width:880px){.tile img{aspect-ratio:4/4.2}}

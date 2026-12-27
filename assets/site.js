@@ -210,7 +210,7 @@ var ARTICLES=[
  {id:"why-we-wear-art",date:"December 2026",img:IMG["tee-geometry-meditation-sage"],
   title:"Why We Wear Art on Our Backs",
   excerpt:"The front of the tee whispers. The back does the talking. On quiet logos, loud artwork, and why we put the story behind you.",
-  body:["Most logos shout from the chest. Ours is a small tail curled into a C, sitting quietly on the left side. The artwork gets the full back — big, edge to edge, with no box around it.",
+  body:["Most logos shout from the chest. Ours is a small tail curled into a C, sitting quietly on the left side. The artwork gets the back — big and centred inside the print area, with no box around it.",
         "There is something honest about art you cannot see while wearing it. You chose it, you carry it, and it speaks to everyone walking behind you. Sacred geometry, samurai ink, a cat in a sidecar — the back is where the story lives.",
         "That is the whole idea of THE FERRET COMPANY: subtle in front, curious at the back."]},
  {id:"wash-test",date:"December 2026",img:IMG["tee-samurai-sample-maroon"],
