@@ -539,7 +539,6 @@ h1,h2,h3,h4{margin:0}
   .header__icons .icon-btn{width:40px}
   .header__icons{gap:0}
   .icon-btn small{display:none}
-  #accountBtn{display:none}
   .logo{gap:8px;min-width:0}
   .logo__mark{width:36px;height:36px;border-radius:9px}
   .logo__mark img{width:25px;height:25px}
@@ -1104,13 +1103,222 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
   .announce{font-size:10.5px;letter-spacing:.04em}
 }
 </style>
+<style>
+/* ===== cleanup pass: one spacing scale (4/8/12/16/24/32/48), rust diet,
+   consistent buttons, cart void + toast fixes ===== */
+:root{--grey:#4F4F4F}
+/* --- rust diet: black chrome, rust only for sale/count/heart/focus --- */
+.logo__sub,.footer__brand small{color:var(--grey)}
+.cat-nav a{color:var(--ink2);padding:12px 16px}
+.cat-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.cat-nav a.on,.cat-nav a.hot{color:var(--ink);border-bottom-color:var(--ink)}
+.sec-head .kicker,.page-head .kicker,.newsletter small{color:var(--grey)}
+.newsletter small{color:#DCE9E5}
+.hero h1 .gold{color:var(--ink)}
+.hero h1 .outline{-webkit-text-stroke-color:var(--ink)}
+.hero__price .off{background:var(--rust);color:#fff}
+.hero__card span{color:var(--ink)}
+.badge,.badge.rust,.badge.teal,.badge.gold{background:var(--ink);color:#fff}
+.vendor{background:var(--soft);color:var(--ink2)}
+.previewing{background:var(--soft);color:var(--ink2)}
+.shop-note,.free-ship{background:var(--soft);border:1px solid var(--line);color:var(--ink2)}
+.banner--rust .banner__copy,.banner--teal .banner__copy{background:var(--soft);color:var(--ink)}
+.banner__copy small{color:var(--grey)}
+.offer-box{border:1px dashed var(--line);background:var(--soft)}
+.offer-box b{color:var(--ink2)}
+.stock-dot{background:var(--ink)}
+.trust__item svg,.cart-trust svg,.trust-row svg,.shop-note svg{color:var(--ink2)}
+.accordion summary::after{color:var(--ink)}
+.size-guide-btn,.read-more,.clear-filters,.search-all,.breadcrumb a:hover,
+.card__title a:hover,.footer nav a:hover{color:var(--ink)}
+.menu-drawer nav a span{color:var(--grey)}
+.thumb.on .thumb__img{border-color:var(--ink)}
+.thumb.on .thumb__label{color:var(--ink)}
+.card__swatch.on i,.hero-swatch.on i,.fswatch.on i{outline:2px solid var(--ink);outline-offset:2px}
+.colour-btn.on{outline:2px solid var(--ink);outline-offset:2px}
+.tile__body small{color:var(--gold)}
+.tile:hover .tile__cta{background:#fff;color:var(--ink)}
+.article time{color:var(--grey)}
+.off{color:var(--rust-d)}
+.count-badge{background:var(--rust)}
+.wish-btn.on svg,.wish-big.on svg{color:var(--rust);fill:var(--rust)}
+.announce b{color:#fff}
+.announce i{color:#fff}
+/* --- buttons: black primary on light, white on dark, one size language --- */
+.btn{background:var(--ink);border-color:var(--ink);color:#fff;min-height:48px;
+  padding:12px 24px;gap:8px;font-size:15px;font-weight:600}
+.btn:hover{background:#2E2E2E;border-color:#2E2E2E;color:#fff}
+.btn--outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--outline:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn--light,.newsletter .btn,.tile__cta{background:#fff;color:var(--ink);border-color:#fff}
+.btn--light:hover,.newsletter .btn:hover{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+.btn--small{min-height:40px;padding:8px 16px;font-size:13px}
+.view-all{min-height:48px;padding:12px 24px;display:inline-flex;align-items:center}
+.filter-btn,.fchip{min-height:48px;padding:12px 16px}
+.quick__sizes button{height:44px}
+.size-btn{height:48px}
+.promo-row button{min-height:48px;padding:0 16px}
+.pin-row .btn{min-height:48px}
+/* --- one spacing scale for layout --- */
+.wrap{padding:0 24px}
+.announce .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
+.header{gap:24px;min-height:64px}
+.section{padding:48px 0}
+.sec-head{gap:16px 24px;margin-bottom:24px}
+.sec-head .kicker,.page-head .kicker{margin:0 0 8px}
+.sec-head p{margin:8px 0 0}
+.hero__copy{padding:48px}
+.hero__tag{margin-bottom:24px;padding:8px 12px}
+.hero__sub{margin:16px 0 0}
+.hero__price{gap:12px;margin:24px 0}
+.hero__ctas{gap:12px}
+.hero-colours{gap:8px;margin-top:24px}
+.hero__chip{top:16px;right:16px;padding:8px 12px}
+.hero__card{left:16px;bottom:16px;gap:12px;padding:8px 16px 8px 8px}
+.tiles{gap:16px}
+.tile__body{padding:48px 24px 24px}
+.tile__body p{margin:0 0 16px}
+.grid{gap:32px 16px}
+.card__info{padding:12px 0 0}
+.card__title{margin:0;min-height:1.3em}
+.card__colours{margin-top:8px;max-width:264px}
+.card__swatch{height:44px}
+.card__swatch i{width:22px;height:22px}
+.price-row{gap:8px;margin-top:8px;padding-top:0;align-items:baseline}
+.card__colour-name{font-size:13px;color:var(--grey);margin-left:auto}
+.quick{margin-top:12px}
+.quick__sizes{gap:8px}
+.badge{top:12px;left:12px;padding:4px 8px}
+.wish-btn{top:8px;right:8px;width:44px;height:44px}
+.trust__item{gap:16px;padding:24px}
+.fit{gap:48px}
+.spec-list{margin:24px 0 32px}
+.spec-list div{gap:24px;padding:12px 0}
+.banner__copy{padding:48px}
+.banner__copy p{margin:0 0 24px}
+.newsletter{padding:48px 0}
+.newsletter__row{gap:32px}
+.newsletter form{gap:8px}
+.newsletter p{margin:8px 0 0}
+.footer{padding:48px 0 0}
+.footer__grid{grid-template-columns:2fr 1fr 1fr;gap:32px;padding-bottom:32px}
+.footer__brand{gap:12px;margin-bottom:16px}
+.footer h4{margin:0 0 16px}
+.footer nav a{min-height:44px;display:flex;align-items:center;padding:8px 0}
+.footer__bottom{gap:16px;padding:16px 0 24px}
+.page-head{padding:32px 0 0}
+.page-head p{margin:12px 0 0}
+.toolbar{gap:8px;padding:24px 0 16px}
+.filters{gap:16px 24px;padding:16px 0 0}
+.filters .fgroup{gap:8px}
+.fchips{gap:8px}
+.shop-note{gap:12px;padding:16px;margin:24px 0 0}
+.breadcrumb{padding:24px 0 0}
+.product{gap:48px;padding:24px 0 48px}
+.thumbs{gap:8px;margin-top:12px}
+.thumb__label{margin-top:8px}
+.vendor{margin:0 0 12px;padding:4px 8px}
+.previewing{margin:12px 0 0;padding:4px 8px}
+.product__price{gap:12px;margin:16px 0 4px}
+.product__desc{margin:16px 0 24px}
+.offer-box{padding:16px;margin:0 0 24px}
+.field-label{margin:0 0 12px}
+.colours{gap:8px;margin-bottom:8px}
+.colour-note{margin:0 0 24px}
+.sizes{gap:8px;margin-bottom:24px}
+.buy-row{gap:8px}
+.buy-note{margin:12px 0 0;text-align:left}
+.pin-row{gap:8px;margin-top:8px}
+.pin-msg{margin:8px 0 0}
+.trust-row{gap:8px;margin-top:24px}
+.trust-row span{padding:12px 8px}
+.accordion{margin-top:32px}
+.accordion summary{padding:16px 0;min-height:48px}
+.accordion details p{padding:0 0 16px}
+.split{gap:48px}
+.form-grid{gap:16px}
+.field{gap:8px}
+.field input,.field textarea{padding:12px 16px}
+.contact-info div{padding:16px 0}
+.journal{gap:16px}
+.article__body{padding:24px}
+.coming{gap:16px}
+.coming-card{padding:24px}
+.coming-card p{margin:8px 0 16px}
+.collection-index{border-top:1px solid var(--line)}
+.collection-index a{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  text-decoration:none;padding:24px 0;border-bottom:1px solid var(--line);min-height:64px}
+.collection-index b{display:block;font-size:20px;font-weight:600}
+.collection-index small{color:var(--grey);font-size:13px}
+.collection-index a:hover b{text-decoration:underline;text-underline-offset:4px}
+.search-hit{gap:12px;padding:8px}
+.search-results{padding:8px}
+.empty-state{padding:48px 16px}
+.suggest{gap:8px;margin-top:16px}
+/* --- cart/wishlist drawer: foot follows items, no void --- */
+.drawer{overflow-y:auto}
+.drawer__head{padding:16px 24px}
+.drawer__body{flex:none;overflow:visible;padding:0 24px}
+.drawer__foot{padding:16px 24px 24px;margin-top:0}
+.cart-item{gap:16px;padding:16px 0}
+.cart-edit{gap:8px;margin-top:8px}
+.free-ship{padding:12px;margin:0 0 16px}
+.promo-row{gap:8px;margin:0 0 8px}
+.promo-msg{margin:0 0 8px}
+.cart-trust{margin-top:16px;padding-top:12px;gap:8px}
+.cart-empty{padding:48px 16px}
+.menu-drawer .drawer__body{flex:1}
+.menu-drawer nav a{padding:16px 0;min-height:56px}
+/* --- toast: bottom, clear of header/thumbs; above sticky bar on phone --- */
+.toast{top:auto;left:24px;right:auto;transform:translateY(16px);
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toast.show{transform:translateY(0)}
+body.drawer-open .toast{left:24px}
+@media (max-width:880px){
+  .wrap{padding:0 16px}
+  .header{gap:8px;min-height:56px}
+  .section{padding:32px 0}
+  .sec-head{margin-bottom:16px}
+  .hero__copy{padding:24px 16px 32px}
+  .hero__tag{margin-bottom:16px}
+  .hero__price{margin:16px 0}
+  .hero-colours{margin-top:16px;gap:4px}
+  .hero-swatch{width:44px;height:44px}
+  .grid{gap:24px 12px}
+  .card__title{min-height:2.6em}
+  .card__colours{max-width:none}
+  .card__swatch{height:44px}
+  .card__swatch i{width:20px;height:20px}
+  .tiles{gap:16px}
+  .tile__body{padding:32px 16px 16px}
+  .trust__item{padding:16px;gap:12px}
+  .fit,.split{gap:32px}
+  .banner__copy{padding:24px 16px 32px}
+  .newsletter__row{gap:24px}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer__grid>div:first-child{grid-column:1/-1}
+  .product{gap:32px;padding:16px 0 32px}
+  .sizes{gap:8px}
+  .sticky-buy{gap:12px;padding:12px 16px;
+    padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{left:16px;right:16px;max-width:none;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.drawer-open .toast{bottom:auto;top:calc(112px + env(safe-area-inset-top,0px))}
+  .drawer__head,.drawer__body,.drawer__foot{padding-left:16px;padding-right:16px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .hero__ctas{gap:8px}
+  .announce{font-size:11px;letter-spacing:.04em}
+}
+</style>
 </head>
 <body>
 
 <div class="announce"><div class="wrap">
-  <span>Drop 01 opening soon</span><span class="sep">|</span>
-  <span>Preview <b>₹1,099</b> flat</span><span class="sep hide-m">|</span>
-  <span class="hide-m">Checkout opens after the wash test</span>
+  <span>Opening soon</span><span class="sep">·</span>
+  <span><b>₹1,099</b> flat</span><span class="sep hide-m">·</span>
+  <span class="hide-m">Checkout after the wash test</span>
 </div></div>
 
 <div class="header-wrap">
@@ -1123,7 +1331,6 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
     </a>
     <div class="search-box" id="searchBoxDesktop"></div>
     <div class="header__icons">
-      <button class="icon-btn" id="accountBtn" aria-label="Account"></button>
       <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist"></button>
       <button class="icon-btn" id="cartBtn" aria-label="Cart"></button>
     </div>
@@ -1139,13 +1346,13 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
     <div>
       <small>First dibs, always</small>
       <h2>Join the burrow list</h2>
-      <p>Join the burrow list for first news when Drop 01 opens. Your email is saved only in this browser until the store inbox opens — no spam, ferrets are busy.</p>
+      <p>First news when the store opens. Saved only in this browser until our inbox opens — no spam, ferrets are busy.</p>
     </div>
     <div>
     <form id="newsletterForm" novalidate>
       <label class="sr-only" for="newsletterEmail">Email address</label>
       <input id="newsletterEmail" type="email" placeholder="Enter your email address" autocomplete="email" aria-describedby="newsletterMsg">
-      <button class="btn" type="submit">Join the list</button>
+      <button class="btn btn--light" type="submit">Join</button>
     </form>
     <p class="form-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
     </div>
@@ -1160,26 +1367,15 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
           <span class="logo__mark"><img src="data:image/webp;base64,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" alt=""></span>
           <span><b>The Ferret Company</b><small>T.F.Co</small></span>
         </div>
-        <p>Curious by nature. Oversized 240 GSM heavyweight tees with a small tail on the chest
-        and full artwork on the back — every kind of art, one heavy tee.</p>
-        <div class="pay-chips" aria-label="Launch status">
-          <span>Opening soon</span><span>Checkout after wash test</span><span>Instagram handle at launch</span>
-        </div>
+        <p>Curious by nature. A small tail on the chest, full artwork on the back —
+        every kind of art, one heavy tee.</p>
       </div>
-      <div><h4>Shop</h4><nav aria-label="Shop">
-        <a href="#/shop">All oversized tees</a>
-        <a href="#/shop/creative">Creative variety</a>
-        <a href="#/shop/sacred">Sacred geometry</a>
-        <a href="#/shop/sample">Sample pieces</a>
-        <a href="#/collections">Collections</a>
-      </nav></div>
       <div><h4>Help</h4><nav aria-label="Help">
         <a href="#/faq">FAQ</a>
         <a href="#/contact">Contact us</a>
         <a href="#/policy/shipping">Shipping policy</a>
         <a href="#/policy/returns">Returns &amp; exchange</a>
         <a href="#/about">Size &amp; fit</a>
-        <a href="#/track">Track your order</a>
       </nav></div>
       <div><h4>Company</h4><nav aria-label="Company">
         <a href="#/about">About us</a>
@@ -1190,7 +1386,7 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
     </div>
     <div class="footer__bottom">
       <span>© 2026 THE FERRET COMPANY · T.F.Co</span>
-      <span>Made in India · Preview prices in INR (₹)</span>
+      <span>Made in India · Prices in INR (₹)</span>
     </div>
   </div>
 </footer>
@@ -1216,12 +1412,6 @@ img[data-colour="Sage"]{filter:contrast(1.05) saturate(1.12)}
     <button class="icon-btn" data-close aria-label="Close menu"></button></div>
   <div class="drawer__body">
     <nav id="drawerNav"></nav>
-    <div class="menu-cats">
-      <a href="#/shop">All tees</a>
-      <a href="#/shop/creative">Creative variety</a>
-      <a href="#/shop/sacred">Sacred geometry</a>
-      <a href="#/shop/sample">Sample pieces</a>
-    </div>
   </div>
 </aside>
 
@@ -1281,25 +1471,25 @@ function icon(n){
 
 /* Approved designs only — every photo shows the design on the tee */
 var PRODUCTS=[
- {id:"sacred-geometry-colour",name:"Sacred Geometry Oversized Tee",cat:"sacred",badge:"Drop 01",
+ {id:"sacred-geometry-colour",name:"Sacred Geometry Oversized Tee",cat:"sacred",
   desc:"A meditating figure inside gold, rust and teal geometry. The design that started the whole collection."},
  {id:"vintage-film-tokyo",name:"Vintage Film Tokyo Oversized Tee",cat:"creative",
   desc:"A candid street frame from Tokyo, 1997 — film borders, warm light, no posing."},
  {id:"samurai-ink",name:"Samurai Ink Oversized Tee",cat:"creative",
   desc:"Hand-drawn anime ink, a lone swordsman under a brushed circle. Quiet, sharp, unmistakable."},
- {id:"geometric-tiger",name:"Geometric Tiger Oversized Tee",cat:"creative",badge:"Drop 01",
+ {id:"geometric-tiger",name:"Geometric Tiger Oversized Tee",cat:"creative",
   desc:"A tiger built from shards of rust, teal and gold. Wild, but make it geometry."},
  {id:"retro-sunset-wave",name:"Retro Sunset Wave Oversized Tee",cat:"creative",
   desc:"An '82 sunset over a rolling wave, palms on the side. A postcard you can wear."},
  {id:"moon-phases",name:"Moon Phases Oversized Tee",cat:"creative",
-  desc:"The moon, phase by phase, in fine white line down the back. The quietest design in the drop."},
+  desc:"The moon, phase by phase, down the centre of the back. The quietest design in the drop."},
  {id:"abstract-face",name:"Abstract Face Oversized Tee",cat:"creative",
   desc:"Colour brushwork and dripping paint — a face that refuses to sit still."},
  {id:"alpine-travel",name:"Alpine Travel Oversized Tee",cat:"creative",
   desc:"A vintage national-park poster: peaks, pines and one still lake. Est. 1972, explore more."},
  {id:"pet-biker",name:"Pet Biker Oversized Tee",cat:"creative",
   desc:"Helmet on, paws on the handlebar. For riders whose favourite co-pilot has whiskers."},
- {id:"geometry-meditation",name:"Meditation Geometry Oversized Tee",cat:"sacred",badge:"Drop 01",
+ {id:"geometry-meditation",name:"Meditation Geometry Oversized Tee",cat:"sacred",
   desc:"Fine-line meditation inside concentric sacred circles, chakras drawn down the spine."},
  {id:"geometry-tiger",name:"Tiger Geometry Oversized Tee",cat:"sacred",
   desc:"A tiger's face mapped in compass lines and triangles — symmetry with teeth."},
@@ -1318,7 +1508,7 @@ var PRODUCTS=[
  {id:"geometry-snake",name:"Snake Geometry Oversized Tee",cat:"sacred",
   desc:"A serpent coiled through circles and a crescent moon — old symbol, fine lines."},
  {id:"samurai-sample",name:"Samurai Full-Back Oversized Tee",cat:"sample",badge:"Sample piece",
-  desc:"Our first sample: the samurai at full-back size, edge to edge with no box around the art. This is the piece going through the wash test."},
+  desc:"Our first sample: the samurai at full-back size, edge to edge with no box around the art."},
  {id:"cat-sidecar",name:"Cat Sidecar Chest-Print Tee",cat:"sample",badge:"Sample piece",
   desc:"Goggles on, scarf flying — the cat rides in the sidecar as a small chest print, with the tail mark on the other side."}
 ];
@@ -1334,7 +1524,7 @@ var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Beige","Maroon","S
  "Black","Olive","White","Beige","Black","Maroon","Sage","White","Olive","Beige","Maroon","Sage"];
 function defaultColour(p){var i=PRODUCTS.indexOf(p);
   return DEFAULT_COLOURS[((i%DEFAULT_COLOURS.length)+DEFAULT_COLOURS.length)%DEFAULT_COLOURS.length];}
-function cardColourOf(p){return cardColour[p.id]||defaultColour(p);}
+function cardColourOf(p){return state.fColour||cardColour[p.id]||defaultColour(p);}
 var cart=[], wishlist=[], cardColour={}, explicitColour={}, preloaded={},
     STORE_KEY="tfco_preview_v1";
 function saveStore(){
@@ -1381,12 +1571,10 @@ function altText(p,colour){
     ? p.name+" — small chest print on a "+colour+" oversized T-shirt, front view"
     : p.name+" — full-back print on a "+colour+" oversized T-shirt";
 }
-function badgeClass(b){
-  if(b==="Sample piece")return " rust";
-  return "";
-}
-function priceRow(){
-  return '<div class="price-row"><p class="price">'+money(PRICE)+'</p></div>';
+function badgeClass(b){return "";}
+function priceRow(p,colour){
+  return '<div class="price-row"><p class="price">'+money(PRICE)+'</p>'
+    +'<span class="card__colour-name" data-card-colour-name="'+p.id+'">'+colour+'</span></div>';
 }
 function cardHTML(p,rank){
   var wished=!!wishEntry(p.id), colour=cardColourOf(p);
@@ -1401,10 +1589,8 @@ function cardHTML(p,rank){
     +'aria-label="'+(wished?"Remove ":"Add ")+shortName(p)+(wished?" from":" to")+' wishlist" '
     +'aria-pressed="'+wished+'">'+icon("heart")+'</button>'
     +'</div>'
-    +'<div class="card__info"><p class="card__brand"><span>T.F.Co</span>'
-    +'<span class="card__colour-name" data-card-colour-name="'+p.id+'">'+colour+'</span></p>'
-    +'<h3 class="card__title"><a href="#/product/'+p.id+'">'+p.name+'</a></h3>'
-    +'<p class="card__cat">'+CATS[p.cat]+' · Oversized</p>'
+    +'<div class="card__info">'
+    +'<h3 class="card__title"><a href="#/product/'+p.id+'">'+shortName(p)+'</a></h3>'
     +'<div class="card__colours" role="group" aria-label="Choose a colour for '+shortName(p)+'">'
     + COLOURS.map(function(c){
         return '<button type="button" class="card__swatch'+(colour===c.name?" on":"")+'" '
@@ -1413,9 +1599,8 @@ function cardHTML(p,rank){
           +'aria-pressed="'+(colour===c.name)+'"><i style="background:'+c.hex+'"></i></button>';
       }).join("")
     +'</div>'
-    +'<div class="rating">240 GSM · 6 colours</div>'
-    + priceRow()
-    +'<div class="quick"><p>Quick add · size</p><div class="quick__sizes">'
+    + priceRow(p,colour)
+    +'<div class="quick"><div class="quick__sizes">'
     + SIZES.map(function(s){
         return '<button data-quick="'+p.id+'" data-qsize="'+s+'"'
           +(state.fSize===s?' class="on"':"")
@@ -1431,18 +1616,18 @@ function secHead(kicker,title,sub,linkHref,linkText){
 }
 function tilesHTML(){
   var cols=[
-    {key:"creative",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
-     text:"Colour, film, ink, retro and the road — 8 designs, "+money(PRICE)+" flat"},
-    {key:"sacred",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
-     text:"Fine white line and compass geometry — 10 designs, "+money(PRICE)+" flat"},
-    {key:"sample",img:IMG["tee-cat-sidecar-sage"],name:"Sample Pieces",
-     text:"First off the press, in the wash test — 2 designs, "+money(PRICE)+" flat"}
+    {key:"creative",n:"8 designs",img:IMG["tee-geometric-tiger-maroon"],name:"Creative Variety",
+     text:"Colour, film, ink, retro and the road."},
+    {key:"sacred",n:"10 designs",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
+     text:"Fine line and compass geometry."},
+    {key:"sample",n:"2 designs",img:IMG["tee-cat-sidecar-sage"],name:"Sample Pieces",
+     text:"First off the press."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
       +'<img src="'+c.img+'" alt="'+c.name+' collection — oversized T-shirt" decoding="async" width="720" height="900">'
-      +'<span class="tile__body"><small>Drop 01 · Opening soon</small><h3>'+c.name+'</h3>'
-      +'<p>'+c.text+'</p><span class="tile__cta">View designs</span></span></a>';
+      +'<span class="tile__body"><small>'+c.n+'</small><h3>'+c.name+'</h3>'
+      +'<p>'+c.text+'</p><span class="tile__cta">View</span></span></a>';
   }).join("")+'</div>';
 }
 var ARTICLES=[
@@ -1477,10 +1662,10 @@ function articleCard(a){
 /* ================= PAGES ================= */
 function trustStrip(){
   var items=[
-    ["shield","Wash Test First","Samples washed and checked before checkout opens"],
-    ["layers","240 GSM Heavyweight","Thick cotton, oversized drop-shoulder fit"],
-    ["check","6 Colours · S–XXL","Every design in black, white, beige, olive, maroon and sage"],
-    ["truck","Shipping at Launch","Free shipping and COD planned — confirmed when we open"]
+    ["layers","Heavyweight Cotton","Thick fabric, oversized drop-shoulder fit"],
+    ["check","6 Colours · S–XXL","Black, white, beige, olive, maroon and sage"],
+    ["shield","Small Front, Big Back","Tail mark on the chest, artwork behind"],
+    ["truck","Shipping at Launch","Free shipping and COD planned"]
   ];
   return '<section class="trust"><div class="wrap trust__grid">'
     +items.map(function(t){
@@ -1491,23 +1676,16 @@ function trustStrip(){
 function pageHome(){
   var newDrops=["samurai-sample","sacred-geometry-colour","geometric-tiger","cat-sidecar",
                 "geometry-meditation","vintage-film-tokyo","geometry-owl","retro-sunset-wave"].map(byId);
-  var cats=[
-    ["#/shop",IMG["tee-samurai-ink-white"],"All Oversized Tees","20 designs"],
-    ["#/shop/creative",IMG["tee-abstract-face-beige"],"Creative Variety","8 designs"],
-    ["#/shop/sacred",IMG["tee-geometry-butterfly-sage"],"Sacred Geometry","10 designs"],
-    ["#/shop/sample",IMG["tee-cat-sidecar-maroon"],"Sample Pieces","2 designs"]
-  ];
   return ''
   +'<section class="hero"><div class="hero__grid">'
   +'<div class="hero__copy">'
-  +'<span class="hero__tag">Drop 01 · Opening soon · 20 designs</span>'
+  +'<span class="hero__tag">20 designs · 6 colours</span>'
   +'<h1 class="display">Oversized<br><span class="gold">Graphic</span><br><span class="outline">Tees</span></h1>'
-  +'<p class="hero__sub">240 GSM heavyweight cotton, drop shoulders, full-back artwork '
-  +'and only a small tail mark on the chest. Preview every design in six colours — '
-  +'checkout opens after the sample wash test.</p>'
+  +'<p class="hero__sub">Heavyweight cotton, drop shoulders, full-back artwork '
+  +'and only a small tail mark on the chest.</p>'
   +'<div class="hero__price"><b>'+money(PRICE)+'</b>'
-  +'<span class="preview-note">flat preview price, every design</span></div>'
-  +'<div class="hero__ctas"><a class="btn" href="#/shop">Preview the drop</a>'
+  +'<span class="preview-note">flat, every design</span></div>'
+  +'<div class="hero__ctas"><a class="btn" href="#/shop">Shop tees</a>'
   +'<a class="btn btn--outline" href="#/collections">Explore collections</a></div>'
   +'<div class="hero-colours"><span>See it in</span>'
   + COLOURS.map(function(c){
@@ -1515,35 +1693,22 @@ function pageHome(){
         +'aria-label="See hero tee in '+c.name+'" title="'+c.name+'"><i style="background:'+c.hex+'"></i></button>';
     }).join("")
   +'<span id="heroColourName" style="text-transform:none;letter-spacing:0">Black</span></div>'
-  +'<div class="hero__perks">'
-  +'<span>'+icon("layers")+'240 GSM heavyweight</span>'
-  +'<span>'+icon("check")+'Sizes S–XXL</span>'
-  +'<span>'+icon("shield")+'Wash test in progress</span>'
-  +'</div></div>'
+  +'</div>'
   +'<div class="hero__media">'
   +'<img id="heroImg" src="'+IMG["tee-samurai-sample"]+'" alt="Samurai full-back artwork on a black oversized T-shirt" fetchpriority="high" decoding="async">'
   +'<a class="hero__card" href="#/product/samurai-sample">'
   +'<img id="heroCardImg" src="'+IMG["tee-samurai-sample"]+'" alt="">'
   +'<span style="color:inherit"><b>Samurai Full-Back Tee</b>'
-  +'<span>'+money(PRICE)+' preview</span></span></a>'
+  +'<span>'+money(PRICE)+'</span></span></a>'
   +'</div></div></section>'
-
-  +'<section class="section" style="padding-bottom:8px"><div class="wrap">'
-  + secHead("Start here","Shop by category","","#/collections","All collections")
-  +'<div class="cat-strip">'+cats.map(function(c){
-      return '<a class="cat-chip" href="'+c[0]+'"><img src="'+c[1]+'" alt="'+c[2]+'" decoding="async" width="720" height="900">'
-        +'<b>'+c[2]+'</b><span>'+c[3]+'</span></a>';
-    }).join("")+'</div>'
-  +'</div></section>'
 
   +'<section class="section"><div class="wrap">'+tilesHTML()+'</div></section>'
 
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("Drop 01 preview","Eight to start with",
-      "Tap a colour dot to see each tee in that colour. Open a design for front, back and zoom views.",
+  + secHead("The drop","Eight to start with",
+      "Tap a colour dot to see each tee in that colour.",
       "#/shop","View all 20")
   +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
-  +'<div style="text-align:center;margin-top:44px"><a class="btn btn--outline" href="#/shop">See all 20 designs</a></div>'
   +'</div></section>'
 
   + trustStrip()
@@ -1552,7 +1717,7 @@ function pageHome(){
   +'<figure class="fit__media" style="margin:0">'
   +'<img src="'+IMG["tee-front-maroon"]+'" alt="Front of the maroon oversized T-shirt with the small cream tail-C mark on the left chest">'
   +'<figcaption>Front: small tail-C mark, left chest — nothing else</figcaption></figure>'
-  +'<div><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d);margin:0 0 6px">The tee itself</p>'
+  +'<div><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d);margin:0 0 8px">The tee itself</p>'
   +'<h2 class="display" style="font-size:clamp(38px,4.6vw,56px)">Heavy fabric.<br>Clean fall.</h2>'
   +'<div class="spec-list">'
   +'<div><b>Fabric</b><span>240 GSM heavyweight cotton</span></div>'
@@ -1561,12 +1726,9 @@ function pageHome(){
   +'<div><b>Colours</b><span>Black · White · Beige · Olive · Maroon · Sage</span></div>'
   +'<div><b>Back</b><span>Big centred artwork, below the collar toward the hem, no box</span></div>'
   +'<div><b>Sizes</b><span>S · M · L · XL · XXL</span></div>'
-  +'<div><b>Preview price</b><span>'+money(PRICE)+' flat, every design</span></div>'
   +'</div>'
-  +'<div style="display:flex;gap:12px;flex-wrap:wrap">'
-  +'<a class="btn" href="#/shop">Preview the drop</a>'
   +'<button class="btn btn--outline" data-size-guide type="button">Size guide</button>'
-  +'</div></div></div></section>';
+  +'</div></div></section>';
 }
 
 function pageShop(filter){
@@ -1580,10 +1742,9 @@ function pageShop(filter){
   PRODUCTS.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
   var active=state.fColour||state.fSize;
   return '<div class="wrap">'
-  +'<div class="page-head"><p class="kicker">Drop 01 · Opening soon</p>'
+  +'<div class="page-head"><p class="kicker">Oversized tees</p>'
   +'<h1>'+CATS[filter]+'</h1>'
-  +'<p>Oversized tees in six colours — black, white, beige, olive, maroon and sage. 240 GSM heavyweight cotton, sizes S–XXL. '
-  +'Small tail on the chest, full art on the back. Preview price '+money(PRICE)+' flat.</p></div>'
+  +'<p>Six colours, sizes S–XXL. Small tail on the chest, full art on the back.</p></div>'
   +'<div class="toolbar">'
   + Object.keys(CATS).map(function(k){
       return '<button class="filter-btn'+(filter===k?" on":"")+'" data-filter="'+k+'">'
@@ -1608,15 +1769,12 @@ function pageShop(filter){
       return '<button type="button" class="fchip'+(state.fSize===z?" on":"")+'" data-fsize="'+z+'" '
         +'aria-pressed="'+(state.fSize===z)+'">'+z+'</button>';
     }).join("")+'</div></div>'
-  +'<div class="fgroup"><span class="flabel">Price</span>'
-  +'<span class="price-flat">'+money(PRICE)+' flat — every design</span></div>'
   +(active?'<button type="button" class="clear-filters" id="clearFilters">Clear filters</button>':"")
   +'</div>'
   +'<p class="shop-note">'+icon("shield")
-  +'<span>Preview only for now — checkout opens after the sample wash test. '
-  +'Quick-add sizes to plan your drop; your cart is saved in this browser.</span></p>'
+  +'<span>Preview only — checkout opens at launch. Quick-add a size to plan your drop.</span></p>'
   +(shown.length
-    ? '<div class="grid" style="padding:34px 0 76px">'
+    ? '<div class="grid" style="padding:32px 0 48px">'
       +shown.map(function(p){return cardHTML(p);}).join("")+'</div>'
     : '<div class="empty-state"><h2>Nothing here yet</h2>'
       +'<p>Clear the filters to see all '+counts[filter]+' designs here.</p>'
@@ -1645,12 +1803,12 @@ function pageSearch(q){
     return '<div class="wrap"><div class="empty-state"><h2>No results for “'+esc(q)+'”</h2>'
       +'<p>No Drop 01 design matches that. Check the spelling, or try one of these:</p>'
       +'<div class="suggest">'+suggest+'</div>'
-      +'<p style="margin-top:26px"><a class="btn btn--outline" href="#/shop">See all 20 designs</a></p>'
+      +'<p style="margin-top:24px"><a class="btn btn--outline" href="#/shop">See all 20 designs</a></p>'
       +'</div></div>';
   }
   return '<div class="wrap"><div class="page-head"><p class="kicker">Search</p>'
     +'<h1>Results for “'+esc(q)+'”</h1><p>'+hits.length+' design'+(hits.length===1?"":"s")+' found.</p></div>'
-    +'<div class="grid" style="padding:34px 0 76px">'
+    +'<div class="grid" style="padding:32px 0 48px">'
     +hits.map(function(p){return cardHTML(p);}).join("")+'</div></div>';
 }
 function pageNotFound(what){
@@ -1675,18 +1833,18 @@ var FAQ_ITEMS=[
 function pageFaq(){
   return '<div class="wrap"><div class="page-head"><p class="kicker">Good questions</p>'
     +'<h1>FAQ</h1><p>Everything about Drop 01, sizing, washing, shipping and launch.</p></div>'
-    +'<section class="section" style="padding-top:36px"><div style="max-width:820px;margin:0 auto">'
+    +'<section class="section" style="padding-top:32px"><div style="max-width:820px;margin:0 auto">'
     +'<div class="accordion">'+FAQ_ITEMS.map(function(f){
         return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';
       }).join("")+'</div>'
-    +'<p style="margin-top:28px;text-align:center"><a class="btn btn--outline" href="#/contact">Contact us</a></p>'
+    +'<p style="margin-top:32px;text-align:center"><a class="btn btn--outline" href="#/contact">Contact us</a></p>'
     +'</div></section></div>';
 }
 function pageTrack(){
   return '<div class="wrap"><div class="empty-state"><h2>Track your order</h2>'
     +'<p>Checkout has not opened yet, so no orders exist to track. '
     +'When Drop 01 launches, your tracking link will arrive by email and WhatsApp as soon as your tee ships.</p>'
-    +'<p><a class="btn" href="#/shop">Preview the drop</a> '
+    +'<p><a class="btn" href="#/shop">Shop tees</a> '
     +'<a class="btn btn--outline" href="#/faq">Read the FAQ</a></p></div></div>';
 }
 
@@ -1701,8 +1859,11 @@ function pageCollections(){
     ["Socks","Geometry and paw patterns, down to your feet."]];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Shop by collection</p><h1>Collections</h1>'
-  +'<p>Two boards, one story — colourful, different and connected. Plus the two sample pieces in the wash test.</p></div>'
-  +'<section class="section" style="padding-top:40px">'+tilesHTML()+'</section>'
+  +'<p>Two boards, one story — colourful, different and connected. Plus the two sample pieces.</p></div>'
+  +'<section class="section" style="padding-top:32px"><nav class="collection-index" aria-label="Collections">'
+  +[["creative","Creative Variety","8 designs"],["sacred","Sacred Geometry","10 designs"],["sample","Sample Pieces","2 designs"]]
+    .map(function(c){return '<a href="#/shop/'+c[0]+'"><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span aria-hidden="true">→</span></a>';}).join("")
+  +'</nav></section>'
   +'<section class="section" style="padding-top:0">'
   + secHead("Coming later","Then, everything else",
       "The store is built to grow. Each category below gets its own shelf when it is ready.","","")
@@ -1717,10 +1878,10 @@ function pageAbout(){
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Hello, we are</p><h1>About us</h1>'
   +'<p>A ferret never sits in one corner. Neither do we.</p></div>'
-  +'<section class="section" style="padding-top:44px"><div class="split">'
+  +'<section class="section" style="padding-top:48px"><div class="split">'
   +'<img src="'+IMG["tee-sacred-geometry-colour"]+'" alt="Sacred Geometry full-back print on a black oversized T-shirt">'
   +'<div class="rte"><p class="kicker" style="font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-d)">THE FERRET COMPANY · T.F.Co</p>'
-  +'<h2 class="display" style="font-size:clamp(36px,4.4vw,52px);margin:6px 0 18px">Every kind of art, one heavy tee</h2>'
+  +'<h2 class="display" style="font-size:clamp(36px,4.4vw,52px);margin:8px 0 16px">Every kind of art, one heavy tee</h2>'
   +'<p>THE FERRET COMPANY is built on curiosity. One collection holds sacred geometry, a Tokyo film frame, '
   +'samurai ink and a cat on a bike — because that is how taste actually works: every kind, all connected '
   +'by one heavyweight tee and a small tail mark.</p>'
@@ -1728,7 +1889,7 @@ function pageAbout(){
   +'curled into a C.</p>'
   +'<p>Drop 01 opens after the sample passes its wash test. After that, fresh designs every month, '
   +'and new categories — hoodies, caps, totes and more — as the store grows.</p>'
-  +'<a class="btn" href="#/shop" style="margin-top:10px">Preview Drop 01</a></div>'
+  +'<a class="btn" href="#/shop" style="margin-top:8px">Shop tees</a></div>'
   +'</div></section>'
   +'<section class="section" style="padding-top:0"><div class="split">'
   +'<div>'+secHead("The tee itself","Fabric, fit & sizing","","","")
@@ -1741,7 +1902,7 @@ function pageAbout(){
   +'<tr><th>Sizes</th><td>S, M, L, XL, XXL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
   +'<tr><th>Price</th><td>'+money(PRICE)+' — every design, one honest price</td></tr>'
   +'</table>'
-  +'<p style="color:var(--grey);margin-top:18px;font-weight:500">Final measurements ship with the sample-approved size chart.</p>'
+  +'<p style="color:var(--grey);margin-top:16px;font-weight:500">Final measurements ship with the sample-approved size chart.</p>'
   +'<button class="btn btn--outline" data-size-guide type="button" style="margin-top:12px">Open size guide</button></div>'
   +'<img src="'+IMG["tee-front-olive"]+'" alt="Front of the olive oversized T-shirt with the small tail-C chest mark" decoding="async">'
   +'</div></section></div>'+trustStrip();
@@ -1758,13 +1919,13 @@ function pageContact(){
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Say hello</p><h1>Contact us</h1>'
   +'<p>A design idea, a size question, or first news of the launch — write to the burrow.</p></div>'
-  +'<section class="section" style="padding-top:44px"><div class="split" style="align-items:start">'
+  +'<section class="section" style="padding-top:48px"><div class="split" style="align-items:start">'
   +'<form id="contactForm"><div class="form-grid">'
   +'<div class="field"><label for="cfName">Name</label><input id="cfName" autocomplete="name" placeholder="Your name"></div>'
   +'<div class="field"><label for="cfEmail">Email</label><input id="cfEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>'
   +'<div class="field full"><label for="cfMsg">Message</label>'
   +'<textarea id="cfMsg">Hello T.F.Co! I would love first news when Drop 01 launches.</textarea></div>'
-  +'</div><button class="btn" type="submit" style="margin-top:20px">Copy message</button>'
+  +'</div><button class="btn" type="submit" style="margin-top:16px">Copy message</button>'
   +'<p class="form-msg form-msg--dark" id="contactMsg" role="status" aria-live="polite"></p>'
   +'<p style="color:var(--grey);font-size:14px;margin-top:12px;font-weight:500">Our inbox opens with the store — copy your message now and send it the day we launch.</p></form>'
   +'<div class="contact-info">'
@@ -1822,15 +1983,14 @@ function pageProduct(id){
          :'Front carries only the small tail-C on the left chest; the art is centred on the back. ')
   +'Model photos come with the sample shoot before launch.</p>'
   +'</div>'
-  +'<div><p class="vendor">'+CATS[p.cat]+' · Drop 01 · Opening soon</p><h1>'+p.name+'</h1>'
+  +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
   +'<p class="previewing" id="previewingLabel">Previewing: '+state.colour+' · Size '+state.size+'</p>'
-  +'<div class="rating" style="margin-top:10px">240 GSM heavyweight · Oversized fit · '+COLOURS.length+' colours · S–XXL</div>'
   +'<div class="product__price"><p class="price">'+money(PRICE)+'</p>'
-  +'<span class="preview-note">flat preview price</span></div>'
+  +'<span class="preview-note">flat, every design</span></div>'
   +'<p class="tax-note">Final price and taxes confirmed when checkout opens.</p>'
   +'<p class="stock-line"><span class="stock-dot" aria-hidden="true"></span>'
-  +'<span><b>Preview — not on sale yet.</b> Planned stock: sizes S–XXL in 6 colours. '
-  +'Live stock and sold-out sizes will show here at launch.</span></p>'
+  +'<span><b>Not on sale yet.</b> Planned: sizes S–XXL in 6 colours. '
+  +'Live stock will show here at launch.</span></p>'
   +'<p class="product__desc">'+p.desc+'</p>'
   +'<p class="field-label">Colour <span id="colourHint">— '+state.colour+' selected</span></p>'
   +'<div class="colours">'+COLOURS.map(function(c){
@@ -1852,10 +2012,10 @@ function pageProduct(id){
   +'<button class="btn" id="addToCart">Add to cart</button>'
   +'<button class="wish-big'+(wished?" on":"")+'" data-wish="'+p.id+'" aria-label="Toggle wishlist" aria-pressed="'+wished+'">'+icon("heart")+'</button>'
   +'</div>'
-  +'<button class="btn btn--outline btn--full" id="buyNow" style="margin-top:10px">Add &amp; review cart</button>'
-  +'<button class="btn btn--ghost btn--full" id="downloadCard" type="button" style="margin-top:10px">'
+  +'<button class="btn btn--outline btn--full" id="buyNow" style="margin-top:8px">Add &amp; review cart</button>'
+  +'<button class="btn btn--outline btn--small" id="downloadCard" type="button" style="margin-top:12px">'
   +'Download design card</button>'
-  +'<p class="buy-note">Preview cart — saved in this browser. Checkout opens after the sample wash test.</p>'
+  +'<p class="buy-note">Preview cart, saved in this browser.</p>'
   +'<div style="margin-top:24px"><p class="field-label">Delivery pincode</p>'
   +'<div class="pin-row"><input id="pinInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter 6-digit pincode" aria-label="Delivery pincode" autocomplete="postal-code">'
   +'<button class="btn btn--outline" id="pinCheck" type="button" style="min-height:50px">Check</button></div>'
@@ -1869,17 +2029,17 @@ function pageProduct(id){
     ? 'Cat Sidecar printed small on the wearer\'s left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
     : 'Only the small tail-C mark on the wearer\'s left chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
   +'</p></details>'
-  +'<details><summary>Fabric &amp; wash care</summary><p>240 GSM heavyweight cotton. Turn inside out, machine wash cold with like colours on a gentle cycle. '
+  +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
   +'Do not bleach. Do not iron directly on the print. Dry in shade. The sample wash test checks shape, print cracking and fade before launch.</p></details>'
   +'<details><summary>Size &amp; fit</summary><p>Take your usual size for the intended oversized fall; size down for a neater fit. '
   +'Indicative measurements are in the size guide; the final chart ships with the sample-approved measurements.</p></details>'
   +'<details><summary>Shipping, returns &amp; exchange</summary><p>Shipping across India, free shipping, cash on delivery and easy size exchange are planned from launch, '
-  +'once the sample passes its wash test. Exact timelines and the exchange window will be published on the policy pages before checkout opens.</p></details>'
+  +'Exact timelines and the exchange window will be published on the policy pages before checkout opens.</p></details>'
   +'<details><summary>Manufacturer &amp; origin</summary><p>Made in India. Manufacturer name and address, country of origin and care-label details will be printed on the garment label '
   +'and published here before checkout opens, as required for sale in India.</p></details>'
   +'</div></div></div></div>'
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("Keep browsing","You may also like","Each card shows its own colour — tap a dot to change it.","#/shop/"+p.cat,"More "+CATS[p.cat])
+  + secHead("Keep browsing","You may also like","","#/shop/"+p.cat,"More "+CATS[p.cat])
   +'<div class="grid">'+related.map(function(x){return cardHTML(x);}).join("")+'</div>'
   +'</div></section>'
   +'<div class="sticky-spacer"></div>'
@@ -1891,18 +2051,18 @@ function pageJournal(id){
   if(!id){
     return '<div class="wrap"><div class="page-head"><p class="kicker">Notes from the burrow</p>'
       +'<h1>Journal</h1><p>Drops, design stories and the road to launch.</p></div>'
-      +'<section class="section" style="padding-top:42px"><div class="journal">'
+      +'<section class="section" style="padding-top:48px"><div class="journal">'
       +ARTICLES.map(articleCard).join("")+'</div></section></div>';
   }
   var a=null;ARTICLES.forEach(function(x){if(x.id===id)a=x;});
   if(!a)return pageNotFound("That journal article does not exist.");
   return '<div class="wrap"><section class="section"><article class="prose">'
-    +'<nav class="breadcrumb" style="padding:0 0 22px"><a href="#/home">Home</a> / <a href="#/journal">Journal</a></nav>'
-    +'<h1 style="font-size:clamp(30px,4.4vw,44px);font-weight:600;margin-bottom:10px;line-height:1.15">'+a.title+'</h1>'
+    +'<nav class="breadcrumb" style="padding:0 0 24px"><a href="#/home">Home</a> / <a href="#/journal">Journal</a></nav>'
+    +'<h1 style="font-size:clamp(30px,4.4vw,44px);font-weight:600;margin-bottom:8px;line-height:1.15">'+a.title+'</h1>'
     +'<p class="meta">'+a.date+' · THE FERRET COMPANY</p>'
     +'<img src="'+a.img+'" alt="">'
     + a.body.map(function(p){return '<p>'+p+'</p>';}).join("")
-    +'<p style="margin-top:30px"><a class="btn" href="#/shop">Preview Drop 01</a></p>'
+    +'<p style="margin-top:32px"><a class="btn" href="#/shop">Shop tees</a></p>'
     +'</article></section></div>';
 }
 
@@ -1927,9 +2087,9 @@ var POLICIES={
 function pagePolicy(key){
   var p=POLICIES[key]||POLICIES.terms;
   return '<div class="wrap"><section class="section"><div class="prose">'
-    +'<h1 class="display" style="font-size:clamp(38px,5vw,54px);margin-bottom:26px">'+p.title+'</h1>'
+    +'<h1 class="display" style="font-size:clamp(38px,5vw,54px);margin-bottom:24px">'+p.title+'</h1>'
     + p.body.map(function(x){return '<p>'+x+'</p>';}).join("")
-    +'<p style="margin-top:28px"><a class="btn btn--outline" href="#/contact">Contact us</a></p>'
+    +'<p style="margin-top:32px"><a class="btn btn--outline" href="#/contact">Contact us</a></p>'
     +'</div></section></div>';
 }
 </script>
@@ -1944,7 +2104,6 @@ function iconStack(name,label,count){
 }
 function renderHeaderIcons(){
   var n=cart.reduce(function(s,i){return s+i.qty;},0);
-  document.getElementById("accountBtn").innerHTML=iconStack("user","Account",0);
   document.getElementById("wishlistBtn").innerHTML=iconStack("heart","Wishlist",wishlist.length);
   document.getElementById("cartBtn").innerHTML=iconStack("bag","Cart",n);
 }
@@ -1953,17 +2112,16 @@ var CATNAV=[
   ["#/shop/creative","Creative Variety","creative"],
   ["#/shop/sacred","Sacred Geometry","sacred"],
   ["#/shop/sample","Sample Pieces","sample"],
-  ["#/collections","Collections","collections"],
   ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ];
-document.getElementById("catNav").innerHTML=CATNAV.map(function(c,i){
-  return '<a href="'+c[0]+'" data-nav="'+c[2]+'"'+(i===0?' class="hot"':"")+'>'+c[1]+'</a>';
-}).join("")+'<span class="nav-note">Opening soon</span>';
+document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
+  return '<a href="'+c[0]+'" data-nav="'+c[2]+'">'+c[1]+'</a>';
+}).join("");
 document.getElementById("drawerNav").innerHTML=[
   ["#/home","Home"],["#/shop","All Tees"],
   ["#/shop/creative","Creative Variety"],["#/shop/sacred","Sacred Geometry"],
-  ["#/shop/sample","Sample Pieces"],["#/collections","Collections"],
-  ["#/about","About"],["#/faq","FAQ"],["#/track","Track order"],["#/contact","Contact"]
+  ["#/shop/sample","Sample Pieces"],
+  ["#/about","About"],["#/faq","FAQ"],["#/contact","Contact"]
 ].map(function(n){
   return '<a href="'+n[0]+'">'+n[1]+'<span aria-hidden="true">→</span></a>';
 }).join("");
@@ -1979,7 +2137,7 @@ function buildSearch(boxId,inputId){
   function render(){
     var q=input.value.trim();
     if(!q){
-      results.innerHTML='<p class="search-empty">Try a design:</p><div class="suggest" style="justify-content:flex-start;padding:0 8px 10px">'
+      results.innerHTML='<p class="search-empty">Try a design:</p><div class="suggest" style="justify-content:flex-start;padding:0 8px 8px">'
         +["samurai","tiger","geometry","cat","moon"].map(function(w){
             return '<a href="#/search/'+w+'">'+w+'</a>';}).join("")+'</div>';
       results.classList.add("show"); return;
@@ -1987,7 +2145,7 @@ function buildSearch(boxId,inputId){
     var hits=searchHits(q);
     results.innerHTML=hits.length?hits.slice(0,6).map(function(p){
       return '<a class="search-hit" href="#/product/'+p.id+'"><img src="'+p.img+'" alt="">'
-        +'<span><b>'+p.name+'</b><span>'+money(PRICE)+' preview · '+CATS[p.cat]+'</span></span></a>';
+        +'<span><b>'+p.name+'</b><span>'+money(PRICE)+' · '+CATS[p.cat]+'</span></span></a>';
     }).join("")+(hits.length>6?'<a class="search-all" href="#/search/'+encodeURIComponent(q)+'">See all '+hits.length+' results</a>':"")
      :'<p class="search-empty">No designs match “'+esc(q)+'”. Try “samurai”, “tiger” or “geometry”.</p>';
     results.classList.add("show");
@@ -2029,6 +2187,10 @@ function route(){
   var hash=(location.hash||"#/home").replace(/^#\//,"");
   var parts=hash.split("/"), page=parts[0]||"home", arg=parts[1]||null;
   var html, title=TITLES[page]||TITLES.home, navKey=page;
+  /* reset card/filter previews BEFORE rendering, so nothing leaks
+     into this page's cards or related products */
+  if(page!=="shop"){state.fColour="";state.fSize="";}
+  cardColour={}; explicitColour={};
   if(page==="search"){html=pageSearch(arg||"");title="Search — THE FERRET COMPANY";navKey="shop";}
   else if(page==="faq"){html=pageFaq();title="FAQ — THE FERRET COMPANY";}
   else if(page==="track"){html=pageTrack();title="Track your order — THE FERRET COMPANY";}
@@ -2044,8 +2206,10 @@ function route(){
     title=(POLICIES[arg]?POLICIES[arg].title:"Policies")+" — THE FERRET COMPANY";}
   else if(page==="product"){
     var p=byId(arg);
-    state.colour=(explicitColour[arg]&&cardColour[arg])?cardColour[arg]:(p?defaultColour(p):"Black");
-    state.qty=1; state.view="main";
+    /* no leak: a colour/size previewed on a card or in shop filters
+       never carries into the product page or its related cards */
+    state.colour=p?defaultColour(p):"Black";
+    state.size="M"; state.qty=1; state.view="main";
     html=pageProduct(arg);
     if(p){title=p.name+" — THE FERRET COMPANY";navKey=p.cat;}
     else title="Design not found — THE FERRET COMPANY";
@@ -2071,15 +2235,13 @@ function bindPage(){
     b.addEventListener("click",function(){
       var c=b.getAttribute("data-fcolour");
       state.fColour=(state.fColour===c?"":c);
-      if(state.fColour)PRODUCTS.forEach(function(p){cardColour[p.id]=state.fColour;});
-      else cardColour={};
       route();
     });
   });
   app.querySelectorAll("[data-fsize]").forEach(function(b){
     b.addEventListener("click",function(){
       var z=b.getAttribute("data-fsize");
-      state.fSize=(state.fSize===z?"":z); state.size=z;
+      state.fSize=(state.fSize===z?"":z);
       route();
     });
   });
@@ -2099,7 +2261,6 @@ function bindPage(){
       if(hi){hi.src=productImg(p,c);hi.alt=altText(p,c);}
       if(hc)hc.src=productImg(p,c);
       if(hn)hn.textContent=c;
-      cardColour[p.id]=c; explicitColour[p.id]=true;
     });
   });
   var pinBtn=document.getElementById("pinCheck");
@@ -2138,14 +2299,14 @@ function bindPage(){
       var x=c.getContext("2d");
       x.fillStyle="#FAFAF7"; x.fillRect(0,0,900,1180);
       x.drawImage(img,0,0,900,900*img.height/img.width);
-      x.fillStyle="#C4501F"; x.fillRect(0,900,900,10);
+      x.fillStyle="#171717"; x.fillRect(0,900,900,10);
       x.fillStyle="#171717"; x.font="600 34px Barlow, sans-serif";
       x.fillText("THE FERRET COMPANY · T.F.Co",48,972);
       x.font="500 40px Barlow, sans-serif";
       x.fillText(shortName(p),48,1030);
       x.fillStyle="#57534A"; x.font="400 32px Barlow, sans-serif";
       x.fillText(state.colour+" · Size "+state.size+" · "+money(PRICE)+" preview",48,1086);
-      x.fillText("Drop 01 opening soon",48,1136);
+      x.fillText("THE FERRET COMPANY",48,1136);
       c.toBlob(function(blob){
         var a=document.createElement("a");
         a.href=URL.createObjectURL(blob);
@@ -2202,8 +2363,6 @@ function bindPage(){
   app.querySelectorAll("[data-colour]").forEach(function(b){
     b.addEventListener("click",function(){
       state.colour=b.getAttribute("data-colour");
-      var p=currentProduct();
-      if(p){cardColour[p.id]=state.colour;explicitColour[p.id]=true;syncCardColour(p.id);}
       app.querySelectorAll("[data-colour]").forEach(function(x){
         x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);
       });
@@ -2295,7 +2454,7 @@ function syncCardColour(id){
   });
 }
 function setCardColour(id,colour){
-  cardColour[id]=colour; explicitColour[id]=true;
+  cardColour[id]=colour;
   syncCardColour(id);
 }
 function showProductView(){
@@ -2389,7 +2548,7 @@ function renderCart(){
   document.getElementById("cartTitle").textContent="Your cart"+(n?" ("+n+")":"");
   if(!cart.length){
     body.innerHTML='<div class="cart-empty">'+icon("bag")
-      +'<p>Your cart is empty.</p><a class="btn" href="#/shop">Preview the drop</a></div>';
+      +'<p>Your cart is empty.</p><a class="btn" href="#/shop">Shop tees</a></div>';
     foot.innerHTML=""; return;
   }
   body.innerHTML=cart.map(function(i,idx){
@@ -2411,7 +2570,7 @@ function renderCart(){
       +'<button class="remove" data-remove="'+idx+'">Remove</button></div></div>';
   }).join("");
   var total=cart.reduce(function(s,i){return s+PRICE*i.qty;},0);
-  foot.innerHTML='<p class="free-ship">Preview cart — saved in this browser. Checkout opens after the wash test.</p>'
+  foot.innerHTML='<p class="free-ship">Preview cart, saved in this browser.</p>'
     +'<div class="promo-row"><label class="sr-only" for="promoInput">Promo code</label>'
     +'<input id="promoInput" placeholder="Promo code" autocomplete="off" aria-describedby="promoMsg">'
     +'<button type="button" id="promoApply">Apply</button></div>'
@@ -2422,9 +2581,8 @@ function renderCart(){
     +'<div class="row" style="margin-top:8px"><span>Preview total</span><span>'+money(total)+'</span></div>'
     +'<p>Nothing is charged now. Free shipping and COD are planned for launch.</p>'
     +'<button class="btn btn--full" id="checkoutBtn">Checkout — opens at launch</button>'
-    +'<div class="cart-trust"><span>'+icon("shield")+'Wash test before we sell a single tee</span>'
-    +'<span>'+icon("refresh")+'Easy size exchange planned at launch</span>'
-    +'<span>'+icon("layers")+'240 GSM heavyweight cotton</span></div>';
+    +'<div class="cart-trust"><span>'+icon("refresh")+'Easy size exchange planned at launch</span>'
+    +'<span>'+icon("truck")+'Free shipping and COD planned</span></div>';
   function refresh(){
     var merged=[];
     cart.forEach(function(i){
@@ -2471,7 +2629,7 @@ function renderCart(){
       : "Enter a promo code first. No codes are live during preview.";
   });
   document.getElementById("checkoutBtn").addEventListener("click",function(){
-    toast("Checkout opens after the sample wash test — your cart stays saved in this browser.");
+    toast("Checkout opens at launch — your cart stays saved in this browser.");
   });
 }
 
@@ -2483,7 +2641,7 @@ function renderWishlist(){
   if(!wishlist.length){
     body.innerHTML='<div class="cart-empty">'+icon("heart")
       +'<p>Nothing saved yet. Tap the heart on any tee to keep it here.</p>'
-      +'<a class="btn" href="#/shop">Preview the drop</a></div>';
+      +'<a class="btn" href="#/shop">Shop tees</a></div>';
     foot.innerHTML=""; return;
   }
   body.innerHTML=wishlist.map(function(w,idx){
@@ -2537,20 +2695,19 @@ function renderWishlist(){
 var scrim=document.getElementById("scrim");
 function openDrawer(id){
   closeAll(true);
+  document.body.classList.add("drawer-open");
   document.getElementById(id).classList.add("show");
   scrim.classList.add("show");
   document.body.style.overflow="hidden";
 }
 function closeAll(keepScrim){
   document.querySelectorAll(".drawer,.modal").forEach(function(d){d.classList.remove("show");});
-  if(!keepScrim){scrim.classList.remove("show");document.body.style.overflow="";}
+  if(!keepScrim){scrim.classList.remove("show");document.body.style.overflow="";
+    document.body.classList.remove("drawer-open");}
 }
 document.getElementById("cartBtn").addEventListener("click",function(){renderCart();openDrawer("cartDrawer");});
 document.getElementById("wishlistBtn").addEventListener("click",function(){renderWishlist();openDrawer("wishlistDrawer");});
 document.getElementById("menuBtn").addEventListener("click",function(){openDrawer("menuDrawer");});
-document.getElementById("accountBtn").addEventListener("click",function(){
-  toast("Accounts open when the store launches — cart and wishlist already save in this browser.");
-});
 scrim.addEventListener("click",function(){closeAll();});
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeAll();});
