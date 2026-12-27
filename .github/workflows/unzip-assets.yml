@@ -1,0 +1,31 @@
+name: Unzip assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets from transfer release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          mkdir -p /tmp/extract
+          gh release download assets-transfer-20261227 --pattern assets.zip --dir /tmp
+          unzip -q -o /tmp/assets.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 2 -print | sort
+          test -d /tmp/extract/assets
+          test -n "$(find /tmp/extract/assets -type f -print -quit)"
+          rm -rf assets
+          cp -a /tmp/extract/assets ./assets
+          for f in robots.txt sitemap.xml; do if [ -f "/tmp/extract/$f" ]; then cp "/tmp/extract/$f" "./$f"; fi; done
+          rm -f .github/workflows/unzip-assets.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m "Update assets for cream design"
+          git push
