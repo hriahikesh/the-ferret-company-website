@@ -1,0 +1,30 @@
+name: Temp extract assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract release archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh release download temp-assets-20261228-1918 --pattern assets.zip --dir /tmp/dl
+          mkdir -p /tmp/extract
+          unzip -q /tmp/dl/assets.zip -d /tmp/extract
+          test -d /tmp/extract/assets
+          test -f /tmp/extract/robots.txt
+          test -f /tmp/extract/sitemap.xml
+          rm -rf assets robots.txt sitemap.xml
+          cp -a /tmp/extract/assets ./assets
+          cp /tmp/extract/robots.txt ./robots.txt
+          cp /tmp/extract/sitemap.xml ./sitemap.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets robots.txt sitemap.xml
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update assets, robots.txt and sitemap.xml"; git push; fi
