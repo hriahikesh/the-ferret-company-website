@@ -6,7 +6,7 @@
    product slides 800/1600w; the full file is only for the lightbox
    and the downloadable design card. Hero slides use the same tee-*
    files as the cards — the old byte-identical hero-* set is gone. */
-var ASSET_V="?v=48";
+var ASSET_V="?v=49";
 var IMG_SIZES={
   card:"(max-width:760px) 46vw,(max-width:1100px) 31vw,285px",
   tile:"(max-width:760px) 92vw,390px",
@@ -151,29 +151,29 @@ var PRODUCTS=[
  {id:"zodiac-colour-pisces",price:1299,badge:"Premium Colour",name:"Pisces Zodiac Premium Colour Oversized Tee",cat:"zodiac",
   desc:"Feb 19 – Mar 20 · Water sign. Two koi in rust and teal circling head to tail — the Premium Colour edition for deep-water hearts."},
  {id:"ferret-gear-eye",price:899,name:"Ferret Gear Eye Oversized Tee",cat:"quiet",
-  desc:"A ferret in fine hand ink, one eye a rust-and-teal gear. Curious, obviously."},
+  desc:"A ferret in fine teal-and-mint hand ink, one eye a little gear. Curious, obviously."},
  {id:"mechanical-feather",price:899,name:"Mechanical Feather Oversized Tee",cat:"quiet",
-  desc:"A feather with gears for barbs, drawn in teal, rust and mustard. Light, but engineered."},
+  desc:"A feather with gears for barbs, drawn in plum and lavender. Light, but engineered."},
  {id:"tiny-robot-balloon",price:899,name:"Tiny Robot Balloon Oversized Tee",cat:"quiet",
-  desc:"A very small robot holding a very red balloon. Big feelings, small print."},
+  desc:"A very small olive robot holding a mustard balloon. Big feelings, small print."},
  {id:"owl-gear-face",price:899,name:"Owl Gear Face Oversized Tee",cat:"quiet",
-  desc:"An owl whose eyes are gears, sketched in cream and rust. Watching, quietly."},
+  desc:"An owl whose eyes are gears, sketched in dusty pink and mauve. Watching, quietly."},
  {id:"paper-plane-stars",price:899,name:"Paper Plane Stars Oversized Tee",cat:"quiet",
-  desc:"A paper plane trailing a dashed line through mustard stars. Send it somewhere good."},
+  desc:"A paper plane trailing a dashed slate-blue line through pale stars. Send it somewhere good."},
  {id:"cat-moon",price:899,name:"Cat Moon Oversized Tee",cat:"quiet",
-  desc:"A cat sitting on a crescent moon in one quiet line. Night-shift approved."},
+  desc:"A cat sitting on a burgundy crescent moon, gold stars overhead. Night-shift approved."},
  {id:"ferret-burrow-peek",price:899,name:"Ferret Burrow Peek Oversized Tee",cat:"quiet",
-  desc:"A ferret peeking out of its burrow between rust and mustard flowers. Home, with a view."},
+  desc:"A ferret peeking out of its burrow between sage and cream flowers. Home, with a view."},
  {id:"mountain-tent",price:899,name:"Mountain Tent Oversized Tee",cat:"quiet",
-  desc:"One line for the mountain, a tiny tent and a crescent moon. Camp wherever you land."},
+  desc:"One navy line for the mountain, a tiny tent and a coral crescent moon. Camp wherever you land."},
  {id:"mechanical-butterfly",price:899,name:"Mechanical Butterfly Oversized Tee",cat:"quiet",
-  desc:"A butterfly with gear-work wings in rust and teal. Delicate, with moving parts."},
+  desc:"A butterfly with gear-work wings in chocolate, caramel and cream. Delicate, with moving parts."},
  {id:"lighthouse",price:899,name:"Lighthouse Oversized Tee",cat:"quiet",
-  desc:"A small lighthouse throwing a dotted beam across the back. For finding your way home."},
+  desc:"A small turquoise-and-sand lighthouse throwing a dotted beam across the back. For finding your way home."},
  {id:"paper-boat-moon",price:899,name:"Paper Boat Moon Oversized Tee",cat:"quiet",
-  desc:"A paper boat on dotted waves under a crescent moon. Sail small, dream big."},
+  desc:"A blush paper boat on dotted maroon waves under a crescent moon. Sail small, dream big."},
  {id:"wave-boat",price:899,name:"Wave Boat Oversized Tee",cat:"quiet",
-  desc:"A single-line wave, a tiny sailboat and a mustard sun. The sea, simplified."}
+  desc:"A single forest-green wave, a tiny sailboat and an amber sun. The sea, simplified."}
 ];
 var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",zodiac:"Zodiac",quiet:"Quiet Lines"};
 /* dynamic pricing: every design carries its own price (₹899 / ₹999 / ₹1,099 / ₹1,299) */
@@ -448,7 +448,7 @@ function pageHome(){
 
   +'<section class="section section--soft"><div class="wrap">'
   + secHead("12 designs · ₹899 each","Quiet Lines",
-      "The simple ones: hand-ink line drawings in rust, teal, mustard and cream, printed small-to-medium on the back. A ferret with a gear eye, a cat on the moon, a paper boat — quiet art that works on every tee colour.",
+      "The simple ones: light hand-ink line drawings, each in its own palette — teal and mint, plum and lavender, dusty pink, slate blue, burgundy and gold — printed small-to-medium on the back. A ferret with a gear eye, a cat on the moon, a paper boat — quiet art that works on every tee colour.",
       "#/shop/quiet","Shop Quiet Lines")
   +'<div class="grid">'+quietAll.map(function(p){return cardHTML(p,null,{simple:true});}).join("")+'</div>'
   +'</div></section>'
@@ -507,7 +507,7 @@ function pageShop(filter){
   +'<p>'+(filter==="zodiac"
       ?"All twelve signs, two ways in one collection: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every design is labelled. Six colours, sizes S–XXL."
       :filter==="quiet"
-      ?"Twelve simple hand-ink designs at ₹899 each — rust, teal, mustard and cream, printed small-to-medium on the back, made to sit well on all six tee colours. Sizes S–XXL."
+      ?"Twelve simple, light hand-ink designs at ₹899 each — every design in its own soft palette, printed small-to-medium on the back, made to sit well on all six tee colours. Sizes S–XXL."
       :"Six colours, sizes S–XXL, priced by design from ₹899 to ₹1,299. Small tail on the chest, full art on the back — pick your personality.")
   +'</p></div>'
   +'<div class="toolbar">'
@@ -834,7 +834,7 @@ function pageProduct(id){
   +(isCat
     ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
     : p.cat==="quiet"
-    ? 'Only the small tail-C mark on the right chest. Simple hand-ink artwork in rust, teal, mustard and cream, printed small-to-medium and centred on the back with no visible box around it. Same placement in all six colours, sizes S–XXL.'
+    ? 'Only the small tail-C mark on the right chest. Simple, light hand-ink artwork in its own soft palette, printed small-to-medium and centred on the back with no visible box around it. Same placement in all six colours, sizes S–XXL.'
     : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
