@@ -1,0 +1,33 @@
+name: temp-extract
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/dl /tmp/out
+          gh release download temp-update-20261228 --pattern 'assets.zip.part*' --dir /tmp/dl
+          cat /tmp/dl/assets.zip.partaa /tmp/dl/assets.zip.partab /tmp/dl/assets.zip.partac /tmp/dl/assets.zip.partad /tmp/dl/assets.zip.partae > /tmp/assets.zip
+          unzip -q /tmp/assets.zip -d /tmp/out
+          ls -la /tmp/out
+          test -d /tmp/out/assets
+          test -f /tmp/out/robots.txt
+          test -f /tmp/out/sitemap.xml
+          rm -rf assets robots.txt sitemap.xml
+          cp -a /tmp/out/assets assets
+          cp /tmp/out/robots.txt robots.txt
+          cp /tmp/out/sitemap.xml sitemap.xml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets robots.txt sitemap.xml
+          git status --short
+          git diff --cached --quiet || git commit -m "Update assets, robots.txt and sitemap.xml"
+          git push
