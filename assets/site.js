@@ -1,7 +1,7 @@
 /* THE FERRET COMPANY — site script (consolidated from index.html, order preserved) */
 /* Product photos live in assets/ next to this file — upload both together */
 var IMG={};
-["tee-abstract-face-beige","tee-abstract-face-maroon","tee-abstract-face-olive","tee-abstract-face-sage","tee-abstract-face-white","tee-abstract-face","tee-alpine-travel-beige","tee-alpine-travel-maroon","tee-alpine-travel-olive","tee-alpine-travel-sage","tee-alpine-travel-white","tee-alpine-travel","tee-cat-detail-beige","tee-cat-detail-maroon","tee-cat-detail-olive","tee-cat-detail-sage","tee-cat-detail-white","tee-cat-detail","tee-cat-sidecar-beige","tee-cat-sidecar-maroon","tee-cat-sidecar-olive","tee-cat-sidecar-sage","tee-cat-sidecar-white","tee-cat-sidecar","tee-front-beige","tee-front-maroon","tee-front-olive","tee-front-sage","tee-front-white","tee-front","tee-geometric-tiger-beige","tee-geometric-tiger-maroon","tee-geometric-tiger-olive","tee-geometric-tiger-sage","tee-geometric-tiger-white","tee-geometric-tiger","tee-geometry-astronaut-beige","tee-geometry-astronaut-maroon","tee-geometry-astronaut-olive","tee-geometry-astronaut-sage","tee-geometry-astronaut-white","tee-geometry-astronaut","tee-geometry-butterfly-beige","tee-geometry-butterfly-maroon","tee-geometry-butterfly-olive","tee-geometry-butterfly-sage","tee-geometry-butterfly-white","tee-geometry-butterfly","tee-geometry-meditation-beige","tee-geometry-meditation-maroon","tee-geometry-meditation-olive","tee-geometry-meditation-sage","tee-geometry-meditation-white","tee-geometry-meditation","tee-geometry-owl-beige","tee-geometry-owl-maroon","tee-geometry-owl-olive","tee-geometry-owl-sage","tee-geometry-owl-white","tee-geometry-owl","tee-geometry-ribcage-beige","tee-geometry-ribcage-maroon","tee-geometry-ribcage-olive","tee-geometry-ribcage-sage","tee-geometry-ribcage-white","tee-geometry-ribcage","tee-geometry-snake-beige","tee-geometry-snake-maroon","tee-geometry-snake-olive","tee-geometry-snake-sage","tee-geometry-snake-white","tee-geometry-snake","tee-geometry-temple-beige","tee-geometry-temple-maroon","tee-geometry-temple-olive","tee-geometry-temple-sage","tee-geometry-temple-white","tee-geometry-temple","tee-geometry-tiger-beige","tee-geometry-tiger-maroon","tee-geometry-tiger-olive","tee-geometry-tiger-sage","tee-geometry-tiger-white","tee-geometry-tiger","tee-geometry-wave-beige","tee-geometry-wave-maroon","tee-geometry-wave-olive","tee-geometry-wave-sage","tee-geometry-wave-white","tee-geometry-wave","tee-moon-phases-beige","tee-moon-phases-maroon","tee-moon-phases-olive","tee-moon-phases-sage","tee-moon-phases-white","tee-moon-phases","tee-pet-biker-beige","tee-pet-biker-maroon","tee-pet-biker-olive","tee-pet-biker-sage","tee-pet-biker-white","tee-pet-biker","tee-retro-sunset-wave-beige","tee-retro-sunset-wave-maroon","tee-retro-sunset-wave-olive","tee-retro-sunset-wave-sage","tee-retro-sunset-wave-white","tee-retro-sunset-wave","tee-sacred-geometry-colour-beige","tee-sacred-geometry-colour-maroon","tee-sacred-geometry-colour-olive","tee-sacred-geometry-colour-sage","tee-sacred-geometry-colour-white","tee-sacred-geometry-colour","tee-samurai-ink-beige","tee-samurai-ink-maroon","tee-samurai-ink-olive","tee-samurai-ink-sage","tee-samurai-ink-white","tee-samurai-ink","tee-samurai-sample-beige","tee-samurai-sample-maroon","tee-samurai-sample-olive","tee-samurai-sample-sage","tee-samurai-sample-white","tee-samurai-sample","tee-vintage-film-tokyo-beige","tee-vintage-film-tokyo-maroon","tee-vintage-film-tokyo-olive","tee-vintage-film-tokyo-sage","tee-vintage-film-tokyo-white","tee-vintage-film-tokyo","hero-samurai-sample","hero-samurai-sample-white","hero-samurai-sample-beige","hero-samurai-sample-olive","hero-samurai-sample-maroon","hero-samurai-sample-sage","hero-geometric-tiger","hero-geometric-tiger-white","hero-geometric-tiger-beige","hero-geometric-tiger-olive","hero-geometric-tiger-maroon","hero-geometric-tiger-sage","hero-moon-phases","hero-moon-phases-white","hero-moon-phases-beige","hero-moon-phases-olive","hero-moon-phases-maroon","hero-moon-phases-sage","hero-cat-sidecar","hero-cat-sidecar-white","hero-cat-sidecar-beige","hero-cat-sidecar-olive","hero-cat-sidecar-maroon","hero-cat-sidecar-sage","sacred-geometry-colour","vintage-film-tokyo","samurai-ink","geometric-tiger","retro-sunset-wave","moon-phases","abstract-face","alpine-travel","pet-biker","geometry-meditation","geometry-tiger","geometry-owl","geometry-astronaut","geometry-wave","geometry-ribcage","geometry-butterfly","geometry-temple","geometry-snake","samurai-artwork","cat-sidecar","tee-zodiac-aries","tee-zodiac-aries-white","tee-zodiac-aries-beige","tee-zodiac-aries-olive","tee-zodiac-aries-maroon","tee-zodiac-aries-sage","zodiac-aries","tee-zodiac-taurus","tee-zodiac-taurus-white","tee-zodiac-taurus-beige","tee-zodiac-taurus-olive","tee-zodiac-taurus-maroon","tee-zodiac-taurus-sage","zodiac-taurus","tee-zodiac-gemini","tee-zodiac-gemini-white","tee-zodiac-gemini-beige","tee-zodiac-gemini-olive","tee-zodiac-gemini-maroon","tee-zodiac-gemini-sage","zodiac-gemini","tee-zodiac-cancer","tee-zodiac-cancer-white","tee-zodiac-cancer-beige","tee-zodiac-cancer-olive","tee-zodiac-cancer-maroon","tee-zodiac-cancer-sage","zodiac-cancer","tee-zodiac-leo","tee-zodiac-leo-white","tee-zodiac-leo-beige","tee-zodiac-leo-olive","tee-zodiac-leo-maroon","tee-zodiac-leo-sage","zodiac-leo","tee-zodiac-virgo","tee-zodiac-virgo-white","tee-zodiac-virgo-beige","tee-zodiac-virgo-olive","tee-zodiac-virgo-maroon","tee-zodiac-virgo-sage","zodiac-virgo","tee-zodiac-libra","tee-zodiac-libra-white","tee-zodiac-libra-beige","tee-zodiac-libra-olive","tee-zodiac-libra-maroon","tee-zodiac-libra-sage","zodiac-libra","tee-zodiac-scorpio","tee-zodiac-scorpio-white","tee-zodiac-scorpio-beige","tee-zodiac-scorpio-olive","tee-zodiac-scorpio-maroon","tee-zodiac-scorpio-sage","zodiac-scorpio","tee-zodiac-sagittarius","tee-zodiac-sagittarius-white","tee-zodiac-sagittarius-beige","tee-zodiac-sagittarius-olive","tee-zodiac-sagittarius-maroon","tee-zodiac-sagittarius-sage","zodiac-sagittarius","tee-zodiac-capricorn","tee-zodiac-capricorn-white","tee-zodiac-capricorn-beige","tee-zodiac-capricorn-olive","tee-zodiac-capricorn-maroon","tee-zodiac-capricorn-sage","zodiac-capricorn","tee-zodiac-aquarius","tee-zodiac-aquarius-white","tee-zodiac-aquarius-beige","tee-zodiac-aquarius-olive","tee-zodiac-aquarius-maroon","tee-zodiac-aquarius-sage","zodiac-aquarius","tee-zodiac-pisces","tee-zodiac-pisces-white","tee-zodiac-pisces-beige","tee-zodiac-pisces-olive","tee-zodiac-pisces-maroon","tee-zodiac-pisces-sage","zodiac-pisces","tee-zodiac-colour-aries","tee-zodiac-colour-aries-white","tee-zodiac-colour-aries-beige","tee-zodiac-colour-aries-olive","tee-zodiac-colour-aries-maroon","tee-zodiac-colour-aries-sage","zodiac-colour-aries","tee-zodiac-colour-taurus","tee-zodiac-colour-taurus-white","tee-zodiac-colour-taurus-beige","tee-zodiac-colour-taurus-olive","tee-zodiac-colour-taurus-maroon","tee-zodiac-colour-taurus-sage","zodiac-colour-taurus","tee-zodiac-colour-gemini","tee-zodiac-colour-gemini-white","tee-zodiac-colour-gemini-beige","tee-zodiac-colour-gemini-olive","tee-zodiac-colour-gemini-maroon","tee-zodiac-colour-gemini-sage","zodiac-colour-gemini","tee-zodiac-colour-cancer","tee-zodiac-colour-cancer-white","tee-zodiac-colour-cancer-beige","tee-zodiac-colour-cancer-olive","tee-zodiac-colour-cancer-maroon","tee-zodiac-colour-cancer-sage","zodiac-colour-cancer","tee-zodiac-colour-leo","tee-zodiac-colour-leo-white","tee-zodiac-colour-leo-beige","tee-zodiac-colour-leo-olive","tee-zodiac-colour-leo-maroon","tee-zodiac-colour-leo-sage","zodiac-colour-leo","tee-zodiac-colour-virgo","tee-zodiac-colour-virgo-white","tee-zodiac-colour-virgo-beige","tee-zodiac-colour-virgo-olive","tee-zodiac-colour-virgo-maroon","tee-zodiac-colour-virgo-sage","zodiac-colour-virgo","tee-zodiac-colour-capricorn","tee-zodiac-colour-capricorn-white","tee-zodiac-colour-capricorn-beige","tee-zodiac-colour-capricorn-olive","tee-zodiac-colour-capricorn-maroon","tee-zodiac-colour-capricorn-sage","zodiac-colour-capricorn","tee-zodiac-colour-aquarius","tee-zodiac-colour-aquarius-white","tee-zodiac-colour-aquarius-beige","tee-zodiac-colour-aquarius-olive","tee-zodiac-colour-aquarius-maroon","tee-zodiac-colour-aquarius-sage","zodiac-colour-aquarius","tee-zodiac-colour-pisces","tee-zodiac-colour-pisces-white","tee-zodiac-colour-pisces-beige","tee-zodiac-colour-pisces-olive","tee-zodiac-colour-pisces-maroon","tee-zodiac-colour-pisces-sage","zodiac-colour-pisces","tee-zodiac-colour-libra","tee-zodiac-colour-libra-white","tee-zodiac-colour-libra-beige","tee-zodiac-colour-libra-olive","tee-zodiac-colour-libra-maroon","tee-zodiac-colour-libra-sage","zodiac-colour-libra","tee-zodiac-colour-scorpio","tee-zodiac-colour-scorpio-white","tee-zodiac-colour-scorpio-beige","tee-zodiac-colour-scorpio-olive","tee-zodiac-colour-scorpio-maroon","tee-zodiac-colour-scorpio-sage","zodiac-colour-scorpio","tee-zodiac-colour-sagittarius","tee-zodiac-colour-sagittarius-white","tee-zodiac-colour-sagittarius-beige","tee-zodiac-colour-sagittarius-olive","tee-zodiac-colour-sagittarius-maroon","tee-zodiac-colour-sagittarius-sage","zodiac-colour-sagittarius"].forEach(function(k){IMG[k]="assets/"+k+".webp?v=43";});
+["tee-abstract-face-beige","tee-abstract-face-maroon","tee-abstract-face-olive","tee-abstract-face-sage","tee-abstract-face-white","tee-abstract-face","tee-alpine-travel-beige","tee-alpine-travel-maroon","tee-alpine-travel-olive","tee-alpine-travel-sage","tee-alpine-travel-white","tee-alpine-travel","tee-cat-detail-beige","tee-cat-detail-maroon","tee-cat-detail-olive","tee-cat-detail-sage","tee-cat-detail-white","tee-cat-detail","tee-cat-sidecar-beige","tee-cat-sidecar-maroon","tee-cat-sidecar-olive","tee-cat-sidecar-sage","tee-cat-sidecar-white","tee-cat-sidecar","tee-front-beige","tee-front-maroon","tee-front-olive","tee-front-sage","tee-front-white","tee-front","tee-geometric-tiger-beige","tee-geometric-tiger-maroon","tee-geometric-tiger-olive","tee-geometric-tiger-sage","tee-geometric-tiger-white","tee-geometric-tiger","tee-geometry-astronaut-beige","tee-geometry-astronaut-maroon","tee-geometry-astronaut-olive","tee-geometry-astronaut-sage","tee-geometry-astronaut-white","tee-geometry-astronaut","tee-geometry-butterfly-beige","tee-geometry-butterfly-maroon","tee-geometry-butterfly-olive","tee-geometry-butterfly-sage","tee-geometry-butterfly-white","tee-geometry-butterfly","tee-geometry-meditation-beige","tee-geometry-meditation-maroon","tee-geometry-meditation-olive","tee-geometry-meditation-sage","tee-geometry-meditation-white","tee-geometry-meditation","tee-geometry-owl-beige","tee-geometry-owl-maroon","tee-geometry-owl-olive","tee-geometry-owl-sage","tee-geometry-owl-white","tee-geometry-owl","tee-geometry-ribcage-beige","tee-geometry-ribcage-maroon","tee-geometry-ribcage-olive","tee-geometry-ribcage-sage","tee-geometry-ribcage-white","tee-geometry-ribcage","tee-geometry-snake-beige","tee-geometry-snake-maroon","tee-geometry-snake-olive","tee-geometry-snake-sage","tee-geometry-snake-white","tee-geometry-snake","tee-geometry-temple-beige","tee-geometry-temple-maroon","tee-geometry-temple-olive","tee-geometry-temple-sage","tee-geometry-temple-white","tee-geometry-temple","tee-geometry-tiger-beige","tee-geometry-tiger-maroon","tee-geometry-tiger-olive","tee-geometry-tiger-sage","tee-geometry-tiger-white","tee-geometry-tiger","tee-geometry-wave-beige","tee-geometry-wave-maroon","tee-geometry-wave-olive","tee-geometry-wave-sage","tee-geometry-wave-white","tee-geometry-wave","tee-moon-phases-beige","tee-moon-phases-maroon","tee-moon-phases-olive","tee-moon-phases-sage","tee-moon-phases-white","tee-moon-phases","tee-pet-biker-beige","tee-pet-biker-maroon","tee-pet-biker-olive","tee-pet-biker-sage","tee-pet-biker-white","tee-pet-biker","tee-retro-sunset-wave-beige","tee-retro-sunset-wave-maroon","tee-retro-sunset-wave-olive","tee-retro-sunset-wave-sage","tee-retro-sunset-wave-white","tee-retro-sunset-wave","tee-sacred-geometry-colour-beige","tee-sacred-geometry-colour-maroon","tee-sacred-geometry-colour-olive","tee-sacred-geometry-colour-sage","tee-sacred-geometry-colour-white","tee-sacred-geometry-colour","tee-samurai-ink-beige","tee-samurai-ink-maroon","tee-samurai-ink-olive","tee-samurai-ink-sage","tee-samurai-ink-white","tee-samurai-ink","tee-samurai-sample-beige","tee-samurai-sample-maroon","tee-samurai-sample-olive","tee-samurai-sample-sage","tee-samurai-sample-white","tee-samurai-sample","tee-vintage-film-tokyo-beige","tee-vintage-film-tokyo-maroon","tee-vintage-film-tokyo-olive","tee-vintage-film-tokyo-sage","tee-vintage-film-tokyo-white","tee-vintage-film-tokyo","hero-samurai-sample","hero-samurai-sample-white","hero-samurai-sample-beige","hero-samurai-sample-olive","hero-samurai-sample-maroon","hero-samurai-sample-sage","hero-geometric-tiger","hero-geometric-tiger-white","hero-geometric-tiger-beige","hero-geometric-tiger-olive","hero-geometric-tiger-maroon","hero-geometric-tiger-sage","hero-moon-phases","hero-moon-phases-white","hero-moon-phases-beige","hero-moon-phases-olive","hero-moon-phases-maroon","hero-moon-phases-sage","hero-cat-sidecar","hero-cat-sidecar-white","hero-cat-sidecar-beige","hero-cat-sidecar-olive","hero-cat-sidecar-maroon","hero-cat-sidecar-sage","sacred-geometry-colour","vintage-film-tokyo","samurai-ink","geometric-tiger","retro-sunset-wave","moon-phases","abstract-face","alpine-travel","pet-biker","geometry-meditation","geometry-tiger","geometry-owl","geometry-astronaut","geometry-wave","geometry-ribcage","geometry-butterfly","geometry-temple","geometry-snake","samurai-artwork","cat-sidecar","tee-zodiac-aries","tee-zodiac-aries-white","tee-zodiac-aries-beige","tee-zodiac-aries-olive","tee-zodiac-aries-maroon","tee-zodiac-aries-sage","zodiac-aries","tee-zodiac-taurus","tee-zodiac-taurus-white","tee-zodiac-taurus-beige","tee-zodiac-taurus-olive","tee-zodiac-taurus-maroon","tee-zodiac-taurus-sage","zodiac-taurus","tee-zodiac-gemini","tee-zodiac-gemini-white","tee-zodiac-gemini-beige","tee-zodiac-gemini-olive","tee-zodiac-gemini-maroon","tee-zodiac-gemini-sage","zodiac-gemini","tee-zodiac-cancer","tee-zodiac-cancer-white","tee-zodiac-cancer-beige","tee-zodiac-cancer-olive","tee-zodiac-cancer-maroon","tee-zodiac-cancer-sage","zodiac-cancer","tee-zodiac-leo","tee-zodiac-leo-white","tee-zodiac-leo-beige","tee-zodiac-leo-olive","tee-zodiac-leo-maroon","tee-zodiac-leo-sage","zodiac-leo","tee-zodiac-virgo","tee-zodiac-virgo-white","tee-zodiac-virgo-beige","tee-zodiac-virgo-olive","tee-zodiac-virgo-maroon","tee-zodiac-virgo-sage","zodiac-virgo","tee-zodiac-libra","tee-zodiac-libra-white","tee-zodiac-libra-beige","tee-zodiac-libra-olive","tee-zodiac-libra-maroon","tee-zodiac-libra-sage","zodiac-libra","tee-zodiac-scorpio","tee-zodiac-scorpio-white","tee-zodiac-scorpio-beige","tee-zodiac-scorpio-olive","tee-zodiac-scorpio-maroon","tee-zodiac-scorpio-sage","zodiac-scorpio","tee-zodiac-sagittarius","tee-zodiac-sagittarius-white","tee-zodiac-sagittarius-beige","tee-zodiac-sagittarius-olive","tee-zodiac-sagittarius-maroon","tee-zodiac-sagittarius-sage","zodiac-sagittarius","tee-zodiac-capricorn","tee-zodiac-capricorn-white","tee-zodiac-capricorn-beige","tee-zodiac-capricorn-olive","tee-zodiac-capricorn-maroon","tee-zodiac-capricorn-sage","zodiac-capricorn","tee-zodiac-aquarius","tee-zodiac-aquarius-white","tee-zodiac-aquarius-beige","tee-zodiac-aquarius-olive","tee-zodiac-aquarius-maroon","tee-zodiac-aquarius-sage","zodiac-aquarius","tee-zodiac-pisces","tee-zodiac-pisces-white","tee-zodiac-pisces-beige","tee-zodiac-pisces-olive","tee-zodiac-pisces-maroon","tee-zodiac-pisces-sage","zodiac-pisces","tee-zodiac-colour-aries","tee-zodiac-colour-aries-white","tee-zodiac-colour-aries-beige","tee-zodiac-colour-aries-olive","tee-zodiac-colour-aries-maroon","tee-zodiac-colour-aries-sage","zodiac-colour-aries","tee-zodiac-colour-taurus","tee-zodiac-colour-taurus-white","tee-zodiac-colour-taurus-beige","tee-zodiac-colour-taurus-olive","tee-zodiac-colour-taurus-maroon","tee-zodiac-colour-taurus-sage","zodiac-colour-taurus","tee-zodiac-colour-gemini","tee-zodiac-colour-gemini-white","tee-zodiac-colour-gemini-beige","tee-zodiac-colour-gemini-olive","tee-zodiac-colour-gemini-maroon","tee-zodiac-colour-gemini-sage","zodiac-colour-gemini","tee-zodiac-colour-cancer","tee-zodiac-colour-cancer-white","tee-zodiac-colour-cancer-beige","tee-zodiac-colour-cancer-olive","tee-zodiac-colour-cancer-maroon","tee-zodiac-colour-cancer-sage","zodiac-colour-cancer","tee-zodiac-colour-leo","tee-zodiac-colour-leo-white","tee-zodiac-colour-leo-beige","tee-zodiac-colour-leo-olive","tee-zodiac-colour-leo-maroon","tee-zodiac-colour-leo-sage","zodiac-colour-leo","tee-zodiac-colour-virgo","tee-zodiac-colour-virgo-white","tee-zodiac-colour-virgo-beige","tee-zodiac-colour-virgo-olive","tee-zodiac-colour-virgo-maroon","tee-zodiac-colour-virgo-sage","zodiac-colour-virgo","tee-zodiac-colour-capricorn","tee-zodiac-colour-capricorn-white","tee-zodiac-colour-capricorn-beige","tee-zodiac-colour-capricorn-olive","tee-zodiac-colour-capricorn-maroon","tee-zodiac-colour-capricorn-sage","zodiac-colour-capricorn","tee-zodiac-colour-aquarius","tee-zodiac-colour-aquarius-white","tee-zodiac-colour-aquarius-beige","tee-zodiac-colour-aquarius-olive","tee-zodiac-colour-aquarius-maroon","tee-zodiac-colour-aquarius-sage","zodiac-colour-aquarius","tee-zodiac-colour-pisces","tee-zodiac-colour-pisces-white","tee-zodiac-colour-pisces-beige","tee-zodiac-colour-pisces-olive","tee-zodiac-colour-pisces-maroon","tee-zodiac-colour-pisces-sage","zodiac-colour-pisces","tee-zodiac-colour-libra","tee-zodiac-colour-libra-white","tee-zodiac-colour-libra-beige","tee-zodiac-colour-libra-olive","tee-zodiac-colour-libra-maroon","tee-zodiac-colour-libra-sage","zodiac-colour-libra","tee-zodiac-colour-scorpio","tee-zodiac-colour-scorpio-white","tee-zodiac-colour-scorpio-beige","tee-zodiac-colour-scorpio-olive","tee-zodiac-colour-scorpio-maroon","tee-zodiac-colour-scorpio-sage","zodiac-colour-scorpio","tee-zodiac-colour-sagittarius","tee-zodiac-colour-sagittarius-white","tee-zodiac-colour-sagittarius-beige","tee-zodiac-colour-sagittarius-olive","tee-zodiac-colour-sagittarius-maroon","tee-zodiac-colour-sagittarius-sage","zodiac-colour-sagittarius","tee-ferret-gear-eye","tee-ferret-gear-eye-white","tee-ferret-gear-eye-beige","tee-ferret-gear-eye-olive","tee-ferret-gear-eye-maroon","tee-ferret-gear-eye-sage","tee-mechanical-feather","tee-mechanical-feather-white","tee-mechanical-feather-beige","tee-mechanical-feather-olive","tee-mechanical-feather-maroon","tee-mechanical-feather-sage","tee-tiny-robot-balloon","tee-tiny-robot-balloon-white","tee-tiny-robot-balloon-beige","tee-tiny-robot-balloon-olive","tee-tiny-robot-balloon-maroon","tee-tiny-robot-balloon-sage","tee-owl-gear-face","tee-owl-gear-face-white","tee-owl-gear-face-beige","tee-owl-gear-face-olive","tee-owl-gear-face-maroon","tee-owl-gear-face-sage","tee-paper-plane-stars","tee-paper-plane-stars-white","tee-paper-plane-stars-beige","tee-paper-plane-stars-olive","tee-paper-plane-stars-maroon","tee-paper-plane-stars-sage","tee-cat-moon","tee-cat-moon-white","tee-cat-moon-beige","tee-cat-moon-olive","tee-cat-moon-maroon","tee-cat-moon-sage","tee-ferret-burrow-peek","tee-ferret-burrow-peek-white","tee-ferret-burrow-peek-beige","tee-ferret-burrow-peek-olive","tee-ferret-burrow-peek-maroon","tee-ferret-burrow-peek-sage","tee-mountain-tent","tee-mountain-tent-white","tee-mountain-tent-beige","tee-mountain-tent-olive","tee-mountain-tent-maroon","tee-mountain-tent-sage","tee-mechanical-butterfly","tee-mechanical-butterfly-white","tee-mechanical-butterfly-beige","tee-mechanical-butterfly-olive","tee-mechanical-butterfly-maroon","tee-mechanical-butterfly-sage","tee-lighthouse","tee-lighthouse-white","tee-lighthouse-beige","tee-lighthouse-olive","tee-lighthouse-maroon","tee-lighthouse-sage","tee-paper-boat-moon","tee-paper-boat-moon-white","tee-paper-boat-moon-beige","tee-paper-boat-moon-olive","tee-paper-boat-moon-maroon","tee-paper-boat-moon-sage","tee-wave-boat","tee-wave-boat-white","tee-wave-boat-beige","tee-wave-boat-olive","tee-wave-boat-maroon","tee-wave-boat-sage"].forEach(function(k){IMG[k]="assets/"+k+".webp?v=44";});
 
 function icon(n){
   var p={
@@ -113,9 +113,33 @@ var PRODUCTS=[
  {id:"zodiac-pisces",price:999,badge:"Zodiac Line",name:"Pisces Zodiac Line Oversized Tee",cat:"zodiac",
   desc:"Feb 19 – Mar 20 · Water sign. Two koi circling head to tail — dreamers, drifters, deep-water hearts."},
  {id:"zodiac-colour-pisces",price:1299,badge:"Premium Colour",name:"Pisces Zodiac Premium Colour Oversized Tee",cat:"zodiac",
-  desc:"Feb 19 – Mar 20 · Water sign. Two koi in rust and teal circling head to tail — the Premium Colour edition for deep-water hearts."}
+  desc:"Feb 19 – Mar 20 · Water sign. Two koi in rust and teal circling head to tail — the Premium Colour edition for deep-water hearts."},
+ {id:"ferret-gear-eye",price:899,name:"Ferret Gear Eye Oversized Tee",cat:"quiet",
+  desc:"A ferret in fine hand ink, one eye a rust-and-teal gear. Curious, obviously."},
+ {id:"mechanical-feather",price:899,name:"Mechanical Feather Oversized Tee",cat:"quiet",
+  desc:"A feather with gears for barbs, drawn in teal, rust and mustard. Light, but engineered."},
+ {id:"tiny-robot-balloon",price:899,name:"Tiny Robot Balloon Oversized Tee",cat:"quiet",
+  desc:"A very small robot holding a very red balloon. Big feelings, small print."},
+ {id:"owl-gear-face",price:899,name:"Owl Gear Face Oversized Tee",cat:"quiet",
+  desc:"An owl whose eyes are gears, sketched in cream and rust. Watching, quietly."},
+ {id:"paper-plane-stars",price:899,name:"Paper Plane Stars Oversized Tee",cat:"quiet",
+  desc:"A paper plane trailing a dashed line through mustard stars. Send it somewhere good."},
+ {id:"cat-moon",price:899,name:"Cat Moon Oversized Tee",cat:"quiet",
+  desc:"A cat sitting on a crescent moon in one quiet line. Night-shift approved."},
+ {id:"ferret-burrow-peek",price:899,name:"Ferret Burrow Peek Oversized Tee",cat:"quiet",
+  desc:"A ferret peeking out of its burrow between rust and mustard flowers. Home, with a view."},
+ {id:"mountain-tent",price:899,name:"Mountain Tent Oversized Tee",cat:"quiet",
+  desc:"One line for the mountain, a tiny tent and a crescent moon. Camp wherever you land."},
+ {id:"mechanical-butterfly",price:899,name:"Mechanical Butterfly Oversized Tee",cat:"quiet",
+  desc:"A butterfly with gear-work wings in rust and teal. Delicate, with moving parts."},
+ {id:"lighthouse",price:899,name:"Lighthouse Oversized Tee",cat:"quiet",
+  desc:"A small lighthouse throwing a dotted beam across the back. For finding your way home."},
+ {id:"paper-boat-moon",price:899,name:"Paper Boat Moon Oversized Tee",cat:"quiet",
+  desc:"A paper boat on dotted waves under a crescent moon. Sail small, dream big."},
+ {id:"wave-boat",price:899,name:"Wave Boat Oversized Tee",cat:"quiet",
+  desc:"A single-line wave, a tiny sailboat and a mustard sun. The sea, simplified."}
 ];
-var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",zodiac:"Zodiac"};
+var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",zodiac:"Zodiac",quiet:"Quiet Lines"};
 /* dynamic pricing: every design carries its own price (₹899 / ₹999 / ₹1,099 / ₹1,299) */
 function priceOf(p){return (p&&p.price)||999;}
 var SIZES=["S","M","L","XL","XXL"];
@@ -129,7 +153,8 @@ var COLOURS=[
 var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Black","Maroon","Sage",
  "Black","Olive","Black","Maroon","Black","Maroon","Olive","Black","Olive","Maroon","Maroon","Black",
  "Black","Olive","Maroon","Sage","Maroon","White","Black","Black","Maroon","Olive","Sage","Sage",
- "Black","Olive","Maroon","Black","Maroon","White","Olive","Black","Sage","Black","Maroon","Olive"];
+ "Black","Olive","Maroon","Black","Maroon","White","Olive","Black","Sage","Black","Maroon","Olive",
+ "Black","White","Beige","Olive","Maroon","Sage","Black","White","Beige","Olive","Maroon","Sage"];
 function defaultColour(p){var i=PRODUCTS.indexOf(p);
   return DEFAULT_COLOURS[((i%DEFAULT_COLOURS.length)+DEFAULT_COLOURS.length)%DEFAULT_COLOURS.length];}
 function cardColourOf(p){return cardColour[p.id]||state.fColour||defaultColour(p);}
@@ -193,6 +218,7 @@ function altText(p,colour){
   colour=(colour||"Black").toLowerCase();
   return p.id==="cat-sidecar"
     ? p.name+" — small chest print on a "+colour+" oversized T-shirt, front view"
+    : p.cat==="quiet" ? p.name+" — small-to-medium back print on a "+colour+" oversized T-shirt"
     : p.name+" — full-back print on a "+colour+" oversized T-shirt";
 }
 function priceRow(p,colour){
@@ -251,7 +277,9 @@ function tilesHTML(){
     {key:"sacred",n:"10 designs",img:IMG["tee-geometry-owl-olive"],name:"Sacred Geometry",
      text:"Fine lines, compasses and quiet cosmic energy."},
     {key:"zodiac",n:"24 designs · ₹999–₹1,299",img:IMG["tee-zodiac-colour-leo"],name:"Zodiac",
-     text:"All twelve signs, two ways — plain Zodiac Line at ₹999, Premium Colour at ₹1,299."}
+     text:"All twelve signs, two ways — plain Zodiac Line at ₹999, Premium Colour at ₹1,299."},
+    {key:"quiet",n:"12 designs · ₹899",img:IMG["tee-cat-moon-sage"],name:"Quiet Lines",
+     text:"Simple hand-ink drawings in rust, teal and mustard — a smaller print, a softer story."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
     return '<a class="tile" href="#/shop/'+c.key+'">'
@@ -264,7 +292,7 @@ var ARTICLES=[
  {id:"fresh-drops",date:"December 2026",img:IMG["tee-sacred-geometry-colour"],
   title:"Fresh T-Shirt Drops Every Month: What's New at T.F.Co",
   excerpt:"New ideas. New graphics. New T-shirts. Every month. Fashion moves fast — we decided to move with it, one board at a time.",
-  body:["Drop 01 is now forty-four designs across three boards: creative variety in colour, sacred geometry in fine white line, and one Zodiac collection holding all twelve signs two ways — plain Zodiac Line at ₹999 and Premium Colour in rust, gold and teal at ₹1,299. Prices move with the artwork — ₹899, ₹999, ₹1,099 or ₹1,299. It is a lot for a first drop, and that is the point — a ferret never sits in one corner.",
+  body:["Drop 01 is now fifty-six designs across four boards: creative variety in colour, sacred geometry in fine white line, one Zodiac collection holding all twelve signs two ways — plain Zodiac Line at ₹999 and Premium Colour in rust, gold and teal at ₹1,299 — and Quiet Lines, twelve simple hand-ink drawings at ₹899 each. Prices move with the artwork — ₹899, ₹999, ₹1,099 or ₹1,299. It is a lot for a first drop, and that is the point — a ferret never sits in one corner.",
         "After launch, the plan is simple: a fresh board every month. Some months colour, some months line work, some months a theme nobody saw coming. Each design stays on the same heavyweight 240 GSM oversized tee, so your size never changes — only the art does.",
         "Join the burrow list in the footer and you will hear about each drop before it opens."]},
  {id:"why-we-wear-art",date:"December 2026",img:IMG["tee-geometry-meditation-sage"],
@@ -330,7 +358,7 @@ function trustStrip(){
 
 function tickerHTML(){
   var words=["Curious by nature","Small tail, big back","240 GSM heavyweight",
-             "Drop 01 · 44 designs","₹899–₹1,299","Zodiac: plain ₹999 · Premium Colour ₹1,299","Made in India"];
+             "Drop 01 · 56 designs","₹899–₹1,299","Zodiac: plain ₹999 · Premium Colour ₹1,299","Made in India"];
   var run=words.map(function(w){return '<span>'+w+'</span><i aria-hidden="true">✦</i>';}).join("");
   return '<div class="ticker" aria-hidden="true"><div class="ticker__track">'
     +'<div class="ticker__run">'+run+'</div><div class="ticker__run">'+run+'</div>'
@@ -354,6 +382,7 @@ function pageHome(){
   var newDrops=["samurai-sample","zodiac-colour-leo","sacred-geometry-colour","geometric-tiger",
                 "zodiac-colour-aries","cat-sidecar","geometry-owl","zodiac-colour-pisces"].map(byId);
   var zodiacAll=PRODUCTS.filter(function(p){return p.cat==="zodiac";});
+  var quietAll=PRODUCTS.filter(function(p){return p.cat==="quiet";});
   return ''
   +'<section class="hero">'
   +'<div class="carousel hero-carousel" id="heroCarousel" tabindex="0" role="region" '
@@ -368,7 +397,7 @@ function pageHome(){
         +(i===0?'<h1 class="display">':'<h2 class="display">')+h.head+(i===0?'</h1>':'</h2>')
         +'<p class="hero-slide__sub">'+h.sub+'</p>'
         +'<div class="hero-slide__ctas"><a class="btn" href="#/product/'+prod.id+'">'+h.cta+'</a>'
-        +'<a class="btn btn--outline" href="#/shop">See all 44</a></div>'
+        +'<a class="btn btn--outline" href="#/shop">See all 56</a></div>'
         +'</div>'
         +'<div class="hero-slide__media"><img data-hero-img="'+prod.id+'" data-colour="Black" src="'
         +heroImg(prod,"Black")+'" alt="'+altText(prod,"Black")+'" width="1600" height="2000"'
@@ -388,18 +417,25 @@ function pageHome(){
 
   + tickerHTML()
   +'<section class="section"><div class="wrap">'
-  + secHead("Three boards, one burrow","Pick your corner",
+  + secHead("Four boards, one burrow","Pick your corner",
       "Every design lives on the same heavy tee — only the art and the price change, ₹899 to ₹1,299.",null,"")
   + tilesHTML()+'</div></section>'
 
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("Fresh from the burrow","Eight to start with",
-      "Tap a colour dot to see each tee in that colour. Fair warning: ferrets hoard.",
-      "#/shop","View all 44")
-  +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
+  + secHead("12 designs · ₹899 each","Quiet Lines",
+      "The simple ones: hand-ink line drawings in rust, teal, mustard and cream, printed small-to-medium on the back. A ferret with a gear eye, a cat on the moon, a paper boat — quiet art that works on every tee colour.",
+      "#/shop/quiet","Shop Quiet Lines")
+  +'<div class="grid">'+quietAll.map(function(p){return cardHTML(p,null,{simple:true});}).join("")+'</div>'
   +'</div></section>'
 
   +'<section class="section"><div class="wrap">'
+  + secHead("Fresh from the burrow","Eight to start with",
+      "Tap a colour dot to see each tee in that colour. Fair warning: ferrets hoard.",
+      "#/shop","View all 56")
+  +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
+  +'</div></section>'
+
+  +'<section class="section section--soft"><div class="wrap">'
   + secHead("24 designs · plain ₹999 · Premium Colour ₹1,299","Zodiac",
       "All twelve signs in one place, two ways: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every card is labelled — tap a colour dot to see your sign in that colour.",
       "#/shop/zodiac","Shop Zodiac")
@@ -445,6 +481,8 @@ function pageShop(filter){
   +'<h1>'+CATS[filter]+'</h1>'
   +'<p>'+(filter==="zodiac"
       ?"All twelve signs, two ways in one collection: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every design is labelled. Six colours, sizes S–XXL."
+      :filter==="quiet"
+      ?"Twelve simple hand-ink designs at ₹899 each — rust, teal, mustard and cream, printed small-to-medium on the back, made to sit well on all six tee colours. Sizes S–XXL."
       :"Six colours, sizes S–XXL, priced by design from ₹899 to ₹1,299. Small tail on the chest, full art on the back — pick your personality.")
   +'</p></div>'
   +'<div class="toolbar">'
@@ -502,7 +540,7 @@ function safeDecode(t){try{return decodeURIComponent(t||"");}catch(e){return t||
 function pageSearch(q){
   q=q||"";
   var hits=searchHits(q);
-  var suggest=["zodiac","leo","aries","samurai","tiger","geometry","cat","moon"].map(function(w){
+  var suggest=["quiet","zodiac","leo","samurai","tiger","geometry","cat","moon"].map(function(w){
     return '<a href="#/search/'+w+'">'+w+'</a>';}).join("");
   if(!q.trim()){
     return '<div class="wrap"><div class="empty-state"><h2>Search the drop</h2>'
@@ -513,7 +551,7 @@ function pageSearch(q){
     return '<div class="wrap"><div class="empty-state"><h2>No results for “'+esc(q)+'”</h2>'
       +'<p>No design in the drop matches that. Check the spelling, or try one of these:</p>'
       +'<div class="suggest">'+suggest+'</div>'
-      +'<p style="margin-top:24px"><a class="btn btn--outline" href="#/shop">See all 44 designs</a></p>'
+      +'<p style="margin-top:24px"><a class="btn btn--outline" href="#/shop">See all 56 designs</a></p>'
       +'</div></div>';
   }
   return '<div class="wrap"><div class="page-head"><p class="kicker">Search</p>'
@@ -524,14 +562,14 @@ function pageSearch(q){
 function pageNotFound(what){
   return '<div class="wrap"><div class="empty-state"><h2>Page not found</h2>'
     +'<p>'+esc(what||"That page does not exist.")+' The drop is still here though.</p>'
-    +'<p><a class="btn" href="#/shop">See all 44 designs</a> '
+    +'<p><a class="btn" href="#/shop">See all 56 designs</a> '
     +'<a class="btn btn--outline" href="#/home">Go home</a></p></div></div>';
 }
 var FAQ_ITEMS=[
  ["When does the store open?","After the Samurai and Cat Sidecar samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
- ["What will a tee cost?","Prices are dynamic by design: ₹899, ₹999, ₹1,099 or ₹1,299 depending on the artwork — in the Zodiac collection the plain Zodiac Line is ₹999 each and Premium Colour is ₹1,299 each, sizes S–XXL. Same 240 GSM tee at every price. Final prices are confirmed when checkout opens."],
+ ["What will a tee cost?","Prices are dynamic by design: ₹899, ₹999, ₹1,099 or ₹1,299 depending on the artwork — in the Zodiac collection the plain Zodiac Line is ₹999 each and Premium Colour is ₹1,299 each, and every Quiet Lines design is ₹899, sizes S–XXL. Same 240 GSM tee at every price. Final prices are confirmed when checkout opens."],
  ["What colours and sizes?","Black, white, beige, olive, maroon and sage, in S, M, L, XL and XXL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
- ["What is on the front?","Only the small tail-C mark on the right chest. The artwork is big and centred on the back, with no box around it. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
+ ["What is on the front?","Only the small tail-C mark on the right chest. The artwork sits centred on the back with no box around it — big on most designs, small-to-medium on Quiet Lines. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
  ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has indicative measurements; the final chart is confirmed with the approved sample."],
  ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade. The wash test checks exactly this before we sell a single tee."],
  ["Shipping and delivery?","Shipping across India is planned from launch, with free shipping and cash on delivery intended — both confirmed at checkout when the store opens. Use the pincode checker on a product page for the planned delivery window."],
@@ -569,9 +607,9 @@ function pageCollections(){
     ["Classic-fit tees","A lighter 180 GSM everyday fit for the same designs."]];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Shop by collection</p><h1>Collections</h1>'
-  +'<p>Three boards, one story — colourful, different and connected, ₹899 to ₹1,299 by design.</p></div>'
+  +'<p>Four boards, one story — colourful, different and connected, ₹899 to ₹1,299 by design.</p></div>'
   +'<section class="section section--tight"><nav class="collection-index" aria-label="Collections">'
-  +[["creative","Creative Variety","10 designs · ₹899–₹1,299"],["sacred","Sacred Geometry","10 designs · ₹999–₹1,299"],["zodiac","Zodiac","24 designs · plain ₹999 · Premium Colour ₹1,299"]]
+  +[["creative","Creative Variety","10 designs · ₹899–₹1,299"],["sacred","Sacred Geometry","10 designs · ₹999–₹1,299"],["zodiac","Zodiac","24 designs · plain ₹999 · Premium Colour ₹1,299"],["quiet","Quiet Lines","12 designs · ₹899 each"]]
     .map(function(c){return '<a href="#/shop/'+c[0]+'"><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span aria-hidden="true">→</span></a>';}).join("")
   +'</nav></section>'
   +'<section class="section section--flush">'
@@ -598,7 +636,7 @@ function pageAbout(){
   +'by one heavyweight tee and a small tail mark.</p>'
   +'<p>The brand whispers on the chest; the art speaks on the back. No giant logos — just the tail, '
   +'curled into a C.</p>'
-  +'<p>Drop 01 now holds 44 designs across Creative Variety, Sacred Geometry and one Zodiac collection — all twelve signs as plain Zodiac Line (₹999) and Premium Colour (₹1,299) — priced ₹899 to ₹1,299 by design overall. It opens after the sample passes its wash test. After that, fresh designs every month, '
+  +'<p>Drop 01 now holds 56 designs across Creative Variety, Sacred Geometry, one Zodiac collection — all twelve signs as plain Zodiac Line (₹999) and Premium Colour (₹1,299) — and Quiet Lines, twelve simple hand-ink drawings at ₹899 each, priced ₹899 to ₹1,299 by design overall. It opens after the sample passes its wash test. After that, fresh designs every month, '
   +'and new categories — hoodies, sweatshirts, shorts and more — as the store grows.</p>'
   +'<a class="btn" href="#/shop" style="margin-top:8px">Shop tees</a></div>'
   +'</div></section>'
@@ -609,7 +647,7 @@ function pageAbout(){
   +'<tr><th>Fit</th><td>Oversized, drop shoulder, boxy body, sleeves past the elbow</td></tr>'
   +'<tr><th>Front</th><td>Small tail-C mark, right chest</td></tr>'
   +'<tr><th>Colours</th><td>Black, white, beige, olive, maroon and sage — pick yours on each product page</td></tr>'
-  +'<tr><th>Back</th><td>Big artwork centred on the back, starting below the collar and running toward the hem — no visible box around the art</td></tr>'
+  +'<tr><th>Back</th><td>Artwork centred on the back with no visible box around it — big and full on most designs, small-to-medium on Quiet Lines</td></tr>'
   +'<tr><th>Sizes</th><td>S, M, L, XL, XXL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
   +'<tr><th>Price</th><td>₹899–₹1,299 by design — Zodiac plain Line ₹999 each and Premium Colour ₹1,299 each, same heavy tee at every price</td></tr>'
   +'</table>'
@@ -666,13 +704,12 @@ function productViews(p){
      caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
      caption:"Fit — oversized drop shoulder, usual size"}
-  ]:[
-    {key:"main",base:"tee-"+p.id,label:"Back",
-     caption:"Back — full artwork, centred, no box"},
+  ]:[    {key:"main",base:"tee-"+p.id,label:"Back",
+     caption:p.cat==="quiet"?"Back — small-to-medium print, centred, no box":"Back — full artwork, centred, no box"},
     {key:"second",base:"tee-front",label:"Front",
      caption:"Front — small tail-C, right chest"},
     {key:"detail",base:"tee-"+p.id,label:"Artwork",
-     caption:"Artwork detail — full design, centred on the back"},
+     caption:p.cat==="quiet"?"Artwork detail — hand-ink design, centred on the back":"Artwork detail — full design, centred on the back"},
     {key:"fabric",base:"tee-front",label:"Fabric",crop:[2.2,"63% 29%"],
      caption:"Fabric close-up — ribbed collar, heavyweight cotton"},
     {key:"fit",base:"tee-front",label:"Fit",crop:[1.15,"50% 30%"],
@@ -722,13 +759,14 @@ function pageProduct(id){
   +'</div>'
   +'<p class="colour-note" style="margin-top:12px">Ghost-mannequin photos in every colour show the placement — the final print is checked on the physical sample before launch. '
   +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right. '
+         :p.cat==="quiet"?'Front carries only the small tail-C on the right chest; the Quiet Lines art sits small-to-medium, centred on the back. '
          :'Front carries only the small tail-C on the right chest; the art is centred on the back. ')
   +'On-body photos come with the sample shoot before launch.</p>'
   +'</div>'
   +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
   +'<p class="previewing" id="previewingLabel">Previewing: '+state.colour+' · Size '+state.size+'</p>'
   +'<div class="product__price"><p class="price">'+money(priceOf(p))+'</p>'
-  +'<span class="preview-note">'+(p.cat==="zodiac"?(p.id.indexOf("zodiac-colour-")===0?"Zodiac · Premium Colour · ₹1,299":"Zodiac · Zodiac Line · ₹999"):"priced by design · ₹899–₹1,299 across the drop")+'</span></div>'
+  +'<span class="preview-note">'+(p.cat==="zodiac"?(p.id.indexOf("zodiac-colour-")===0?"Zodiac · Premium Colour · ₹1,299":"Zodiac · Zodiac Line · ₹999"):p.cat==="quiet"?"Quiet Lines · ₹899 · small-to-medium back print":"priced by design · ₹899–₹1,299 across the drop")+'</span></div>'
   +'<p class="tax-note">Final price and taxes confirmed when checkout opens.</p>'
   +'<p class="stock-line"><span class="stock-dot" aria-hidden="true"></span>'
   +'<span><b>Not on sale yet.</b> Planned: sizes S–XXL in 6 colours. '
@@ -769,6 +807,8 @@ function pageProduct(id){
   +'<details open><summary>Product details</summary><p>240 GSM heavyweight cotton, oversized drop-shoulder fit, boxy body, wide sleeves. '
   +(isCat
     ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
+    : p.cat==="quiet"
+    ? 'Only the small tail-C mark on the right chest. Simple hand-ink artwork in rust, teal, mustard and cream, printed small-to-medium and centred on the back with no visible box around it. Same placement in all six colours, sizes S–XXL.'
     : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
@@ -861,6 +901,7 @@ var CATNAV=[
   ["#/shop/creative","Creative Variety","creative"],
   ["#/shop/sacred","Sacred Geometry","sacred"],
   ["#/shop/zodiac","Zodiac","zodiac"],
+  ["#/shop/quiet","Quiet Lines","quiet"],
   ["#/collections","Collections","collections"],
   ["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ];
@@ -870,7 +911,7 @@ document.getElementById("catNav").innerHTML=CATNAV.map(function(c){
 document.getElementById("drawerNav").innerHTML=[
   ["#/home","Home",""],["#/shop","All Tees","shop"],
   ["#/shop/creative","Creative Variety","creative"],["#/shop/sacred","Sacred Geometry","sacred"],
-  ["#/shop/zodiac","Zodiac","zodiac"],
+  ["#/shop/zodiac","Zodiac","zodiac"],["#/shop/quiet","Quiet Lines","quiet"],
   ["#/collections","Collections","collections"],["#/about","About","about"],["#/faq","FAQ","faq"],["#/contact","Contact","contact"]
 ].map(function(n){
   return '<a href="'+n[0]+'" data-nav="'+n[2]+'">'+n[1]+'<span aria-hidden="true">→</span></a>';
@@ -890,14 +931,14 @@ function buildSearch(boxId,inputId){
   var box=document.getElementById(boxId);
   box.innerHTML=icon("search")
     +'<input id="'+inputId+'" type="search" autocomplete="off" '
-    +'placeholder="Search zodiac, leo, samurai, tiger…" aria-label="Search products">'
+    +'placeholder="Search quiet, zodiac, leo, samurai…" aria-label="Search products">'
     +'<div class="search-results" id="'+inputId+'Results"></div>';
   var input=document.getElementById(inputId), results=document.getElementById(inputId+"Results");
   function render(){
     var q=input.value.trim();
     if(!q){
       results.innerHTML='<p class="search-empty">Try a design:</p><div class="suggest" style="justify-content:flex-start;padding:0 8px 8px">'
-        +["zodiac","leo","samurai","tiger","geometry"].map(function(w){
+        +["quiet","zodiac","leo","samurai","tiger","geometry"].map(function(w){
             return '<a href="#/search/'+w+'">'+w+'</a>';}).join("")+'</div>';
       results.classList.add("show"); return;
     }
