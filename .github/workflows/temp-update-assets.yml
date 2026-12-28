@@ -1,0 +1,45 @@
+name: Temp update assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          mkdir -p /tmp/parts /tmp/unz
+          gh release download temp-assets-20261228 --pattern 'assets.zip.part*' --dir /tmp/parts
+          ls -l /tmp/parts
+          cat /tmp/parts/assets.zip.partaa /tmp/parts/assets.zip.partab /tmp/parts/assets.zip.partac /tmp/parts/assets.zip.partad /tmp/parts/assets.zip.partae > /tmp/assets.zip
+          ls -l /tmp/assets.zip
+          unzip -q /tmp/assets.zip -d /tmp/unz
+          find /tmp/unz -maxdepth 3 | head -n 200
+          SRC=/tmp/unz
+          if [ ! -d "$SRC/assets" ]; then
+            FOUND=$(find /tmp/unz -maxdepth 3 -type d -name assets | head -n 1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          test -d "$SRC/assets"
+          rm -rf assets
+          cp -a "$SRC/assets" assets
+          for f in robots.txt sitemap.xml; do if [ -f "$SRC/$f" ]; then cp -a "$SRC/$f" "$f"; else echo "missing $f in zip"; exit 1; fi; done
+          echo "assets file count:"
+          find assets -type f | wc -l
+          find assets -type f | sort
+          ls -l robots.txt sitemap.xml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets robots.txt sitemap.xml
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update assets, robots.txt and sitemap.xml"; git push; fi
