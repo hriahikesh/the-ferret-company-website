@@ -1843,3 +1843,7 @@ body{background:var(--cream)}
 .tiles{grid-template-columns:repeat(3,1fr)}
 .tile img{aspect-ratio:4/4.4}
 @media (max-width:760px){.tiles{grid-template-columns:1fr}.tile img{aspect-ratio:4/3}}
+
+/* one Zodiac collection: plain vs Premium Colour badges */
+.badge.premium{background:var(--rust);color:#fff}
+.badge.line{background:var(--teal);color:#fff}
