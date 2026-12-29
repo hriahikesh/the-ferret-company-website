@@ -1,0 +1,32 @@
+name: temp-unpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p /tmp/parts
+          gh release download temp-assets --pattern 'assets.zip.part*' --dir /tmp/parts
+          ls -la /tmp/parts
+          cat /tmp/parts/assets.zip.partaa /tmp/parts/assets.zip.partab /tmp/parts/assets.zip.partac /tmp/parts/assets.zip.partad /tmp/parts/assets.zip.partae /tmp/parts/assets.zip.partaf /tmp/parts/assets.zip.partag /tmp/parts/assets.zip.partah > /tmp/assets.zip
+          unzip -t /tmp/assets.zip | tail -5
+          rm -rf assets
+          unzip -q -o /tmp/assets.zip
+          ls assets
+          find assets -type f | wc -l
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update assets (56 designs, 12 colours)"
+          git push
