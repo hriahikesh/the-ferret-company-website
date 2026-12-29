@@ -212,7 +212,7 @@ h1,h2,h3,h4{margin:0}
 .quick{margin-top:13px}
 .quick p{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
   color:var(--grey);margin:0 0 7px}
-.quick__sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.quick__sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .quick__sizes button{height:38px;border:1.5px solid var(--line);border-radius:7px;
   background:#fff;font-weight:500;font-size:13.5px}
 .quick__sizes button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -816,7 +816,7 @@ img{height:auto}
   .thumb__label{font-size:11px;min-height:26px}
   .colours{gap:8px}
   .colour-btn{width:48px;height:48px}
-  .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
   .size-btn{min-width:0;height:54px;padding:0 4px}
   .buy-row{grid-template-columns:auto 1fr 52px;gap:8px}
   .qty button{width:44px}
@@ -892,11 +892,16 @@ b,strong{font-weight:600}
 .header{min-height:60px}
 .search-box input{height:44px}
 .cat-nav a{padding-top:10px;padding-bottom:10px}
-/* colour dots: 20px dot, ~8px visual gap, all six in one row, thin ring */
-.card__colours{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:216px;
+/* colour dots: all twelve in one row on desktop, two rows of six on phones */
+.card__colours{display:grid;grid-template-columns:repeat(12,1fr);width:100%;max-width:288px;
   margin-top:4px;flex-wrap:nowrap}
-.card__swatch{width:auto;height:38px;outline:none}
-.card__swatch i{width:20px;height:20px}
+.card__swatch{width:auto;height:34px;outline:none}
+.card__swatch i{width:17px;height:17px}
+@media (max-width:760px){
+  .card__colours{grid-template-columns:repeat(6,1fr);max-width:216px}
+  .card__swatch{height:36px}
+  .card__swatch i{width:19px;height:19px}
+}
 .card__swatch.on{outline:none}
 .card__swatch.on i,.hero-swatch.on i,.fswatch.on i{
   outline:2px solid var(--rust);outline-offset:2px}
@@ -1597,8 +1602,9 @@ b,strong{font-weight:500}
   min-width:0;overflow:hidden}
 .hero-slide__media img{width:100%;height:100%;object-fit:cover;object-position:center;
   display:block}
-.hero-colours--overlay{position:absolute;z-index:8;margin:0;bottom:64px;
-  left:max(28px,calc((100vw - 1240px)/2 + 28px))}
+.hero-colours--overlay{position:absolute;z-index:8;margin:0;bottom:64px;flex-wrap:wrap;
+  left:max(28px,calc((100vw - 1240px)/2 + 28px));
+  max-width:min(580px,calc(100vw - 56px))}
 .hero-carousel[data-theme="ink"] .hero-colours--overlay>span:first-child{color:#CFC6B4}
 .hero-carousel[data-theme="rust"] .hero-colours--overlay>span:first-child{color:#F3D3B8}
 .hero-carousel[data-theme="midnight"] .hero-colours--overlay>span:first-child{color:#B9C6D8}
@@ -1624,9 +1630,11 @@ b,strong{font-weight:500}
   .hero-slide{grid-template-columns:minmax(0,1fr);min-height:0}
   .hero-slide__media{order:-1;height:320px}
   .hero-slide__media img{height:100%}
-  .hero-colours--overlay{left:16px;bottom:60px}
-  .hero-slide__copy{padding-bottom:128px}
-  .hero-slide__copy{padding:22px 16px 128px}
+  .hero-colours--overlay{left:16px;bottom:60px;max-width:calc(100vw - 32px);gap:2px}
+  .hero-colours--overlay .hero-swatch{width:40px;height:42px}
+  .hero-colours--overlay .hero-swatch i{width:22px;height:22px}
+  .hero-slide__copy{padding-bottom:190px}
+  .hero-slide__copy{padding:22px 16px 190px}
   .hero-slide h1,.hero-slide h2{font-size:42px}
   .hero-slide__sub{font-size:15px;margin-top:12px}
   .hero-slide__ctas{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -1877,8 +1885,11 @@ body.no-scroll{overflow:hidden}
 .noscript-box{padding:32px 16px}
 /* tee colour swatches (were inline background styles) */
 .sw-black{background:#232323}.sw-white{background:#ffffff}
-.sw-beige{background:#d8c3a5}.sw-olive{background:#6b7043}
-.sw-maroon{background:#6e2434}.sw-sage{background:#a9bfa8}
+.sw-navy{background:#202a48}.sw-maroon{background:#6e2434}
+.sw-burgundy{background:#5e1224}.sw-olive{background:#6b7043}
+.sw-bottle-green{background:#124a32}.sw-sage{background:#a9bfa8}
+.sw-mustard{background:#c99a27}.sw-camel-brown{background:#a67c52}
+.sw-lilac{background:#b0a0d2}.sw-slate-blue{background:#607896}
 
 /* hero photo is a deliberate panel: the cream ghost-mannequin shot sits
    as a rounded, stitched card inside each slide colour instead of a

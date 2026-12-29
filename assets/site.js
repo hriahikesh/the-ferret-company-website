@@ -6,7 +6,7 @@
    product slides 800/1600w; the full file is only for the lightbox
    and the downloadable design card. Hero slides use the same tee-*
    files as the cards — the old byte-identical hero-* set is gone. */
-var ASSET_V="?v=49";
+var ASSET_V="?v=50";
 var IMG_SIZES={
   card:"(max-width:760px) 46vw,(max-width:1100px) 31vw,285px",
   tile:"(max-width:760px) 92vw,390px",
@@ -20,8 +20,9 @@ function imgSrcset(key,widths){
   return widths.map(function(w){
     return imgUrl(key,w===1600?0:w)+" "+w+"w";}).join(", ");
 }
+function colourSlug(name){return name.toLowerCase().replace(/ /g,"-");}
 function variantKey(base,colour){
-  return colour==="Black" ? base : base+"-"+colour.toLowerCase();
+  return colour==="Black" ? base : base+"-"+colourSlug(colour);
 }
 function variantImg(base,colour,w){return imgUrl(variantKey(base,colour),w);}
 function variantSrcset(base,colour,widths){
@@ -178,18 +179,23 @@ var PRODUCTS=[
 var CATS={all:"All Oversized Tees",creative:"Creative Variety",sacred:"Sacred Geometry",zodiac:"Zodiac",quiet:"Quiet Lines"};
 /* dynamic pricing: every design carries its own price (₹899 / ₹999 / ₹1,099 / ₹1,299) */
 function priceOf(p){return (p&&p.price)||999;}
-var SIZES=["S","M","L","XL","XXL"];
+var SIZES=["S","M","L","XL","2XL","3XL"];
+/* Oowia Men's Oversized 240 GSM tee — best 12 of its 29 colours */
 var COLOURS=[
- {name:"Black"},{name:"White"},{name:"Beige"},
- {name:"Olive"},{name:"Maroon"},{name:"Sage"}
+ {name:"Black"},{name:"White"},{name:"Navy"},{name:"Maroon"},
+ {name:"Burgundy"},{name:"Olive"},{name:"Bottle Green"},{name:"Sage"},
+ {name:"Mustard"},{name:"Camel Brown"},{name:"Lilac"},{name:"Slate Blue"}
 ];
 /* cards open in a mix of colours, not a wall of black */
 /* fine white-line designs open on dark tees so the original artwork reads as drawn */
-var DEFAULT_COLOURS=["Black","Maroon","White","Olive","Sage","Black","Maroon","Sage",
- "Black","Olive","Black","Maroon","Black","Maroon","Olive","Black","Olive","Maroon","Maroon","Black",
- "Black","Olive","Maroon","Sage","Maroon","White","Black","Black","Maroon","Olive","Sage","Sage",
- "Black","Olive","Maroon","Black","Maroon","White","Olive","Black","Sage","Black","Maroon","Olive",
- "Black","White","Beige","Olive","Maroon","Sage","Black","White","Beige","Olive","Maroon","Sage"];
+var DEFAULT_COLOURS=[
+ "Navy", "Burgundy", "White", "Bottle Green", "Mustard", "Black", "Maroon", "Slate Blue",
+ "Black", "Olive", "Navy", "Burgundy", "Black", "Maroon", "Bottle Green", "Navy",
+ "Olive", "Burgundy", "Maroon", "Black", "Navy", "Bottle Green", "Burgundy", "Slate Blue",
+ "Maroon", "White", "Black", "Navy", "Burgundy", "Olive", "Slate Blue", "Sage",
+ "Black", "Bottle Green", "Maroon", "Navy", "Burgundy", "White", "Olive", "Black",
+ "Slate Blue", "Navy", "Maroon", "Bottle Green", "Mustard", "White", "Camel Brown", "Sage",
+ "Lilac", "Slate Blue", "Black", "White", "Mustard", "Olive", "Burgundy", "Lilac"];
 function defaultColour(p){var i=PRODUCTS.indexOf(p);
   return DEFAULT_COLOURS[((i%DEFAULT_COLOURS.length)+DEFAULT_COLOURS.length)%DEFAULT_COLOURS.length];}
 function cardColourOf(p){return cardColour[p.id]||state.fColour||defaultColour(p);}
@@ -223,7 +229,7 @@ function loadStore(){
   }catch(e){}
 }
 var state={size:"M",qty:1,sort:"featured",colour:"Black",view:"main",fColour:"",fSize:""};
-/* every design is shown ghost-mannequin style in all six colours: tee-<id>.webp is black,
+/* every design is shown ghost-mannequin style in all twelve colours: tee-<id>.webp is black,
    tee-<id>-white.webp etc. are the same design on that colour */
 PRODUCTS.forEach(function(p){p.img=productImg(p,defaultColour(p),400);});
 function productImg(p,colour,w){return variantImg("tee-"+p.id,colour,w);}
@@ -270,7 +276,7 @@ function cardHTML(p,rank,opts){
         return '<button type="button" class="card__swatch'+(colour===c.name?" on":"")+'" '
           +'data-card-colour="'+c.name+'" data-card-id="'+p.id+'" '
           +'aria-label="See '+shortName(p)+' in '+c.name+'" title="'+c.name+'" '
-          +'aria-pressed="'+(colour===c.name)+'"><i class="sw-'+c.name.toLowerCase()+'"></i></button>';
+          +'aria-pressed="'+(colour===c.name)+'"><i class="sw-'+colourSlug(c.name)+'"></i></button>';
       }).join("")
     +'</div>'
     + priceRow(p,colour)
@@ -297,13 +303,13 @@ function secHead(kicker,title,sub,linkHref,linkText){
 }
 function tilesHTML(){
   var cols=[
-    {key:"creative",n:"10 designs",img:"tee-geometric-tiger-maroon",name:"Creative Variety",
+    {key:"creative",n:"10 designs",img:"tee-geometric-tiger-burgundy",name:"Creative Variety",
      text:"Colour, film, ink — a samurai, and one cat with a driving licence."},
-    {key:"sacred",n:"10 designs",img:"tee-geometry-owl-olive",name:"Sacred Geometry",
+    {key:"sacred",n:"10 designs",img:"tee-geometry-owl-bottle-green",name:"Sacred Geometry",
      text:"Fine lines, compasses and quiet cosmic energy."},
-    {key:"zodiac",n:"24 designs · ₹999–₹1,299",img:"tee-zodiac-colour-leo",name:"Zodiac",
+    {key:"zodiac",n:"24 designs · ₹999–₹1,299",img:"tee-zodiac-colour-leo-navy",name:"Zodiac",
      text:"All twelve signs, two ways — plain Zodiac Line at ₹999, Premium Colour at ₹1,299."},
-    {key:"quiet",n:"12 designs · ₹899",img:"tee-cat-moon-sage",name:"Quiet Lines",
+    {key:"quiet",n:"12 designs · ₹899",img:"tee-cat-moon-lilac",name:"Quiet Lines",
      text:"Simple hand-ink drawings in rust, teal and mustard — a smaller print, a softer story."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
@@ -371,7 +377,7 @@ function carouselDots(n){
 function trustStrip(){
   var items=[
     ["layers","240 GSM Heavyweight","Thick cotton, clean oversized fall — no see-through nonsense"],
-    ["check","6 Colours · S–XXL","Black to sage, sized for every burrow"],
+    ["check","12 Colours · S–3XL","Navy to lilac, sized for every burrow"],
     ["shield","Small Front, Big Back","A tiny tail on the chest, the whole story behind"],
     ["truck","Shipping at Launch","Free shipping and COD planned, India-wide"]
   ];
@@ -435,7 +441,7 @@ function pageHome(){
   +'<div class="hero-colours hero-colours--overlay"><span>Hero tee in</span>'
   + COLOURS.map(function(c){
       return '<button type="button" class="hero-swatch'+(c.name==="Black"?" on":"")+'" data-hero-colour="'+c.name+'" '
-        +'aria-label="See hero tee in '+c.name+'" title="'+c.name+'" aria-pressed="'+(c.name==="Black")+'"><i class="sw-'+c.name.toLowerCase()+'"></i></button>';
+        +'aria-label="See hero tee in '+c.name+'" title="'+c.name+'" aria-pressed="'+(c.name==="Black")+'"><i class="sw-'+colourSlug(c.name)+'"></i></button>';
     }).join("")
   +'<span class="heroColourName">Black</span></div>'
   +'</div></section>'
@@ -471,19 +477,19 @@ function pageHome(){
 
   +'<section class="section"><div class="wrap fit">'
   +'<figure class="fit__media">'
-  +'<img src="'+imgUrl("tee-front-maroon",800)+'" srcset="'+imgSrcset("tee-front-maroon",[400,800,1600])+'" sizes="'+IMG_SIZES.wide+'" alt="Front of the maroon oversized T-shirt with the small cream tail-C mark on the right chest" width="800" height="1000" decoding="async">'
+  +'<img src="'+imgUrl("tee-front-navy",800)+'" srcset="'+imgSrcset("tee-front-navy",[400,800,1600])+'" sizes="'+IMG_SIZES.wide+'" alt="Front of the navy oversized T-shirt with the small cream tail-C mark on the right chest" width="800" height="1000" decoding="async">'
   +'<figcaption>Front: one small tail, right chest — the rest is a surprise</figcaption></figure>'
   +'<div><p class="kicker kicker--plain kicker--mb8">Anatomy of a Ferret tee</p>'
     +'<h2 class="display fit-title">Heavy fabric.<br>Clean fall.</h2>'
   +'<p class="fit__lede">Built like a burrow: sturdy outside, comfortable inside. '
   +'One small tail up front, the whole personality round the back.</p>'
   +'<div class="spec-list">'
-  +'<div><b>Fabric</b><span>240 GSM heavyweight cotton</span></div>'
+  +'<div><b>Fabric</b><span>240 GSM French terry cotton, bio-washed</span></div>'
   +'<div><b>Fit</b><span>Oversized drop shoulder, boxy body, wide sleeves</span></div>'
   +'<div><b>Front</b><span>One small tail-C, right chest. That\'s it. That\'s the logo.</span></div>'
-  +'<div><b>Colours</b><span>Black · White · Beige · Olive · Maroon · Sage</span></div>'
-  +'<div><b>Back</b><span>Big centred artwork, collar to hem, no box, no apologies</span></div>'
-  +'<div><b>Sizes</b><span>S · M · L · XL · XXL</span></div>'
+  +'<div><b>Colours</b><span>12 colours — black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac, slate blue</span></div>'
+  +'<div><b>Back</b><span>Big centred artwork in an 11.6 × 20 in print area, full and filled, no box</span></div>'
+  +'<div><b>Sizes</b><span>S · M · L · XL · 2XL · 3XL</span></div>'
   +'</div>'
   +'<button class="btn btn--outline" data-size-guide type="button">Size guide</button>'
   +'</div></div></section>';
@@ -492,7 +498,7 @@ function pageHome(){
 function pageShop(filter){
   filter=CATS[filter]?filter:"all";
   var shown=PRODUCTS.filter(function(p){return filter==="all"||p.cat===filter;});
-  /* every design is made in all six colours and S-XXL, so colour/size
+  /* every design is made in all twelve colours and S-3XL, so colour/size
      filters preview that variant rather than hiding designs */
   if(state.sort==="az")shown=shown.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
   if(state.sort==="za")shown=shown.slice().sort(function(a,b){return b.name.localeCompare(a.name);});
@@ -505,10 +511,10 @@ function pageShop(filter){
   +'<div class="page-head"><p class="kicker">Oversized tees</p>'
   +'<h1>'+CATS[filter]+'</h1>'
   +'<p>'+(filter==="zodiac"
-      ?"All twelve signs, two ways in one collection: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every design is labelled. Six colours, sizes S–XXL."
+      ?"All twelve signs, two ways in one collection: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every design is labelled. Twelve colours, sizes S–3XL."
       :filter==="quiet"
-      ?"Twelve simple, light hand-ink designs at ₹899 each — every design in its own soft palette, printed small-to-medium on the back, made to sit well on all six tee colours. Sizes S–XXL."
-      :"Six colours, sizes S–XXL, priced by design from ₹899 to ₹1,299. Small tail on the chest, full art on the back — pick your personality.")
+      ?"Twelve simple, light hand-ink designs at ₹899 each — every design in its own soft palette, printed small-to-medium on the back, made to sit well on all twelve tee colours. Sizes S–3XL."
+      :"Twelve colours, sizes S–3XL, priced by design from ₹899 to ₹1,299. Small tail on the chest, full art on the back — pick your personality.")
   +'</p></div>'
   +'<div class="toolbar">'
   + Object.keys(CATS).map(function(k){
@@ -534,7 +540,7 @@ function pageShop(filter){
   + COLOURS.map(function(c){
       return '<button type="button" class="fswatch'+(state.fColour===c.name?" on":"")+'" data-fcolour="'+c.name+'" '
         +'aria-label="Preview all in '+c.name+'" title="'+c.name+'" aria-pressed="'+(state.fColour===c.name)+'">'
-        +'<i class="sw-'+c.name.toLowerCase()+'"></i></button>';
+        +'<i class="sw-'+colourSlug(c.name)+'"></i></button>';
     }).join("")+'</div></fieldset>'
   +'<fieldset class="fgroup"><legend class="flabel">Your size</legend><div class="fchips">'
   + SIZES.map(function(z){
@@ -592,8 +598,8 @@ function pageNotFound(what){
 }
 var FAQ_ITEMS=[
  ["When does the store open?","After the Samurai and Cat Sidecar samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
- ["What will a tee cost?","Prices are dynamic by design: ₹899, ₹999, ₹1,099 or ₹1,299 depending on the artwork — in the Zodiac collection the plain Zodiac Line is ₹999 each and Premium Colour is ₹1,299 each, and every Quiet Lines design is ₹899, sizes S–XXL. Same 240 GSM tee at every price. Final prices are confirmed when checkout opens."],
- ["What colours and sizes?","Black, white, beige, olive, maroon and sage, in S, M, L, XL and XXL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
+ ["What will a tee cost?","Prices are dynamic by design: ₹899, ₹999, ₹1,099 or ₹1,299 depending on the artwork — in the Zodiac collection the plain Zodiac Line is ₹999 each and Premium Colour is ₹1,299 each, and every Quiet Lines design is ₹899, sizes S–3XL. Same 240 GSM tee at every price. Final prices are confirmed when checkout opens."],
+ ["What colours and sizes?","Twelve colours — black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac and slate blue — in S, M, L, XL, 2XL and 3XL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
  ["What is on the front?","Only the small tail-C mark on the right chest. The artwork sits centred on the back with no box around it — big on most designs, small-to-medium on Quiet Lines. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
  ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has indicative measurements; the final chart is confirmed with the approved sample."],
  ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade. The wash test checks exactly this before we sell a single tee."],
@@ -668,24 +674,24 @@ function pageAbout(){
   +'<section class="section section--flush"><div class="split">'
   +'<div>'+secHead("The tee itself","Fabric, fit & sizing","","","")
   +'<table class="spec-table">'
-  +'<tr><th>Fabric</th><td>240 GSM heavyweight cotton — thick enough to hold its shape and drape clean</td></tr>'
+  +'<tr><th>Fabric</th><td>240 GSM French terry cotton, bio-washed — thick enough to hold its shape and drape clean</td></tr>'
   +'<tr><th>Fit</th><td>Oversized, drop shoulder, boxy body, sleeves past the elbow</td></tr>'
   +'<tr><th>Front</th><td>Small tail-C mark, right chest</td></tr>'
-  +'<tr><th>Colours</th><td>Black, white, beige, olive, maroon and sage — pick yours on each product page</td></tr>'
-  +'<tr><th>Back</th><td>Artwork centred on the back with no visible box around it — big and full on most designs, small-to-medium on Quiet Lines</td></tr>'
-  +'<tr><th>Sizes</th><td>S, M, L, XL, XXL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
+  +'<tr><th>Colours</th><td>Twelve: black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac and slate blue — pick yours on each product page</td></tr>'
+  +'<tr><th>Back</th><td>Artwork centred in an 11.6 × 20 in print area with no visible box around it — big, full and filled on most designs, small-to-medium on Quiet Lines</td></tr>'
+  +'<tr><th>Sizes</th><td>S, M, L, XL, 2XL, 3XL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
   +'<tr><th>Price</th><td>₹899–₹1,299 by design — Zodiac plain Line ₹999 each and Premium Colour ₹1,299 each, same heavy tee at every price</td></tr>'
   +'</table>'
   +'<p class="note-grey mt-16">Final measurements ship with the sample-approved size chart.</p>'
   +'<button class="btn btn--outline mt-12" data-size-guide type="button">Open size guide</button></div>'
-  +'<img src="'+imgUrl("tee-front-olive",800)+'" srcset="'+imgSrcset("tee-front-olive",[400,800,1600])+'" sizes="'+IMG_SIZES.wide+'" alt="Front of the olive oversized T-shirt with the small tail-C chest mark" width="800" height="1000" decoding="async">'
+  +'<img src="assets/oowia-oversized-tee-800.webp'+ASSET_V+'" srcset="assets/oowia-oversized-tee-400.webp'+ASSET_V+' 400w, assets/oowia-oversized-tee-800.webp'+ASSET_V+' 800w, assets/oowia-oversized-tee.webp'+ASSET_V+' 1086w" sizes="'+IMG_SIZES.wide+'" alt="The oversized tee itself in white — 240 GSM French terry, drop shoulder, boxy body, wide sleeves" width="800" height="864" loading="lazy" decoding="async">'
   +'</div></section></div>'+trustStrip();
 }
 
 function pageContact(){
   var faqs=[
     ["When does the store open?","First the Samurai and Cat Sidecar samples arrive, then the wash test. If fabric and print both pass, checkout opens. Join the burrow list in the footer to hear first."],
-    ["What will it cost?","Preview prices run ₹899 to ₹1,299 by design (Zodiac plain Line ₹999 each, Premium Colour ₹1,299 each) — 240 GSM heavyweight cotton, oversized fit, S–XXL. Free shipping and COD are planned at launch and confirmed at checkout."],
+    ["What will it cost?","Preview prices run ₹899 to ₹1,299 by design (Zodiac plain Line ₹999 each, Premium Colour ₹1,299 each) — 240 GSM French terry cotton, oversized fit, S–3XL. Free shipping and COD are planned at launch and confirmed at checkout."],
     ["Only T-shirts?","Tees first, then hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees. See the Collections page. Joggers and full lowers are not in our print partner\u2019s catalogue yet."],
     ["Will there be more designs?","Yes — a fresh board every month after launch. If a style is on your mind, tell us in the form."],
     ["How do I pick a size?","Your usual size for the oversized fall, one down for a neater fit. The final size chart lands on the About page once the sample is approved."]
@@ -795,12 +801,12 @@ function pageProduct(id){
   +'<span class="preview-note">'+(p.cat==="zodiac"?(p.id.indexOf("zodiac-colour-")===0?"Zodiac · Premium Colour · ₹1,299":"Zodiac · Zodiac Line · ₹999"):p.cat==="quiet"?"Quiet Lines · ₹899 · small-to-medium back print":"priced by design · ₹899–₹1,299 across the drop")+'</span></div>'
   +'<p class="tax-note">Final price and taxes confirmed when checkout opens.</p>'
   +'<p class="stock-line"><span class="stock-dot" aria-hidden="true"></span>'
-  +'<span><b>Not on sale yet.</b> Planned: sizes S–XXL in 6 colours. '
+  +'<span><b>Not on sale yet.</b> Planned: sizes S–3XL in 12 colours. '
   +'Live stock will show here at launch.</span></p>'
   +'<p class="product__desc">'+p.desc+'</p>'
   +'<p class="field-label">Colour <span id="colourHint">— '+state.colour+' selected</span></p>'
   +'<div class="colours">'+COLOURS.map(function(c){
-      return '<button class="colour-btn sw-'+c.name.toLowerCase()+(state.colour===c.name?" on":"")+'" data-colour="'+c.name+'" '
+      return '<button class="colour-btn sw-'+colourSlug(c.name)+(state.colour===c.name?" on":"")+'" data-colour="'+c.name+'" '
         +'aria-label="Colour '+c.name+'" title="'+c.name+'" '
         +'aria-pressed="'+(state.colour===c.name)+'"></button>';
     }).join("")+'</div>'
@@ -830,12 +836,12 @@ function pageProduct(id){
   +'<p>Free shipping across India, cash on delivery and easy size exchange are planned for launch '
   +'and will be confirmed at checkout. Nothing is charged or shipped during this preview.</p></div>'
   +'<div class="accordion">'
-  +'<details open><summary>Product details</summary><p>240 GSM heavyweight cotton, oversized drop-shoulder fit, boxy body, wide sleeves. '
+  +'<details open><summary>Product details</summary><p>240 GSM French terry cotton, bio-washed, oversized drop-shoulder fit, boxy body, wide sleeves. '
   +(isCat
-    ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–XXL, six colours.'
+    ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–3XL, twelve colours.'
     : p.cat==="quiet"
-    ? 'Only the small tail-C mark on the right chest. Simple, light hand-ink artwork in its own soft palette, printed small-to-medium and centred on the back with no visible box around it. Same placement in all six colours, sizes S–XXL.'
-    : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all six colours, sizes S–XXL.')
+    ? 'Only the small tail-C mark on the right chest. Simple, light hand-ink artwork in its own soft palette, printed small-to-medium and centred on the back with no visible box around it. Same placement in all twelve colours, sizes S–3XL.'
+    : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all twelve colours, sizes S–3XL.')
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
   +'Do not bleach. Do not iron directly on the print. Dry in shade. The sample wash test checks shape, print cracking and fade before launch.</p></details>'
