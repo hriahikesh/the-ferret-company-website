@@ -12,21 +12,30 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p /tmp/parts
+          mkdir -p /tmp/parts /tmp/unpacked
           gh release download temp-assets-20261230-1448 --pattern 'assets.zip.part*' --dir /tmp/parts
           ls -l /tmp/parts
           test "$(ls /tmp/parts/assets.zip.part* | wc -l)" -eq 12
           cat /tmp/parts/assets.zip.partaa /tmp/parts/assets.zip.partab /tmp/parts/assets.zip.partac /tmp/parts/assets.zip.partad /tmp/parts/assets.zip.partae /tmp/parts/assets.zip.partaf /tmp/parts/assets.zip.partag /tmp/parts/assets.zip.partah /tmp/parts/assets.zip.partai /tmp/parts/assets.zip.partaj /tmp/parts/assets.zip.partak /tmp/parts/assets.zip.partal > /tmp/assets.zip
           unzip -t /tmp/assets.zip > /dev/null
-          rm -rf assets
-          unzip -q /tmp/assets.zip -d .
+          unzip -q -o /tmp/assets.zip -d /tmp/unpacked
+          ls -la /tmp/unpacked
+          if [ -d /tmp/unpacked/assets ]; then
+            rm -rf assets
+            cp -a /tmp/unpacked/assets .
+            for f in robots.txt sitemap.xml; do if [ -f "/tmp/unpacked/$f" ]; then cp -a "/tmp/unpacked/$f" .; fi; done
+          else
+            rm -rf assets
+            mkdir assets
+            cp -a /tmp/unpacked/. assets/
+          fi
           test -d assets
           find assets -type f | wc -l
       - name: Commit assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A assets
+          git add -A assets robots.txt sitemap.xml
           git diff --cached --quiet || git commit -m 'Replace assets'
           git push
       - name: Delete temp release
