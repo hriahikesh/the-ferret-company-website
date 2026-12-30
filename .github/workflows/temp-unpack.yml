@@ -16,7 +16,7 @@ jobs:
         run: |
           set -eux
           mkdir -p /tmp/dl /tmp/stage
-          gh release download temp-assets-20261230-1243 -p 'assets.zip.part*' -D /tmp/dl
+          gh release download temp-assets-20261230-1316 -p 'assets.zip.part*' -D /tmp/dl
           ls -l /tmp/dl
           test "$(ls /tmp/dl/assets.zip.part* | wc -l)" -eq 12
           cat /tmp/dl/assets.zip.partaa /tmp/dl/assets.zip.partab /tmp/dl/assets.zip.partac /tmp/dl/assets.zip.partad /tmp/dl/assets.zip.partae /tmp/dl/assets.zip.partaf /tmp/dl/assets.zip.partag /tmp/dl/assets.zip.partah /tmp/dl/assets.zip.partai /tmp/dl/assets.zip.partaj /tmp/dl/assets.zip.partak /tmp/dl/assets.zip.partal > /tmp/assets.zip
@@ -32,11 +32,17 @@ jobs:
           rsync -a --delete "$SRC" assets/
           echo "assets files: $(find assets -type f | wc -l)"
           ls assets | head -20
-      - name: Commit
+      - name: Commit and clean temp
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A assets
+          git rm -f .github/workflows/temp-unpack.yml
+          git add -A assets .github/workflows/temp-unpack.yml
           git status --short | head -100
-          git diff --cached --quiet && echo 'no changes' || git commit -m 'Update assets from zip (rsync delete)'
+          git commit -m 'Update website assets and remove temp workflow'
           git push
+          gh release delete temp-assets-20261230-1316 --yes --cleanup-tag || true
+          gh release delete temp-assets-20261230-1243 --yes --cleanup-tag || true
+          gh release list --limit 20 || true
