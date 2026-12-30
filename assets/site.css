@@ -1909,3 +1909,4 @@ body.no-scroll{overflow:hidden}
    same for collection tiles on phones */
 .journal-carousel .carousel__slide{aspect-ratio:4/5}
 @media (max-width:760px){.tile img{aspect-ratio:4/5}}
+

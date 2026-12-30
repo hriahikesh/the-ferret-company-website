@@ -6,7 +6,7 @@
    product slides 800/1600w; the full file is only for the lightbox
    and the downloadable design card. Hero slides use the same tee-*
    files as the cards — the old byte-identical hero-* set is gone. */
-var ASSET_V="?v=55";
+var ASSET_V="?v=57";
 var IMG_SIZES={
   card:"(max-width:760px) 46vw,(max-width:1100px) 31vw,285px",
   tile:"(max-width:760px) 92vw,390px",
@@ -61,7 +61,8 @@ function icon(n){
     +'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[n]||"")+'</svg>';
 }
 
-/* Approved designs only — every photo shows the design on the tee */
+/* Approved designs only — final artwork registry: assets/final-designs/REGISTRY.md
+   (56 final designs; pick artwork from there by id, nowhere else) */
 var PRODUCTS=[
  {id:"sacred-geometry-colour",price:1299,name:"Sacred Geometry Oversized Tee",cat:"sacred",
   desc:"A meditating figure inside gold, rust and teal geometry. The design that started the whole collection."},
