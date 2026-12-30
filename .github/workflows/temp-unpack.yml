@@ -1,0 +1,35 @@
+name: temp-unpack
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/parts
+          gh release download temp-assets-20261230-1448 --pattern 'assets.zip.part*' --dir /tmp/parts
+          ls -l /tmp/parts
+          test "$(ls /tmp/parts/assets.zip.part* | wc -l)" -eq 12
+          cat /tmp/parts/assets.zip.partaa /tmp/parts/assets.zip.partab /tmp/parts/assets.zip.partac /tmp/parts/assets.zip.partad /tmp/parts/assets.zip.partae /tmp/parts/assets.zip.partaf /tmp/parts/assets.zip.partag /tmp/parts/assets.zip.partah /tmp/parts/assets.zip.partai /tmp/parts/assets.zip.partaj /tmp/parts/assets.zip.partak /tmp/parts/assets.zip.partal > /tmp/assets.zip
+          unzip -t /tmp/assets.zip > /dev/null
+          rm -rf assets
+          unzip -q /tmp/assets.zip -d .
+          test -d assets
+          find assets -type f | wc -l
+      - name: Commit assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A assets
+          git diff --cached --quiet || git commit -m 'Replace assets'
+          git push
+      - name: Delete temp release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete temp-assets-20261230-1448 --yes --cleanup-tag
