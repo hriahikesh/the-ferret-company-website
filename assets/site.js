@@ -304,13 +304,13 @@ function secHead(kicker,title,sub,linkHref,linkText){
 }
 function tilesHTML(){
   var cols=[
-    {key:"creative",n:"10 designs",img:"tee-geometric-tiger-burgundy",name:"Creative Variety",
+    {key:"creative",n:"Colour & ink",img:"tee-geometric-tiger-burgundy",name:"Creative Variety",
      text:"Colour, film, ink — a samurai, and one cat with a driving licence."},
-    {key:"sacred",n:"10 designs",img:"tee-geometry-owl-bottle-green",name:"Sacred Geometry",
+    {key:"sacred",n:"Fine line art",img:"tee-geometry-owl-bottle-green",name:"Sacred Geometry",
      text:"Fine lines, compasses and quiet cosmic energy."},
-    {key:"zodiac",n:"24 designs · ₹999–₹1,299",img:"tee-zodiac-colour-leo-navy",name:"Zodiac",
-     text:"All twelve signs, two ways — plain Zodiac Line at ₹999, Premium Colour at ₹1,299."},
-    {key:"quiet",n:"12 designs · ₹899",img:"tee-cat-moon-lilac",name:"Quiet Lines",
+    {key:"zodiac",n:"Plain & Premium Colour",img:"tee-zodiac-colour-leo-navy",name:"Zodiac",
+     text:"Every sign, two ways — plain Zodiac Line, or Premium Colour in rust, gold and teal."},
+    {key:"quiet",n:"Simple hand-ink",img:"tee-cat-moon-lilac",name:"Quiet Lines",
      text:"Simple hand-ink drawings in rust, teal and mustard — a smaller print, a softer story."}
   ];
   return '<div class="tiles">'+cols.map(function(c){
@@ -323,10 +323,10 @@ function tilesHTML(){
 var ARTICLES=[
  {id:"fresh-drops",date:"December 2026",img:"tee-sacred-geometry-colour",
   title:"Fresh T-Shirt Drops Every Month: What's New at T.F.Co",
-  excerpt:"New ideas. New graphics. New T-shirts. Every month. Fashion moves fast — we decided to move with it, one board at a time.",
-  body:["Drop 01 is now fifty-six designs across four boards: creative variety in colour, sacred geometry in fine white line, one Zodiac collection holding all twelve signs two ways — plain Zodiac Line at ₹999 and Premium Colour in rust, gold and teal at ₹1,299 — and Quiet Lines, twelve simple hand-ink drawings at ₹899 each. Prices move with the artwork — ₹899, ₹999, ₹1,099 or ₹1,299. It is a lot for a first drop, and that is the point — a ferret never sits in one corner.",
-        "After launch, the plan is simple: a fresh board every month. Some months colour, some months line work, some months a theme nobody saw coming. Each design stays on the same heavyweight 240 GSM oversized tee, so your size never changes — only the art does.",
-        "Join the burrow list in the footer and you will hear about each drop before it opens."]},
+  excerpt:"New ideas. New graphics. New T-shirts. Every month. Fashion moves fast — we decided to move with it.",
+  body:["Creative variety in colour, sacred geometry in fine white line, every Zodiac sign two ways — plain Zodiac Line and Premium Colour in rust, gold and teal — and Quiet Lines, simple hand-ink drawings with a softer story. Every kind of art on one heavy tee, because a ferret never sits in one corner.",
+        "Fresh designs every month. Some months colour, some months line work, some months a theme nobody saw coming. Each design stays on the same heavyweight 240 GSM oversized tee, so your size never changes — only the art does.",
+        "Join the burrow list in the footer and you will hear about each drop first."]},
  {id:"why-we-wear-art",date:"December 2026",img:"tee-geometry-meditation-sage",
   title:"Why We Wear Art on Our Backs",
   excerpt:"The front of the tee whispers. The back does the talking. On quiet logos, loud artwork, and why we put the story behind you.",
@@ -334,15 +334,15 @@ var ARTICLES=[
         "There is something honest about art you cannot see while wearing it. You chose it, you carry it, and it speaks to everyone walking behind you. Sacred geometry, samurai ink, a cat in a sidecar — the back is where the story lives.",
         "That is the whole idea of THE FERRET COMPANY: subtle in front, curious at the back."]},
  {id:"wash-test",date:"December 2026",img:"tee-samurai-sample-maroon",
-  title:"Before We Sell a Single Tee: The Wash Test",
-  excerpt:"A big print on a thin tee is a one-wash story. So the Samurai and Cat Sidecar samples get washed, worn and checked before Drop 01 opens.",
-  body:["Quality first is easy to say. The wash test is where we prove it. The Samurai full-back sample and the Cat Sidecar chest sample go through repeated washes, and we check three things: does the 240 GSM cotton hold its shape, does the print crack or fade, and does the oversized fall stay clean.",
-        "If anything fails, the drop waits until it passes. We would rather launch late than sell a tee you stop wearing after two washes.",
-        "When the samples pass, checkout opens and the burrow list hears first."]}
+  title:"The Wash Test Every Tee Has to Pass",
+  excerpt:"A big print on a thin tee is a one-wash story. So our tees get washed, worn and checked, again and again.",
+  body:["Quality first is easy to say. The wash test is where we prove it. Our tees go through repeated washes, and we check three things: does the 240 GSM cotton hold its shape, does the print crack or fade, and does the oversized fall stay clean.",
+        "If anything fails, it does not go on sale. We would rather wait than sell a tee you stop wearing after two washes.",
+        "That is the standard every design here has to meet — heavy fabric, solid print, clean fall."]}
 ];
 ARTICLES[0].gallery=[
- ["tee-sacred-geometry-colour","Sacred Geometry — board one of Drop 01","Sacred Geometry full-back print on a black oversized T-shirt"],
- ["tee-geometric-tiger-maroon","Geometric Tiger — colour board","Geometric Tiger full-back print on a maroon oversized T-shirt"],
+ ["tee-sacred-geometry-colour","Sacred Geometry — fine line art","Sacred Geometry full-back print on a black oversized T-shirt"],
+ ["tee-geometric-tiger-maroon","Geometric Tiger — shards of rust, teal and gold","Geometric Tiger full-back print on a maroon oversized T-shirt"],
  ["tee-cat-sidecar-sage","Cat Sidecar — the small chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
  ["tee-zodiac-colour-leo","Leo — Premium Colour, in the Zodiac collection","Leo Zodiac Premium Colour full-back print on a black oversized T-shirt"]];
 ARTICLES[1].gallery=[
@@ -351,7 +351,7 @@ ARTICLES[1].gallery=[
  ["tee-samurai-ink","Samurai Ink — quiet in front, story behind","Samurai Ink full-back print on a black oversized T-shirt"],
  ["tee-sacred-geometry-colour","Sacred Geometry — the design that started it","Sacred Geometry full-back print on a black oversized T-shirt"]];
 ARTICLES[2].gallery=[
- ["tee-samurai-sample-maroon","Samurai Full-Back — no box around the art","Samurai full-back sample print on a maroon oversized T-shirt"],
+ ["tee-samurai-sample-maroon","Samurai Full-Back — no box around the art","Samurai full-back print on a maroon oversized T-shirt"],
  ["tee-cat-sidecar-sage","Cat Sidecar — the small chest print","Cat Sidecar small chest print on a sage oversized T-shirt"],
  ["tee-front-olive","The tee itself — heavyweight cotton front","Front of the olive oversized T-shirt with the small tail-C chest mark"],
  ["tee-moon-phases","Moon Phases — print checked wash after wash","Moon Phases full-back print on a black oversized T-shirt"]];
@@ -378,9 +378,9 @@ function carouselDots(n){
 function trustStrip(){
   var items=[
     ["layers","240 GSM Heavyweight","Thick cotton, clean oversized fall — no see-through nonsense"],
-    ["check","12 Colours · S–3XL","Navy to lilac, sized for every burrow"],
+    ["check","Sizes S–3XL","Pick your colour, sized for every burrow"],
     ["shield","Small Front, Big Back","A tiny tail on the chest, the whole story behind"],
-    ["truck","Shipping at Launch","Free shipping and COD planned, India-wide"]
+    ["star","Made in India","Designed and printed here"]
   ];
   return '<section class="trust"><div class="wrap trust__grid">'
     +items.map(function(t){
@@ -390,7 +390,7 @@ function trustStrip(){
 
 function tickerHTML(){
   var words=["Curious by nature","Small tail, big back","240 GSM heavyweight",
-             "Drop 01 · 56 designs","₹899–₹1,299","Zodiac: plain ₹999 · Premium Colour ₹1,299","Made in India"];
+             "Oversized fit","Sizes S–3XL","Art on the back","Made in India"];
   var run=words.map(function(w){return '<span>'+w+'</span><i aria-hidden="true">✦</i>';}).join("");
   return '<div class="ticker" aria-hidden="true"><div class="ticker__track">'
     +'<div class="ticker__run">'+run+'</div><div class="ticker__run">'+run+'</div>'
@@ -429,7 +429,7 @@ function pageHome(){
         +(i===0?'<h1 class="display">':'<h2 class="display">')+h.head+(i===0?'</h1>':'</h2>')
         +'<p class="hero-slide__sub">'+h.sub+'</p>'
         +'<div class="hero-slide__ctas"><a class="btn" href="#/product/'+prod.id+'">'+h.cta+'</a>'
-        +'<a class="btn btn--outline" href="#/shop">See all 56</a></div>'
+        +'<a class="btn btn--outline" href="#/shop">See all tees</a></div>'
         +'</div>'
         +'<div class="hero-slide__media"><img data-hero-img="'+prod.id+'" data-colour="Black" src="'
         +heroImg(prod,"Black",800)+'" srcset="'+productSrcset(prod,"Black",[400,800,1600])+'" sizes="'+IMG_SIZES.hero+'" alt="'+altText(prod,"Black")+'" width="800" height="1000"'
@@ -449,27 +449,27 @@ function pageHome(){
 
   + tickerHTML()
   +'<section class="section"><div class="wrap">'
-  + secHead("Four boards, one burrow","Pick your corner",
-      "Every design lives on the same heavy tee — only the art and the price change, ₹899 to ₹1,299.",null,"")
+  + secHead("The collections","Pick your corner",
+      "Every design lives on the same heavy tee — only the art changes.",null,"")
   + tilesHTML()+'</div></section>'
 
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("12 designs · ₹899 each","Quiet Lines",
+  + secHead("Simple hand-ink","Quiet Lines",
       "The simple ones: light hand-ink line drawings, each in its own palette — teal and mint, plum and lavender, dusty pink, slate blue, burgundy and gold — printed small-to-medium on the back. A ferret with a gear eye, a cat on the moon, a paper boat — quiet art that works on every tee colour.",
       "#/shop/quiet","Shop Quiet Lines")
   +'<div class="grid">'+quietAll.map(function(p){return cardHTML(p,null,{simple:true});}).join("")+'</div>'
   +'</div></section>'
 
   +'<section class="section"><div class="wrap">'
-  + secHead("Fresh from the burrow","Eight to start with",
+  + secHead("Fresh from the burrow","Start here",
       "Tap a colour dot to see each tee in that colour. Fair warning: ferrets hoard.",
-      "#/shop","View all 56")
+      "#/shop","View all tees")
   +'<div class="grid">'+newDrops.map(function(p){return cardHTML(p);}).join("")+'</div>'
   +'</div></section>'
 
   +'<section class="section section--soft"><div class="wrap">'
-  + secHead("24 designs · plain ₹999 · Premium Colour ₹1,299","Zodiac",
-      "All twelve signs in one place, two ways: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every card is labelled — tap a colour dot to see your sign in that colour.",
+  + secHead("Plain & Premium Colour","Zodiac",
+      "Every sign in one place, two ways: plain Zodiac Line in fine line, and Premium Colour in rust, gold and teal. Every card is labelled — tap a colour dot to see your sign in that colour.",
       "#/shop/zodiac","Shop Zodiac")
   +'<div class="grid">'+zodiacAll.map(function(p){return cardHTML(p,null,{simple:true});}).join("")+'</div>'
   +'</div></section>'
@@ -488,7 +488,7 @@ function pageHome(){
   +'<div><b>Fabric</b><span>240 GSM French terry cotton, bio-washed</span></div>'
   +'<div><b>Fit</b><span>Oversized drop shoulder, boxy body, wide sleeves</span></div>'
   +'<div><b>Front</b><span>One small tail-C, right chest. That\'s it. That\'s the logo.</span></div>'
-  +'<div><b>Colours</b><span>12 colours — black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac, slate blue</span></div>'
+  +'<div><b>Colours</b><span>Tap a swatch on any tee to see it in that colour</span></div>'
   +'<div><b>Back</b><span>Big centred artwork in an 11.6 × 20 in print area, full and filled, no box</span></div>'
   +'<div><b>Sizes</b><span>S · M · L · XL · 2XL · 3XL</span></div>'
   +'</div>'
@@ -512,17 +512,16 @@ function pageShop(filter){
   +'<div class="page-head"><p class="kicker">Oversized tees</p>'
   +'<h1>'+CATS[filter]+'</h1>'
   +'<p>'+(filter==="zodiac"
-      ?"All twelve signs, two ways in one collection: plain Zodiac Line in fine line at ₹999, and Premium Colour in rust, gold and teal at ₹1,299. Every design is labelled. Twelve colours, sizes S–3XL."
+      ?"Every sign, two ways: plain Zodiac Line in fine line, and Premium Colour in rust, gold and teal. Every design is labelled, sizes S–3XL."
       :filter==="quiet"
-      ?"Twelve simple, light hand-ink designs at ₹899 each — every design in its own soft palette, printed small-to-medium on the back, made to sit well on all twelve tee colours. Sizes S–3XL."
-      :"Twelve colours, sizes S–3XL, priced by design from ₹899 to ₹1,299. Small tail on the chest, full art on the back — pick your personality.")
+      ?"Simple, light hand-ink designs — every design in its own soft palette, printed small-to-medium on the back. Sizes S–3XL."
+      :"Sizes S–3XL. Small tail on the chest, full art on the back — pick your personality.")
   +'</p></div>'
   +'<div class="toolbar">'
   + Object.keys(CATS).map(function(k){
       return '<button class="filter-btn'+(filter===k?" on":"")+'" data-filter="'+k+'">'
-        +CATS[k]+' · '+counts[k]+'</button>';
+        +CATS[k]+'</button>';
     }).join("")
-  +'<span class="count">'+shown.length+' of '+counts[filter]+' designs</span>'
   +'<label class="sort-label">Sort by '
   +'<select id="sortSel" aria-label="Sort products">'
   +'<option value="featured"'+(state.sort==="featured"?" selected":"")+'>Featured</option>'
@@ -537,10 +536,10 @@ function pageShop(filter){
           :"Colour &amp; size")
   +'</span><span class="filters-arrow" aria-hidden="true">▾</span></button>'
   +'<div class="filters" id="shopFilters">'
-  +'<fieldset class="fgroup"><legend class="flabel">Colour preview</legend><div class="fchips">'
+  +'<fieldset class="fgroup"><legend class="flabel">Colour</legend><div class="fchips">'
   + COLOURS.map(function(c){
       return '<button type="button" class="fswatch'+(state.fColour===c.name?" on":"")+'" data-fcolour="'+c.name+'" '
-        +'aria-label="Preview all in '+c.name+'" title="'+c.name+'" aria-pressed="'+(state.fColour===c.name)+'">'
+        +'aria-label="See all in '+c.name+'" title="'+c.name+'" aria-pressed="'+(state.fColour===c.name)+'">'
         +'<i class="sw-'+colourSlug(c.name)+'"></i></button>';
     }).join("")+'</div></fieldset>'
   +'<fieldset class="fgroup"><legend class="flabel">Your size</legend><div class="fchips">'
@@ -551,12 +550,12 @@ function pageShop(filter){
   +(active?'<button type="button" class="clear-filters" id="clearFilters">Clear filters</button>':"")
   +'</div>'
   +'<p class="shop-note">'+icon("shield")
-  +'<span>Preview only — checkout opens at launch. Quick-add a size to plan your drop.</span></p>'
+  +'<span>Quick-add a size, or open a tee to see it in every colour.</span></p>'
   +(shown.length
     ? '<div class="grid grid--page">'
       +shown.map(function(p){return cardHTML(p);}).join("")+'</div>'
     : '<div class="empty-state"><h2>Nothing here yet</h2>'
-      +'<p>Clear the filters to see all '+counts[filter]+' designs here.</p>'
+      +'<p>Clear the filters to see everything here.</p>'
       +'<button type="button" class="btn" id="clearFilters2">Clear filters</button></div>')
   +'</div>';
 }
@@ -583,7 +582,7 @@ function pageSearch(q){
     return '<div class="wrap"><div class="empty-state"><h2>No results for “'+esc(q)+'”</h2>'
       +'<p>No design in the drop matches that. Check the spelling, or try one of these:</p>'
       +'<div class="suggest">'+suggest+'</div>'
-      +'<p class="mt-24"><a class="btn btn--outline" href="#/shop">See all 56 designs</a></p>'
+      +'<p class="mt-24"><a class="btn btn--outline" href="#/shop">See all tees</a></p>'
       +'</div></div>';
   }
   return '<div class="wrap"><div class="page-head"><p class="kicker">Search</p>'
@@ -594,25 +593,24 @@ function pageSearch(q){
 function pageNotFound(what){
   return '<div class="wrap"><div class="empty-state"><h2>Page not found</h2>'
     +'<p>'+esc(what||"That page does not exist.")+' The drop is still here though.</p>'
-    +'<p><a class="btn" href="#/shop">See all 56 designs</a> '
+    +'<p><a class="btn" href="#/shop">See all tees</a> '
     +'<a class="btn btn--outline" href="#/home">Go home</a></p></div></div>';
 }
 var FAQ_ITEMS=[
- ["When does the store open?","After the Samurai and Cat Sidecar samples pass their wash test. Until then this site is a preview — you can browse every design and colour, and plan a cart, but checkout is closed. Join the burrow list in the footer to hear first."],
- ["What will a tee cost?","Prices are dynamic by design: ₹899, ₹999, ₹1,099 or ₹1,299 depending on the artwork — in the Zodiac collection the plain Zodiac Line is ₹999 each and Premium Colour is ₹1,299 each, and every Quiet Lines design is ₹899, sizes S–3XL. Same 240 GSM tee at every price. Final prices are confirmed when checkout opens."],
- ["What colours and sizes?","Twelve colours — black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac and slate blue — in S, M, L, XL, 2XL and 3XL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
+ ["What will a tee cost?","Every tee shows its own price on its card and product page — the same 240 GSM heavyweight tee, whichever design you pick."],
+ ["What colours and sizes?","Sizes S, M, L, XL, 2XL and 3XL. Tap a colour dot on any card or product page to see that exact tee in that colour."],
  ["What is on the front?","Only the small tail-C mark on the right chest. The artwork sits centred on the back with no box around it — big on most designs, small-to-medium on Quiet Lines. The one exception is Cat Sidecar, a small chest print with the tail mark on the other side."],
- ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has indicative measurements; the final chart is confirmed with the approved sample."],
- ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade. The wash test checks exactly this before we sell a single tee."],
- ["Shipping and delivery?","Shipping across India is planned from launch, with free shipping and cash on delivery intended — both confirmed at checkout when the store opens. Use the pincode checker on a product page for the planned delivery window."],
- ["Returns and size exchange?","Easy size exchange is part of the launch plan; the exact window and steps will be published on the Returns page before checkout opens. Damaged or misprinted items will be replaced or refunded."],
- ["How do I track an order?","Orders are not open yet, so there is nothing to track. Once the store launches, every order gets a tracking link by email and WhatsApp."],
- ["Only T-shirts?","Tees first, then hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees — see the Collections page. Joggers and full lowers are not in our print partner\u2019s catalogue yet."],
- ["How do I contact you?","Our inbox and Instagram handle are announced at launch. Until then, use the Contact page to copy a message ready to send, and join the burrow list for launch news."]
+ ["How do I pick a size?","Take your usual size for the intended oversized fall, or one size down for a neater fit. The size guide on each product page has the measurements."],
+ ["How should I wash it?","Turn inside out, machine wash cold with like colours, gentle cycle. Do not bleach, do not iron directly on the print, and dry in shade."],
+ ["Shipping and delivery?","We ship across India. Use the pincode checker on a product page for the estimated delivery window."],
+ ["Returns and size exchange?","Easy size exchange — see the Returns page for the steps. Damaged or misprinted items are replaced or refunded."],
+ ["How do I track an order?","Every order gets a tracking link by email and WhatsApp as soon as it ships."],
+ ["Only T-shirts?","Tees first — hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees are on the Collections page."],
+ ["How do I contact you?","Head to the Contact page and write to the burrow."]
 ];
 function pageFaq(){
   return '<div class="wrap"><div class="page-head"><p class="kicker">Good questions</p>'
-    +'<h1>FAQ</h1><p>Everything about Drop 01, sizing, washing, shipping and launch.</p></div>'
+    +'<h1>FAQ</h1><p>Everything about the tees, sizing, washing and shipping.</p></div>'
     +'<section class="section section--tight"><div class="prose-narrow">'
     +'<div class="accordion">'+FAQ_ITEMS.map(function(f){
         return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';
@@ -622,8 +620,7 @@ function pageFaq(){
 }
 function pageTrack(){
   return '<div class="wrap"><div class="empty-state"><h2>Track your order</h2>'
-    +'<p>Checkout has not opened yet, so no orders exist to track. '
-    +'When Drop 01 launches, your tracking link will arrive by email and WhatsApp as soon as your tee ships.</p>'
+    +'<p>Your tracking link arrives by email and WhatsApp as soon as your tee ships.</p>'
     +'<p><a class="btn" href="#/shop">Shop tees</a> '
     +'<a class="btn btn--outline" href="#/faq">Read the FAQ</a></p></div></div>';
 }
@@ -639,20 +636,18 @@ function pageCollections(){
     ["Classic-fit tees","A lighter 180 GSM everyday fit for the same designs."]];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Shop by collection</p><h1>Collections</h1>'
-  +'<p>Four boards, one story — colourful, different and connected, ₹899 to ₹1,299 by design.</p></div>'
+  +'<p>Colourful, different and connected — every kind of art, one heavy tee.</p></div>'
   +'<section class="section section--tight"><nav class="collection-index" aria-label="Collections">'
-  +[["creative","Creative Variety","10 designs · ₹899–₹1,299"],["sacred","Sacred Geometry","10 designs · ₹999–₹1,299"],["zodiac","Zodiac","24 designs · plain ₹999 · Premium Colour ₹1,299"],["quiet","Quiet Lines","12 designs · ₹899 each"]]
+  +[["creative","Creative Variety","Colour, film and ink"],["sacred","Sacred Geometry","Fine lines, quiet cosmic energy"],["zodiac","Zodiac","Plain & Premium Colour"],["quiet","Quiet Lines","Simple hand-ink drawings"]]
     .map(function(c){return '<a href="#/shop/'+c[0]+'"><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span aria-hidden="true">→</span></a>';}).join("")
   +'</nav></section>'
   +'<section class="section section--flush">'
-  + secHead("Coming later","Then, everything else",
-      "Same designs, more silhouettes — each category below gets its own shelf when it is ready.","","")
+  + secHead("More silhouettes","Then, everything else",
+      "Same designs, more ways to wear them.","","")
   +'<div class="coming">'+coming.map(function(c){
-      return '<div class="coming-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><span>Coming soon</span></div>';
+      return '<div class="coming-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';
     }).join("")+'</div>'
-  +'<p class="colour-note mt-20">Looking for joggers or full lowers? '
-  +'Our print partner does not make them yet — French-terry shorts are the bottom-wear pick for now, '
-  +'and joggers are first on the list the moment they land.</p></section></div>';
+  +'</section></div>';
 }
 
 function pageAbout(){
@@ -668,8 +663,8 @@ function pageAbout(){
   +'by one heavyweight tee and a small tail mark.</p>'
   +'<p>The brand whispers on the chest; the art speaks on the back. No giant logos — just the tail, '
   +'curled into a C.</p>'
-  +'<p>Drop 01 now holds 56 designs across Creative Variety, Sacred Geometry, one Zodiac collection — all twelve signs as plain Zodiac Line (₹999) and Premium Colour (₹1,299) — and Quiet Lines, twelve simple hand-ink drawings at ₹899 each, priced ₹899 to ₹1,299 by design overall. It opens after the sample passes its wash test. After that, fresh designs every month, '
-  +'and new categories — hoodies, sweatshirts, shorts and more — as the store grows.</p>'
+  +'<p>Creative Variety, Sacred Geometry, Zodiac in plain line and Premium Colour, and Quiet Lines hand-ink drawings — with fresh designs every month, '
+  +'and new categories — hoodies, sweatshirts, shorts and more — as the burrow grows.</p>'
   +'<a class="btn mt-8" href="#/shop">Shop tees</a></div>'
   +'</div></section>'
   +'<section class="section section--flush"><div class="split">'
@@ -678,12 +673,10 @@ function pageAbout(){
   +'<tr><th>Fabric</th><td>240 GSM French terry cotton, bio-washed — thick enough to hold its shape and drape clean</td></tr>'
   +'<tr><th>Fit</th><td>Oversized, drop shoulder, boxy body, sleeves past the elbow</td></tr>'
   +'<tr><th>Front</th><td>Small tail-C mark, right chest</td></tr>'
-  +'<tr><th>Colours</th><td>Twelve: black, white, navy, maroon, burgundy, olive, bottle green, sage, mustard, camel brown, lilac and slate blue — pick yours on each product page</td></tr>'
+  +'<tr><th>Colours</th><td>Pick yours on each product page — tap a swatch to see the tee in that colour</td></tr>'
   +'<tr><th>Back</th><td>Artwork centred in an 11.6 × 20 in print area with no visible box around it — big, full and filled on most designs, small-to-medium on Quiet Lines</td></tr>'
   +'<tr><th>Sizes</th><td>S, M, L, XL, 2XL, 3XL — take your usual size for the oversized fall, one down for a neater fit</td></tr>'
-  +'<tr><th>Price</th><td>₹899–₹1,299 by design — Zodiac plain Line ₹999 each and Premium Colour ₹1,299 each, same heavy tee at every price</td></tr>'
   +'</table>'
-  +'<p class="note-grey mt-16">Final measurements ship with the sample-approved size chart.</p>'
   +'<button class="btn btn--outline mt-12" data-size-guide type="button">Open size guide</button></div>'
   +'<img src="assets/oowia-oversized-tee-800.webp'+ASSET_V+'" srcset="assets/oowia-oversized-tee-400.webp'+ASSET_V+' 400w, assets/oowia-oversized-tee-800.webp'+ASSET_V+' 800w, assets/oowia-oversized-tee.webp'+ASSET_V+' 1086w" sizes="'+IMG_SIZES.wide+'" alt="The oversized tee itself in white — 240 GSM French terry, drop shoulder, boxy body, wide sleeves" width="800" height="864" loading="lazy" decoding="async">'
   +'</div></section></div>'+trustStrip();
@@ -691,31 +684,30 @@ function pageAbout(){
 
 function pageContact(){
   var faqs=[
-    ["When does the store open?","First the Samurai and Cat Sidecar samples arrive, then the wash test. If fabric and print both pass, checkout opens. Join the burrow list in the footer to hear first."],
-    ["What will it cost?","Preview prices run ₹899 to ₹1,299 by design (Zodiac plain Line ₹999 each, Premium Colour ₹1,299 each) — 240 GSM French terry cotton, oversized fit, S–3XL. Free shipping and COD are planned at launch and confirmed at checkout."],
-    ["Only T-shirts?","Tees first, then hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees. See the Collections page. Joggers and full lowers are not in our print partner\u2019s catalogue yet."],
-    ["Will there be more designs?","Yes — a fresh board every month after launch. If a style is on your mind, tell us in the form."],
-    ["How do I pick a size?","Your usual size for the oversized fall, one down for a neater fit. The final size chart lands on the About page once the sample is approved."]
+    ["What will it cost?","Every tee shows its own price on its card and product page — 240 GSM French terry cotton, oversized fit, S–3XL."],
+    ["Only T-shirts?","Tees first — hoodies, zipper hoodies, sweatshirts, French-terry shorts, acid-wash tees, polos and kids tees are on the Collections page."],
+    ["Will there be more designs?","Yes — fresh designs every month. If a style is on your mind, tell us in the form."],
+    ["How do I pick a size?","Your usual size for the oversized fall, one down for a neater fit. Measurements are in the size guide."]
   ];
   return '<div class="wrap">'
   +'<div class="page-head"><p class="kicker">Say hello</p><h1>Contact us</h1>'
-  +'<p>A design idea, a size question, or first news of the launch — write to the burrow.</p></div>'
+  +'<p>A design idea or a size question — write to the burrow.</p></div>'
   +'<section class="section"><div class="split split--start">'
   +'<form id="contactForm"><div class="form-grid">'
   +'<div class="field"><label for="cfName">Name</label><input id="cfName" autocomplete="name" placeholder="Your name"></div>'
   +'<div class="field"><label for="cfEmail">Email</label><input id="cfEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>'
   +'<div class="field full"><label for="cfMsg">Message</label>'
-  +'<textarea id="cfMsg">Hello T.F.Co! I would love first news when Drop 01 launches.</textarea></div>'
+  +'<textarea id="cfMsg">Hello T.F.Co! I have a question about a tee.</textarea></div>'
   +'</div><button class="btn mt-16" type="submit">Copy message</button>'
   +'<p class="form-msg form-msg--dark" id="contactMsg" role="status" aria-live="polite"></p>'
-  +'<p class="note-grey note-grey--sm mt-12">Our inbox opens with the store — copy your message now and send it the day we launch.</p></form>'
+  +'</form>'
   +'<div class="contact-info">'
-  +'<div class="contact-status"><h3>Preview status</h3>'
-  +'<p>No public email, phone or WhatsApp yet — contact details publish here at launch. '
-  +'Until then, do not send payments to anyone claiming to sell T.F.Co tees.</p></div>'
-  +'<div><h3>Instagram</h3><p>Designs, sample updates and launch news, first. The official handle is announced at launch — no account is live yet.</p></div>'
-  +'<div><h3>WhatsApp</h3><p>Order and size questions on chat, from launch. No number is published yet.</p></div>'
-  +'<div><h3>Email</h3><p>Collaborations, bulk orders and longer letters — the inbox opens with the store, so copy your message now and send it at launch.</p></div>'
+  +'<div class="contact-status"><h3>Paying for a tee</h3>'
+  +'<p>We never take payments over chat or DMs — orders happen only on this site. '
+  +'If anyone asks you to pay elsewhere for a T.F.Co tee, it is not us.</p></div>'
+  +'<div><h3>Instagram</h3><p>Designs and new drops, first.</p></div>'
+  +'<div><h3>WhatsApp</h3><p>Order and size questions on chat.</p></div>'
+  +'<div><h3>Email</h3><p>Collaborations, bulk orders and longer letters.</p></div>'
   +'</div></div></section>'
   +'<section class="section section--flush"><div class="prose-narrow">'
   +'<div class="sec-head sec-head--center"><div>'
@@ -790,20 +782,18 @@ function pageProduct(id){
         +'<span class="thumb__label">'+v.label+'</span></button>';
     }).join("")
   +'</div>'
-  +'<p class="colour-note mt-12">Ghost-mannequin photos in every colour show the placement — the final print is checked on the physical sample before launch. '
-  +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right. '
-         :p.cat==="quiet"?'Front carries only the small tail-C on the right chest; the Quiet Lines art sits small-to-medium, centred on the back. '
-         :'Front carries only the small tail-C on the right chest; the art is centred on the back. ')
-  +'On-body photos come with the sample shoot before launch.</p>'
+  +'<p class="colour-note mt-12">'
+  +(isCat?'Cat Sidecar sits small on the left chest, tail mark on the right.'
+         :p.cat==="quiet"?'Front carries only the small tail-C on the right chest; the Quiet Lines art sits small-to-medium, centred on the back.'
+         :'Front carries only the small tail-C on the right chest; the art is centred on the back.')
+  +'</p>'
   +'</div>'
   +'<div><p class="vendor">'+CATS[p.cat]+'</p><h1>'+p.name+'</h1>'
-  +'<p class="previewing" id="previewingLabel">Previewing: '+state.colour+' · Size '+state.size+'</p>'
+  +'<p class="previewing" id="previewingLabel">Viewing: '+state.colour+' · Size '+state.size+'</p>'
   +'<div class="product__price"><p class="price">'+money(priceOf(p))+'</p>'
-  +'<span class="preview-note">'+(p.cat==="zodiac"?(p.id.indexOf("zodiac-colour-")===0?"Zodiac · Premium Colour · ₹1,299":"Zodiac · Zodiac Line · ₹999"):p.cat==="quiet"?"Quiet Lines · ₹899 · small-to-medium back print":"priced by design · ₹899–₹1,299 across the drop")+'</span></div>'
-  +'<p class="tax-note">Final price and taxes confirmed when checkout opens.</p>'
+  +'<span class="preview-note">'+(p.cat==="zodiac"?(p.id.indexOf("zodiac-colour-")===0?"Zodiac · Premium Colour":"Zodiac · Zodiac Line"):p.cat==="quiet"?"Quiet Lines · small-to-medium back print":CATS[p.cat]+" · full-back print")+'</span></div>'
   +'<p class="stock-line"><span class="stock-dot" aria-hidden="true"></span>'
-  +'<span><b>Not on sale yet.</b> Planned: sizes S–3XL in 12 colours. '
-  +'Live stock will show here at launch.</span></p>'
+  +'<span>Sizes S–3XL · 240 GSM heavyweight cotton</span></p>'
   +'<p class="product__desc">'+p.desc+'</p>'
   +'<p class="field-label">Colour <span id="colourHint">— '+state.colour+' selected</span></p>'
   +'<div class="colours">'+COLOURS.map(function(c){
@@ -828,30 +818,29 @@ function pageProduct(id){
   +'<button class="btn btn--outline btn--full mt-8" id="buyNow">Add &amp; review cart</button>'
   +'<button class="btn btn--outline btn--small mt-12" id="downloadCard" type="button">'
   +'Download design card</button>'
-  +'<p class="buy-note">Preview cart, saved in this browser.</p>'
+  +'<p class="buy-note">Your cart is saved in this browser.</p>'
   +'<div class="mt-24"><p class="field-label">Delivery pincode</p>'
   +'<div class="pin-row"><input id="pinInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter 6-digit pincode" aria-label="Delivery pincode" autocomplete="postal-code">'
   +'<button class="btn btn--outline btn--h50" id="pinCheck" type="button">Check</button></div>'
   +'<p class="pin-msg" id="pinMsg" role="status"></p></div>'
-  +'<div class="offer-box mt-24"><b>Planned at launch</b>'
-  +'<p>Free shipping across India, cash on delivery and easy size exchange are planned for launch '
-  +'and will be confirmed at checkout. Nothing is charged or shipped during this preview.</p></div>'
+  +'<div class="offer-box mt-24"><b>Good to know</b>'
+  +'<p>Heavy 240 GSM cotton, a small tail up front and the whole story on the back — '
+  +'wash it inside out and it stays that way.</p></div>'
   +'<div class="accordion">'
   +'<details open><summary>Product details</summary><p>240 GSM French terry cotton, bio-washed, oversized drop-shoulder fit, boxy body, wide sleeves. '
   +(isCat
-    ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–3XL, twelve colours.'
+    ? 'Cat Sidecar printed small on the left chest, tail-C mark on the right. Sizes S–3XL.'
     : p.cat==="quiet"
-    ? 'Only the small tail-C mark on the right chest. Simple, light hand-ink artwork in its own soft palette, printed small-to-medium and centred on the back with no visible box around it. Same placement in all twelve colours, sizes S–3XL.'
-    : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in all twelve colours, sizes S–3XL.')
+    ? 'Only the small tail-C mark on the right chest. Simple, light hand-ink artwork in its own soft palette, printed small-to-medium and centred on the back with no visible box around it. Same placement in every colour, sizes S–3XL.'
+    : 'Only the small tail-C mark on the right chest. Big artwork centred on the back, starting below the collar and running toward the hem, with no visible box around it. Same placement in every colour, sizes S–3XL.')
   +'</p></details>'
   +'<details><summary>Fabric &amp; wash care</summary><p>Turn inside out, machine wash cold with like colours on a gentle cycle. '
-  +'Do not bleach. Do not iron directly on the print. Dry in shade. The sample wash test checks shape, print cracking and fade before launch.</p></details>'
+  +'Do not bleach. Do not iron directly on the print. Dry in shade.</p></details>'
   +'<details><summary>Size &amp; fit</summary><p>Take your usual size for the intended oversized fall; size down for a neater fit. '
-  +'Indicative measurements are in the size guide; the final chart ships with the sample-approved measurements.</p></details>'
-  +'<details><summary>Shipping, returns &amp; exchange</summary><p>Shipping across India, free shipping, cash on delivery and easy size exchange are planned from launch, '
-  +'Exact timelines and the exchange window will be published on the policy pages before checkout opens.</p></details>'
-  +'<details><summary>Manufacturer &amp; origin</summary><p>Made in India. Manufacturer name and address, country of origin and care-label details will be printed on the garment label '
-  +'and published here before checkout opens, as required for sale in India.</p></details>'
+  +'Measurements are in the size guide.</p></details>'
+  +'<details><summary>Shipping, returns &amp; exchange</summary><p>We ship across India — check your pincode above for the estimated delivery window. '
+  +'Easy size exchange; damaged or misprinted items are replaced or refunded. Details are on the policy pages.</p></details>'
+  +'<details><summary>Manufacturer &amp; origin</summary><p>Made in India. Manufacturer and care details are on the garment label.</p></details>'
   +'</div></div></div></div>'
   +'<section class="section section--soft"><div class="wrap">'
   + secHead("Keep browsing","You may also like","","#/shop/"+p.cat,"More "+CATS[p.cat])
@@ -865,7 +854,7 @@ function pageProduct(id){
 function pageJournal(id){
   if(!id){
     return '<div class="wrap"><div class="page-head"><p class="kicker">Notes from the burrow</p>'
-      +'<h1>Journal</h1><p>Drops, design stories and the road to launch.</p></div>'
+      +'<h1>Journal</h1><p>Drops and design stories.</p></div>'
       +'<section class="section"><div class="journal">'
       +ARTICLES.map(articleCard).join("")+'</div></section></div>';
   }
@@ -893,21 +882,18 @@ function pageJournal(id){
 
 var POLICIES={
   shipping:{title:"Shipping policy",body:[
-    "Status: preview. Checkout is closed until the sample passes its wash test, so no orders are taken or shipped yet.",
-    "Planned at launch: shipping across India, free shipping and cash on delivery are intended, with an estimated delivery window of 3–7 business days after dispatch depending on pincode. The exact timeline for your pincode will be shown at checkout before you pay.",
-    "Once an order ships, a tracking link will be sent by email and WhatsApp. Any change to shipping charges or timelines will be published here before checkout opens."]},
+    "We ship across India. The estimated delivery window for your pincode is shown on each product page — check before you order.",
+    "Once your order ships, a tracking link arrives by email and WhatsApp so you can follow it to your door."]},
   returns:{title:"Returns & exchange",body:[
-    "Status: preview. No orders exist yet, so there is nothing to return or exchange.",
-    "Planned at launch: easy size exchange, with the exact window (days from delivery), pickup or self-ship steps, and refund timeline published here before checkout opens. Refunds, where applicable, will go back to the original payment method or bank account for COD orders.",
-    "If a product ever arrives damaged, misprinted or different from what was ordered, it will be replaced or refunded — that is the whole point of wash-testing the sample first."]},
+    "Wrong size? Easy size exchange — write to us from the Contact page with your order details and we will sort it out.",
+    "If a tee arrives damaged, misprinted or different from what you ordered, it is replaced or refunded. Refunds go back to the original payment method, or to your bank account for cash-on-delivery orders."]},
   privacy:{title:"Privacy policy",body:[
-    "This preview site does not run accounts or checkout. Your cart, wishlist, colour choices and burrow-list email are saved only in your own browser (local storage on this device) so they survive a refresh; they are not sent to us, and clearing your browser data removes them.",
-    "When the store opens, we will collect only what an order needs: your name, delivery address and contact details for delivery and order updates. We will never sell your details.",
-    "The full policy, including payment processing and data retention, will be published here before checkout opens."]},
+    "Your cart, wishlist and colour choices are saved only in your own browser (local storage on this device) so they survive a refresh; clearing your browser data removes them.",
+    "For an order we collect only what delivery needs: your name, delivery address and contact details for delivery and order updates. We will never sell your details."]},
   terms:{title:"Terms of service",body:[
-    "THE FERRET COMPANY (T.F.Co) is preparing to sell oversized heavyweight T-shirts and, in time, the other categories listed on the Collections page. This site is currently a preview: prices shown are preview prices, and no sale, payment or shipment takes place here.",
-    "Preview prices are in Indian Rupees (INR). Final prices, taxes, shipping terms and payment options will be confirmed at checkout when the store opens.",
-    "Designs and artwork shown here belong to THE FERRET COMPANY. Full terms will be published here before checkout opens."]}
+    "THE FERRET COMPANY (T.F.Co) sells oversized heavyweight T-shirts and, in time, the other categories listed on the Collections page.",
+    "Prices are in Indian Rupees (INR) and shown on each product page.",
+    "Designs and artwork shown here belong to THE FERRET COMPANY."]}
 };
 function pagePolicy(key){
   var p=POLICIES[key]||POLICIES.terms;
@@ -1440,9 +1426,9 @@ function bindPage(){
         while(added<days){d.setDate(d.getDate()+1); if(d.getDay()!==0)added++;}
         return d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
       }
-      msg.textContent="Indicative planned window for "+v+": "+lo+"–"+hi+" business days after dispatch "
-        +"(approx "+addBiz(lo)+"–"+addBiz(hi)+" if dispatched today). "
-        +"Checkout is closed during preview — exact date, free shipping and COD confirm at launch.";
+      msg.textContent="Estimated delivery to "+v+": "+lo+"–"+hi+" business days after dispatch."
+        +" (approx "+addBiz(lo)+"–"+addBiz(hi)+" if dispatched today)."
+
     };
     pinBtn.addEventListener("click",runPin);
     document.getElementById("pinInput").addEventListener("keydown",function(e){
@@ -1466,7 +1452,7 @@ function bindPage(){
       x.font="500 40px Barlow, sans-serif";
       x.fillText(shortName(p),48,1030);
       x.fillStyle="#57534A"; x.font="400 32px Barlow, sans-serif";
-      x.fillText(state.colour+" · Size "+state.size+" · "+money(priceOf(p))+" preview",48,1086);
+      x.fillText(state.colour+" · Size "+state.size+" · "+money(priceOf(p)),48,1086);
       x.fillText("THE FERRET COMPANY",48,1136);
       c.toBlob(function(blob){
         var a=document.createElement("a");
@@ -1605,10 +1591,10 @@ function bindPage(){
     }
     var text=(name?"Name: "+name+"\n":"")+(email?"Email: "+email+"\n":"")
       +((name||email)?"\n":"")+body;
-    copyText(text,"Message copied — send it when our inbox opens at launch.",
+    copyText(text,"Message copied.",
       function(ok){
         if(!cmsg)return;
-        cmsg.textContent=ok?"Message copied — send it when our inbox opens at launch."
+        cmsg.textContent=ok?"Message copied."
           :"Copy did not work in this browser — select the message text and copy it manually.";
         cmsg.className="form-msg form-msg--dark "+(ok?"ok":"err");
       });
@@ -1669,7 +1655,7 @@ function updateStickyMeta(){
   var m=document.getElementById("stickyMeta"), p=currentProduct();
   if(m&&p)m.textContent=state.colour+" · Size "+state.size;
   var pv=document.getElementById("previewingLabel");
-  if(pv&&p)pv.textContent="Previewing: "+state.colour+" · Size "+state.size;
+  if(pv&&p)pv.textContent="Viewing: "+state.colour+" · Size "+state.size;
 }
 function currentProduct(){
   var parts=(location.hash||"").replace(/^#\//,"").split("?")[0].split("/");
@@ -1755,15 +1741,12 @@ function renderCart(){
       +'<button class="remove" data-remove="'+idx+'">Remove</button></div></div>';
   }).join("");
   var total=cart.reduce(function(s,i){return s+priceOf(byId(i.id))*i.qty;},0);
-  foot.innerHTML='<p class="free-ship">Preview cart, saved in this browser.</p>'
+  foot.innerHTML='<p class="free-ship">Your cart is saved in this browser.</p>'
     +'<div class="bill-row"><span>Subtotal ('+n+' item'+(n===1?"":"s")+')</span><span>'+money(total)+'</span></div>'
-    +'<div class="bill-row"><span>Shipping</span><span>Confirmed at launch</span></div>'
-    +'<div class="bill-row"><span>Taxes</span><span>Confirmed at launch</span></div>'
-    +'<div class="row mt-8"><span>Preview total</span><span>'+money(total)+'</span></div>'
-    +'<p>Nothing is charged now. Free shipping and COD are planned for launch.</p>'
+    +'<div class="row mt-8"><span>Total</span><span>'+money(total)+'</span></div>'
     +'<button class="btn btn--full" id="checkoutBtn">Checkout — opens at launch</button>'
-    +'<div class="cart-trust"><span>'+icon("refresh")+'Easy size exchange planned at launch</span>'
-    +'<span>'+icon("truck")+'Free shipping and COD planned</span></div>';
+    +'<div class="cart-trust"><span>'+icon("refresh")+'Easy size exchange</span>'
+    +'<span>'+icon("truck")+'Ships across India</span></div>';
   function refresh(){
     var merged=[];
     cart.forEach(function(i){
@@ -1967,9 +1950,9 @@ form.addEventListener("submit",function(e){
     input.focus(); return;
   }
   input.removeAttribute("aria-invalid");
-  msg.textContent="Thanks — the burrow list opens with the store, and no email was sent or stored yet. Check back at launch to join for real.";
+  msg.textContent="Thanks — joining is not open yet, so no email was sent or stored.";
   msg.className="form-msg ok";
-  toast("Burrow list opens at launch — no email sent or stored yet.");
+  toast("Joining is not open yet — no email sent or stored.");
 });
 });
 
