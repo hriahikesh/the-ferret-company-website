@@ -1,808 +1,810 @@
 {
-  "brand": "THE FERRET COMPANY (T.F.Co)",
-  "collection": "Drop 01",
-  "design_count": 56,
-  "updated": "2026-12-30",
-  "rule": "These 56 files in assets/final-designs/ are the ONLY final approved design artworks. Always pick the design from here by id; do not use any older board, scattered, or sample variant (all removed from the site). Product photos are tee-<id>[-<colour>] in assets/.",
-  "colours": [
-    "Black",
-    "White",
-    "Navy",
-    "Maroon",
-    "Burgundy",
-    "Olive",
-    "Bottle Green",
-    "Sage",
-    "Mustard",
-    "Camel Brown",
-    "Lilac",
-    "Slate Blue"
-  ],
-  "samurai_note": "Standing Samurai (samurai-ink) and Scarf Samurai (samurai-sample) final style approved 2026-12-30: clean solid dark figure, rugged hand-ink texture, subtle red gore splashes, solid moon (standing), red scarf + maple leaves (scarf), minimal scattered splatter, strong on every colour. On dark tees (Black/Navy/Maroon/Burgundy/Bottle Green) the standing kanji prints cream and both figures carry a thin cream rugged edge so they stay strong; the figure itself stays dark.",
-  "designs": [
-    {
-      "id": "sacred-geometry-colour",
-      "name": "Sacred Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/sacred-geometry-colour.webp",
-      "artwork_px": [
-        1981,
-        3000
-      ],
-      "sha256": "45fb0b145e8e83b8da14de7660d789d6da75827ef520de9adde3b6258d80113a",
-      "product_images": "assets/tee-sacred-geometry-colour.webp (Black) and assets/tee-sacred-geometry-colour-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "vintage-film-tokyo",
-      "name": "Vintage Film Tokyo Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/vintage-film-tokyo.webp",
-      "artwork_px": [
-        1955,
-        3000
-      ],
-      "sha256": "c77b4e84a57426299326fb4107e461cc70355f9e425bd58b3ca2785ea2c0c803",
-      "product_images": "assets/tee-vintage-film-tokyo.webp (Black) and assets/tee-vintage-film-tokyo-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "samurai-ink",
-      "name": "Samurai Ink Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 1099,
-      "final_artwork": "assets/final-designs/samurai-ink.webp",
-      "artwork_px": [
-        660,
-        1139
-      ],
-      "sha256": "13f30e0a75d1748a653cb520480f26b8358c1eb4b487c7bd193b92d71187e25a",
-      "product_images": "assets/tee-samurai-ink.webp (Black) and assets/tee-samurai-ink-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometric-tiger",
-      "name": "Geometric Tiger Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/geometric-tiger.webp",
-      "artwork_px": [
-        2183,
-        3000
-      ],
-      "sha256": "9bba2794952e9caaa9b42038745bc45f867655ae317d1591f0520fb2248d0c5e",
-      "product_images": "assets/tee-geometric-tiger.webp (Black) and assets/tee-geometric-tiger-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "retro-sunset-wave",
-      "name": "Retro Sunset Wave Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/retro-sunset-wave.webp",
-      "artwork_px": [
-        2038,
-        3000
-      ],
-      "sha256": "5a3a78af5a2f876ce710f68cb0d3d92f194d012f730a4b06009276e1a416f21f",
-      "product_images": "assets/tee-retro-sunset-wave.webp (Black) and assets/tee-retro-sunset-wave-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "moon-phases",
-      "name": "Moon Phases Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/moon-phases.webp",
-      "artwork_px": [
-        1219,
-        3000
-      ],
-      "sha256": "a8745295275eeee1f21b56ec5efc270547e16db60aa26f1fd00d1d8ab4d4d276",
-      "product_images": "assets/tee-moon-phases.webp (Black) and assets/tee-moon-phases-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "abstract-face",
-      "name": "Abstract Face Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/abstract-face.webp",
-      "artwork_px": [
-        2077,
-        3000
-      ],
-      "sha256": "4e557c7795f597bc2b0eb13c826da9c225124d0e893f4c3ae3acbc9da5b96c6d",
-      "product_images": "assets/tee-abstract-face.webp (Black) and assets/tee-abstract-face-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "alpine-travel",
-      "name": "Alpine Travel Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/alpine-travel.webp",
-      "artwork_px": [
-        2005,
-        3000
-      ],
-      "sha256": "fb3006d23d8ee68314fa049cfd1a4a7198364bce62944bb55098cfc8bd1c40eb",
-      "product_images": "assets/tee-alpine-travel.webp (Black) and assets/tee-alpine-travel-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "pet-biker",
-      "name": "Pet Biker Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/pet-biker.webp",
-      "artwork_px": [
-        2352,
-        3000
-      ],
-      "sha256": "8220dbfbbafac6105e79f0b9ca067006b26639425031697a6b8ea6771337f962",
-      "product_images": "assets/tee-pet-biker.webp (Black) and assets/tee-pet-biker-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-meditation",
-      "name": "Meditation Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1099,
-      "final_artwork": "assets/final-designs/geometry-meditation.webp",
-      "artwork_px": [
-        1920,
-        3000
-      ],
-      "sha256": "32b360b4e69407c66f4d301f52fabf962e47e6e331e60dc7e4706c8f28128832",
-      "product_images": "assets/tee-geometry-meditation.webp (Black) and assets/tee-geometry-meditation-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-tiger",
-      "name": "Tiger Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1099,
-      "final_artwork": "assets/final-designs/geometry-tiger.webp",
-      "artwork_px": [
-        2400,
-        3000
-      ],
-      "sha256": "149f3988e61600d69bde610a3959023ee0305f26106ff04479a1b42613fa9eff",
-      "product_images": "assets/tee-geometry-tiger.webp (Black) and assets/tee-geometry-tiger-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-owl",
-      "name": "Owl Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/geometry-owl.webp",
-      "artwork_px": [
-        2256,
-        3000
-      ],
-      "sha256": "c21acffc117fae210e4cb0313b8af665184c27cf66f9c27f7ac4c6d4fa74754e",
-      "product_images": "assets/tee-geometry-owl.webp (Black) and assets/tee-geometry-owl-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-astronaut",
-      "name": "Astronaut Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1099,
-      "final_artwork": "assets/final-designs/geometry-astronaut.webp",
-      "artwork_px": [
-        2208,
-        3000
-      ],
-      "sha256": "6fa50ffb14472444fc15fac6a1dbb809c8d7684b06212c401cae9c38ae188fe0",
-      "product_images": "assets/tee-geometry-astronaut.webp (Black) and assets/tee-geometry-astronaut-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-wave",
-      "name": "Wave Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/geometry-wave.webp",
-      "artwork_px": [
-        2214,
-        3000
-      ],
-      "sha256": "ca89b118af7774b63437d475915a64345da2e918e7ff376d7a963e5dbfc3483e",
-      "product_images": "assets/tee-geometry-wave.webp (Black) and assets/tee-geometry-wave-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-ribcage",
-      "name": "Ribcage Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/geometry-ribcage.webp",
-      "artwork_px": [
-        1661,
-        3000
-      ],
-      "sha256": "a069d313b874b8a96ea22ecbbb9a8c5fe7fc2dad3293b0dba057a1043f5ac98e",
-      "product_images": "assets/tee-geometry-ribcage.webp (Black) and assets/tee-geometry-ribcage-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-butterfly",
-      "name": "Butterfly Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/geometry-butterfly.webp",
-      "artwork_px": [
-        1602,
-        3000
-      ],
-      "sha256": "6f6a3ca8bc74e5cf257412b21581fa56f2788a9c7f69c2bc8f0f3e295fe6814b",
-      "product_images": "assets/tee-geometry-butterfly.webp (Black) and assets/tee-geometry-butterfly-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-temple",
-      "name": "Temple Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 1099,
-      "final_artwork": "assets/final-designs/geometry-temple.webp",
-      "artwork_px": [
-        1671,
-        3000
-      ],
-      "sha256": "a393f3f76f795262aacf1ba0015b483c9209d7f41cd1cb1d75ff1d0f0398be38",
-      "product_images": "assets/tee-geometry-temple.webp (Black) and assets/tee-geometry-temple-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "geometry-snake",
-      "name": "Snake Geometry Oversized Tee",
-      "category": "Sacred Geometry",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/geometry-snake.webp",
-      "artwork_px": [
-        1602,
-        3000
-      ],
-      "sha256": "a8eaba28d8ce8dd0fc1decc9236881facae607f724ed5fc5475d86b08665cd40",
-      "product_images": "assets/tee-geometry-snake.webp (Black) and assets/tee-geometry-snake-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "samurai-sample",
-      "name": "Samurai Full-Back Oversized Tee",
-      "category": "Creative Variety",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/samurai-sample.webp",
-      "artwork_px": [
-        760,
-        1150
-      ],
-      "sha256": "57de902b87c576e733f8e52334c95b7a550eadaabf72a959e0a39c8d9450fba5",
-      "product_images": "assets/tee-samurai-sample.webp (Black) and assets/tee-samurai-sample-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "cat-sidecar",
-      "name": "Cat Sidecar Chest-Print Tee",
-      "category": "Creative Variety",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/cat-sidecar.webp",
-      "artwork_px": [
-        2278,
-        3000
-      ],
-      "sha256": "145fdd2a36e6992485aa5460835228516d5864f4d9593a38adedd999d98615ef",
-      "product_images": "assets/tee-cat-sidecar.webp (Black) and assets/tee-cat-sidecar-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-aries",
-      "name": "Aries Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-aries.webp",
-      "artwork_px": [
-        1500,
-        1849
-      ],
-      "sha256": "426d1c6e5f47c0f291cd117026eeb7131c41d7e314ab205f60a35d3924414586",
-      "product_images": "assets/tee-zodiac-aries.webp (Black) and assets/tee-zodiac-aries-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-aries",
-      "name": "Aries Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-aries.webp",
-      "artwork_px": [
-        664,
-        950
-      ],
-      "sha256": "1362674e85fef540d07a2bf7cfc99c468e836d4c47f5fb65b286dbae762b2c40",
-      "product_images": "assets/tee-zodiac-colour-aries.webp (Black) and assets/tee-zodiac-colour-aries-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-taurus",
-      "name": "Taurus Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-taurus.webp",
-      "artwork_px": [
-        1500,
-        1908
-      ],
-      "sha256": "75eba8e73b86a1c519dc075694b19e3d652d92fd6a5eac4dd144aac0079e233c",
-      "product_images": "assets/tee-zodiac-taurus.webp (Black) and assets/tee-zodiac-taurus-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-taurus",
-      "name": "Taurus Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-taurus.webp",
-      "artwork_px": [
-        661,
-        979
-      ],
-      "sha256": "0c2b3fe2e732b29f787a229e447c376c1517b1249b33ab549d06f11b2ae2134a",
-      "product_images": "assets/tee-zodiac-colour-taurus.webp (Black) and assets/tee-zodiac-colour-taurus-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-gemini",
-      "name": "Gemini Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-gemini.webp",
-      "artwork_px": [
-        1500,
-        1950
-      ],
-      "sha256": "8cccc2ce1c2f79f0083405835479802a5bb45ddc950c552a8a55d1c99e95ae8e",
-      "product_images": "assets/tee-zodiac-gemini.webp (Black) and assets/tee-zodiac-gemini-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-gemini",
-      "name": "Gemini Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-gemini.webp",
-      "artwork_px": [
-        645,
-        960
-      ],
-      "sha256": "0c0594125ea7c071c79b10e946e5a1b160ea1322e60d0c4064d77b738e349693",
-      "product_images": "assets/tee-zodiac-colour-gemini.webp (Black) and assets/tee-zodiac-colour-gemini-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-cancer",
-      "name": "Cancer Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-cancer.webp",
-      "artwork_px": [
-        1500,
-        1844
-      ],
-      "sha256": "0f83b98eef21019fd2cdf175a9834d27c38250a1d54a774bb303a3ed04ecf46a",
-      "product_images": "assets/tee-zodiac-cancer.webp (Black) and assets/tee-zodiac-cancer-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-cancer",
-      "name": "Cancer Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-cancer.webp",
-      "artwork_px": [
-        678,
-        1061
-      ],
-      "sha256": "cb6ffda3a280c34454ba471c5e47070fb0d79ca5fba7039a56cc999390bd7e02",
-      "product_images": "assets/tee-zodiac-colour-cancer.webp (Black) and assets/tee-zodiac-colour-cancer-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-leo",
-      "name": "Leo Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-leo.webp",
-      "artwork_px": [
-        1500,
-        1870
-      ],
-      "sha256": "bb3d26d88bfaa2c94d2e75a17aaca9c05b025a79b8dd6b3f84afc8f6374c36e2",
-      "product_images": "assets/tee-zodiac-leo.webp (Black) and assets/tee-zodiac-leo-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-leo",
-      "name": "Leo Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-leo.webp",
-      "artwork_px": [
-        684,
-        1049
-      ],
-      "sha256": "823ef7d1a30984e0f1dfec1e253ab484562724d60ad8ba28400df23f966ca8fc",
-      "product_images": "assets/tee-zodiac-colour-leo.webp (Black) and assets/tee-zodiac-colour-leo-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-virgo",
-      "name": "Virgo Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-virgo.webp",
-      "artwork_px": [
-        1500,
-        1854
-      ],
-      "sha256": "3d8c34f1b5f5075e156ba620dfbde2d37554cf5237a6e643cab4f89dc9b1be74",
-      "product_images": "assets/tee-zodiac-virgo.webp (Black) and assets/tee-zodiac-virgo-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-virgo",
-      "name": "Virgo Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-virgo.webp",
-      "artwork_px": [
-        679,
-        1060
-      ],
-      "sha256": "de6b8207f6b5d9ee9a88443f44842586f3633f375fb3c3ad4497dac277ab47ab",
-      "product_images": "assets/tee-zodiac-colour-virgo.webp (Black) and assets/tee-zodiac-colour-virgo-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-libra",
-      "name": "Libra Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-libra.webp",
-      "artwork_px": [
-        1500,
-        1826
-      ],
-      "sha256": "c573adf69fedd99e966c1da9444861d48098e78cacdecef8a271208b48b45edf",
-      "product_images": "assets/tee-zodiac-libra.webp (Black) and assets/tee-zodiac-libra-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-libra",
-      "name": "Libra Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-libra.webp",
-      "artwork_px": [
-        604,
-        862
-      ],
-      "sha256": "7ae11545053e2f9e8af401a6a5b87c7f740ecf59a7756b04d19cb67e5b8079af",
-      "product_images": "assets/tee-zodiac-colour-libra.webp (Black) and assets/tee-zodiac-colour-libra-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-scorpio",
-      "name": "Scorpio Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-scorpio.webp",
-      "artwork_px": [
-        1500,
-        1848
-      ],
-      "sha256": "64acf387146f2d4342eb450d8cfdd34ccba3f5fba928ddcb539f4c27656ca150",
-      "product_images": "assets/tee-zodiac-scorpio.webp (Black) and assets/tee-zodiac-scorpio-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-scorpio",
-      "name": "Scorpio Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-scorpio.webp",
-      "artwork_px": [
-        574,
-        878
-      ],
-      "sha256": "b1b9aba7e957941b2f6614cb2296b93ac5559852717946015f2e5138a50686de",
-      "product_images": "assets/tee-zodiac-colour-scorpio.webp (Black) and assets/tee-zodiac-colour-scorpio-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-sagittarius",
-      "name": "Sagittarius Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-sagittarius.webp",
-      "artwork_px": [
-        1500,
-        1823
-      ],
-      "sha256": "572992973e486e393121b56cc4da7f21b77571e16e7b83724ecc4307cbaebf9b",
-      "product_images": "assets/tee-zodiac-sagittarius.webp (Black) and assets/tee-zodiac-sagittarius-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-sagittarius",
-      "name": "Sagittarius Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-sagittarius.webp",
-      "artwork_px": [
-        808,
-        1102
-      ],
-      "sha256": "529f6226db5d13a773836caa1f45d945e1b93ef7eff02dc7078dd5ff66699d2e",
-      "product_images": "assets/tee-zodiac-colour-sagittarius.webp (Black) and assets/tee-zodiac-colour-sagittarius-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-capricorn",
-      "name": "Capricorn Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-capricorn.webp",
-      "artwork_px": [
-        1500,
-        1816
-      ],
-      "sha256": "29bb4a22bacd4ba0a2ca59af6c9a8a9a6255400aee1ebad6c777d3512f1d820b",
-      "product_images": "assets/tee-zodiac-capricorn.webp (Black) and assets/tee-zodiac-capricorn-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-capricorn",
-      "name": "Capricorn Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-capricorn.webp",
-      "artwork_px": [
-        600,
-        879
-      ],
-      "sha256": "bf539db63628e557993966421f841ef79180b9fed95f297547ae9fa7dc70bd23",
-      "product_images": "assets/tee-zodiac-colour-capricorn.webp (Black) and assets/tee-zodiac-colour-capricorn-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-aquarius",
-      "name": "Aquarius Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-aquarius.webp",
-      "artwork_px": [
-        1500,
-        1808
-      ],
-      "sha256": "57071d206b87c67f29fb85738945a4b55013d2d8631e3db9f81c1d25b5194e36",
-      "product_images": "assets/tee-zodiac-aquarius.webp (Black) and assets/tee-zodiac-aquarius-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-aquarius",
-      "name": "Aquarius Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-aquarius.webp",
-      "artwork_px": [
-        585,
-        873
-      ],
-      "sha256": "52c1a39ba1cc84424dc5dc5a12d76754d22db0cf34498be6c1a839c042c3c8ef",
-      "product_images": "assets/tee-zodiac-colour-aquarius.webp (Black) and assets/tee-zodiac-colour-aquarius-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-pisces",
-      "name": "Pisces Zodiac Line Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 999,
-      "final_artwork": "assets/final-designs/zodiac-pisces.webp",
-      "artwork_px": [
-        1500,
-        1820
-      ],
-      "sha256": "77a3fc48c9f607e6e65b69241595f4d2d686a8127e9848860d94b826727acc90",
-      "product_images": "assets/tee-zodiac-pisces.webp (Black) and assets/tee-zodiac-pisces-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "zodiac-colour-pisces",
-      "name": "Pisces Zodiac Premium Colour Oversized Tee",
-      "category": "Zodiac",
-      "price_inr": 1299,
-      "final_artwork": "assets/final-designs/zodiac-colour-pisces.webp",
-      "artwork_px": [
-        597,
-        882
-      ],
-      "sha256": "6d79305e251ef138767cfc0e9af9a241e12c4c97f55c803575839955397ee887",
-      "product_images": "assets/tee-zodiac-colour-pisces.webp (Black) and assets/tee-zodiac-colour-pisces-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "ferret-gear-eye",
-      "name": "Ferret Gear Eye Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/ferret-gear-eye.webp",
-      "artwork_px": [
-        2200,
-        1313
-      ],
-      "sha256": "17e60f3596cd23e652f589e8fce06cfc76f9c71ef887b8f5ca61cc0a7c5b32fc",
-      "product_images": "assets/tee-ferret-gear-eye.webp (Black) and assets/tee-ferret-gear-eye-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "mechanical-feather",
-      "name": "Mechanical Feather Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/mechanical-feather.webp",
-      "artwork_px": [
-        1443,
-        2200
-      ],
-      "sha256": "9277023cf999386fd790b0a1b0f785b7caec83dcae8e34261b2e118b8ab61c39",
-      "product_images": "assets/tee-mechanical-feather.webp (Black) and assets/tee-mechanical-feather-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "tiny-robot-balloon",
-      "name": "Tiny Robot Balloon Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/tiny-robot-balloon.webp",
-      "artwork_px": [
-        1101,
-        2200
-      ],
-      "sha256": "56196b529bf9628b4a2565be58063130269eddbf50bb4fd4c843082af51283b1",
-      "product_images": "assets/tee-tiny-robot-balloon.webp (Black) and assets/tee-tiny-robot-balloon-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "owl-gear-face",
-      "name": "Owl Gear Face Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/owl-gear-face.webp",
-      "artwork_px": [
-        1788,
-        2200
-      ],
-      "sha256": "3c6bec8c16bdfa8849d298802207651178f2d7605aa7677ebfa1c2025e8a4557",
-      "product_images": "assets/tee-owl-gear-face.webp (Black) and assets/tee-owl-gear-face-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "paper-plane-stars",
-      "name": "Paper Plane Stars Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/paper-plane-stars.webp",
-      "artwork_px": [
-        1579,
-        2200
-      ],
-      "sha256": "e422d10af1dd8b876b7fcdc7849edab662a4cf5a359f35d594dce8140d727459",
-      "product_images": "assets/tee-paper-plane-stars.webp (Black) and assets/tee-paper-plane-stars-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "cat-moon",
-      "name": "Cat Moon Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/cat-moon.webp",
-      "artwork_px": [
-        1989,
-        2200
-      ],
-      "sha256": "85fb70e091f2359a9410b1486eab238c4fe84da6b3ff72a872eeda5daf17eb06",
-      "product_images": "assets/tee-cat-moon.webp (Black) and assets/tee-cat-moon-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "ferret-burrow-peek",
-      "name": "Ferret Burrow Peek Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/ferret-burrow-peek.webp",
-      "artwork_px": [
-        2200,
-        1766
-      ],
-      "sha256": "1df6fe7ffcfd019a4fd8806255fc48f1e279782956558516cc3184559fc765fc",
-      "product_images": "assets/tee-ferret-burrow-peek.webp (Black) and assets/tee-ferret-burrow-peek-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "mountain-tent",
-      "name": "Mountain Tent Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/mountain-tent.webp",
-      "artwork_px": [
-        2200,
-        1338
-      ],
-      "sha256": "deafb47ef63ace9a4fccee89eaded8a5085f5035667dcfb0424084677f0a39ea",
-      "product_images": "assets/tee-mountain-tent.webp (Black) and assets/tee-mountain-tent-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "mechanical-butterfly",
-      "name": "Mechanical Butterfly Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/mechanical-butterfly.webp",
-      "artwork_px": [
-        2200,
-        1735
-      ],
-      "sha256": "d4f04293f3693c6b107af9fb63532f5f3e2515e00884f488b2b6018bedb1cdce",
-      "product_images": "assets/tee-mechanical-butterfly.webp (Black) and assets/tee-mechanical-butterfly-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "lighthouse",
-      "name": "Lighthouse Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/lighthouse.webp",
-      "artwork_px": [
-        2200,
-        1607
-      ],
-      "sha256": "d1b9e7a22b72635fbfe24b32f871e3715bef5b2994dc31dda1841c7f7dd5d9c2",
-      "product_images": "assets/tee-lighthouse.webp (Black) and assets/tee-lighthouse-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "paper-boat-moon",
-      "name": "Paper Boat Moon Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/paper-boat-moon.webp",
-      "artwork_px": [
-        2200,
-        1755
-      ],
-      "sha256": "706f976001341b6050a829989de5035ec5709c2ab4531b20df812377fa6d07e0",
-      "product_images": "assets/tee-paper-boat-moon.webp (Black) and assets/tee-paper-boat-moon-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    },
-    {
-      "id": "wave-boat",
-      "name": "Wave Boat Oversized Tee",
-      "category": "Quiet Lines",
-      "price_inr": 899,
-      "final_artwork": "assets/final-designs/wave-boat.webp",
-      "artwork_px": [
-        2200,
-        1349
-      ],
-      "sha256": "a5a395a2172f596aa35a50967839364dd0acd07e3c8bcfa26412c13b6edcd29b",
-      "product_images": "assets/tee-wave-boat.webp (Black) and assets/tee-wave-boat-<colour>.webp, each with -400/-800 variants",
-      "status": "final-approved"
-    }
-  ]
+ "brand": "THE FERRET COMPANY (T.F.Co)",
+ "collection": "Drop 01",
+ "design_count": 56,
+ "updated": "2026-12-30",
+ "rule": "These 56 files in assets/final-designs/ are the ONLY final approved design artworks. Always pick the design from here by id; do not use any older board, scattered, or sample variant (all removed from the site). Product photos are tee-<id>[-<colour>] in assets/.",
+ "colours": [
+  "Black",
+  "White",
+  "Navy",
+  "Maroon",
+  "Burgundy",
+  "Olive",
+  "Bottle Green",
+  "Sage",
+  "Mustard",
+  "Camel Brown",
+  "Lilac",
+  "Slate Blue"
+ ],
+ "samurai_note": "Standing Samurai (samurai-ink) and Scarf Samurai (samurai-sample) final style approved 2026-12-30: clean solid dark figure, rugged hand-ink texture, subtle red gore splashes, solid moon (standing), red scarf + maple leaves (scarf), minimal scattered splatter, strong on every colour. On dark tees (Black/Navy/Maroon/Burgundy/Bottle Green) the standing kanji prints cream and both figures carry a thin cream rugged edge so they stay strong; the figure itself stays dark.",
+ "designs": [
+  {
+   "id": "sacred-geometry-colour",
+   "name": "Sacred Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/sacred-geometry-colour.webp",
+   "artwork_px": [
+    1981,
+    3000
+   ],
+   "sha256": "45fb0b145e8e83b8da14de7660d789d6da75827ef520de9adde3b6258d80113a",
+   "product_images": "assets/tee-sacred-geometry-colour.webp (Black) and assets/tee-sacred-geometry-colour-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "vintage-film-tokyo",
+   "name": "Vintage Film Tokyo Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/vintage-film-tokyo.webp",
+   "artwork_px": [
+    1955,
+    3000
+   ],
+   "sha256": "c77b4e84a57426299326fb4107e461cc70355f9e425bd58b3ca2785ea2c0c803",
+   "product_images": "assets/tee-vintage-film-tokyo.webp (Black) and assets/tee-vintage-film-tokyo-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "samurai-ink",
+   "name": "Samurai Ink Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 1099,
+   "final_artwork": "assets/final-designs/samurai-ink.webp",
+   "artwork_px": [
+    660,
+    1139
+   ],
+   "sha256": "13f30e0a75d1748a653cb520480f26b8358c1eb4b487c7bd193b92d71187e25a",
+   "product_images": "assets/tee-samurai-ink.webp (Black) and assets/tee-samurai-ink-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometric-tiger",
+   "name": "Geometric Tiger Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/geometric-tiger.webp",
+   "artwork_px": [
+    2183,
+    3000
+   ],
+   "sha256": "9bba2794952e9caaa9b42038745bc45f867655ae317d1591f0520fb2248d0c5e",
+   "product_images": "assets/tee-geometric-tiger.webp (Black) and assets/tee-geometric-tiger-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "retro-sunset-wave",
+   "name": "Retro Sunset Wave Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/retro-sunset-wave.webp",
+   "artwork_px": [
+    2038,
+    3000
+   ],
+   "sha256": "5a3a78af5a2f876ce710f68cb0d3d92f194d012f730a4b06009276e1a416f21f",
+   "product_images": "assets/tee-retro-sunset-wave.webp (Black) and assets/tee-retro-sunset-wave-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "moon-phases",
+   "name": "Moon Phases Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/moon-phases.webp",
+   "artwork_px": [
+    1219,
+    3000
+   ],
+   "sha256": "a8745295275eeee1f21b56ec5efc270547e16db60aa26f1fd00d1d8ab4d4d276",
+   "product_images": "assets/tee-moon-phases.webp (Black) and assets/tee-moon-phases-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "abstract-face",
+   "name": "Abstract Face Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/abstract-face.webp",
+   "artwork_px": [
+    2077,
+    3000
+   ],
+   "sha256": "4e557c7795f597bc2b0eb13c826da9c225124d0e893f4c3ae3acbc9da5b96c6d",
+   "product_images": "assets/tee-abstract-face.webp (Black) and assets/tee-abstract-face-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "alpine-travel",
+   "name": "Alpine Travel Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/alpine-travel.webp",
+   "artwork_px": [
+    2005,
+    3000
+   ],
+   "sha256": "fb3006d23d8ee68314fa049cfd1a4a7198364bce62944bb55098cfc8bd1c40eb",
+   "product_images": "assets/tee-alpine-travel.webp (Black) and assets/tee-alpine-travel-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "pet-biker",
+   "name": "Pet Biker Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/pet-biker.webp",
+   "artwork_px": [
+    2352,
+    3000
+   ],
+   "sha256": "8220dbfbbafac6105e79f0b9ca067006b26639425031697a6b8ea6771337f962",
+   "product_images": "assets/tee-pet-biker.webp (Black) and assets/tee-pet-biker-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-meditation",
+   "name": "Meditation Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1099,
+   "final_artwork": "assets/final-designs/geometry-meditation.webp",
+   "artwork_px": [
+    1920,
+    3000
+   ],
+   "sha256": "32b360b4e69407c66f4d301f52fabf962e47e6e331e60dc7e4706c8f28128832",
+   "product_images": "assets/tee-geometry-meditation.webp (Black) and assets/tee-geometry-meditation-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-tiger",
+   "name": "Tiger Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1099,
+   "final_artwork": "assets/final-designs/geometry-tiger.webp",
+   "artwork_px": [
+    2400,
+    3000
+   ],
+   "sha256": "149f3988e61600d69bde610a3959023ee0305f26106ff04479a1b42613fa9eff",
+   "product_images": "assets/tee-geometry-tiger.webp (Black) and assets/tee-geometry-tiger-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-owl",
+   "name": "Owl Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/geometry-owl.webp",
+   "artwork_px": [
+    2256,
+    3000
+   ],
+   "sha256": "c21acffc117fae210e4cb0313b8af665184c27cf66f9c27f7ac4c6d4fa74754e",
+   "product_images": "assets/tee-geometry-owl.webp (Black) and assets/tee-geometry-owl-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-astronaut",
+   "name": "Astronaut Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1099,
+   "final_artwork": "assets/final-designs/geometry-astronaut.webp",
+   "artwork_px": [
+    2208,
+    3000
+   ],
+   "sha256": "6fa50ffb14472444fc15fac6a1dbb809c8d7684b06212c401cae9c38ae188fe0",
+   "product_images": "assets/tee-geometry-astronaut.webp (Black) and assets/tee-geometry-astronaut-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-wave",
+   "name": "Wave Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/geometry-wave.webp",
+   "artwork_px": [
+    2214,
+    3000
+   ],
+   "sha256": "ca89b118af7774b63437d475915a64345da2e918e7ff376d7a963e5dbfc3483e",
+   "product_images": "assets/tee-geometry-wave.webp (Black) and assets/tee-geometry-wave-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-ribcage",
+   "name": "Ribcage Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/geometry-ribcage.webp",
+   "artwork_px": [
+    1661,
+    3000
+   ],
+   "sha256": "a069d313b874b8a96ea22ecbbb9a8c5fe7fc2dad3293b0dba057a1043f5ac98e",
+   "product_images": "assets/tee-geometry-ribcage.webp (Black) and assets/tee-geometry-ribcage-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-butterfly",
+   "name": "Butterfly Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/geometry-butterfly.webp",
+   "artwork_px": [
+    1602,
+    3000
+   ],
+   "sha256": "6f6a3ca8bc74e5cf257412b21581fa56f2788a9c7f69c2bc8f0f3e295fe6814b",
+   "product_images": "assets/tee-geometry-butterfly.webp (Black) and assets/tee-geometry-butterfly-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-temple",
+   "name": "Temple Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 1099,
+   "final_artwork": "assets/final-designs/geometry-temple.webp",
+   "artwork_px": [
+    1671,
+    3000
+   ],
+   "sha256": "a393f3f76f795262aacf1ba0015b483c9209d7f41cd1cb1d75ff1d0f0398be38",
+   "product_images": "assets/tee-geometry-temple.webp (Black) and assets/tee-geometry-temple-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "geometry-snake",
+   "name": "Snake Geometry Oversized Tee",
+   "category": "Sacred Geometry",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/geometry-snake.webp",
+   "artwork_px": [
+    1602,
+    3000
+   ],
+   "sha256": "a8eaba28d8ce8dd0fc1decc9236881facae607f724ed5fc5475d86b08665cd40",
+   "product_images": "assets/tee-geometry-snake.webp (Black) and assets/tee-geometry-snake-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "samurai-sample",
+   "name": "Samurai Full-Back Oversized Tee",
+   "category": "Creative Variety",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/samurai-sample.webp",
+   "artwork_px": [
+    760,
+    1150
+   ],
+   "sha256": "57de902b87c576e733f8e52334c95b7a550eadaabf72a959e0a39c8d9450fba5",
+   "product_images": "assets/tee-samurai-sample.webp (Black) and assets/tee-samurai-sample-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "cat-sidecar",
+   "name": "Cat Sidecar Chest-Print Tee",
+   "category": "Creative Variety",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/cat-sidecar.webp",
+   "artwork_px": [
+    2278,
+    3000
+   ],
+   "sha256": "145fdd2a36e6992485aa5460835228516d5864f4d9593a38adedd999d98615ef",
+   "product_images": "assets/tee-cat-sidecar.webp (Black) and assets/tee-cat-sidecar-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved",
+   "placement": "Small chest print, fully inside left chest, clear of sleeve seam, same height as tail-C on opposite chest; ~64% of earlier size (274x167 px on 1600x2000 photo). Front: tee-cat-sidecar[-<colour>], detail: tee-cat-detail[-<colour>], all 12 colours with -400/-800 variants."
+  },
+  {
+   "id": "zodiac-aries",
+   "name": "Aries Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-aries.webp",
+   "artwork_px": [
+    1500,
+    1849
+   ],
+   "sha256": "426d1c6e5f47c0f291cd117026eeb7131c41d7e314ab205f60a35d3924414586",
+   "product_images": "assets/tee-zodiac-aries.webp (Black) and assets/tee-zodiac-aries-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-aries",
+   "name": "Aries Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-aries.webp",
+   "artwork_px": [
+    664,
+    950
+   ],
+   "sha256": "1362674e85fef540d07a2bf7cfc99c468e836d4c47f5fb65b286dbae762b2c40",
+   "product_images": "assets/tee-zodiac-colour-aries.webp (Black) and assets/tee-zodiac-colour-aries-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-taurus",
+   "name": "Taurus Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-taurus.webp",
+   "artwork_px": [
+    1500,
+    1908
+   ],
+   "sha256": "75eba8e73b86a1c519dc075694b19e3d652d92fd6a5eac4dd144aac0079e233c",
+   "product_images": "assets/tee-zodiac-taurus.webp (Black) and assets/tee-zodiac-taurus-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-taurus",
+   "name": "Taurus Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-taurus.webp",
+   "artwork_px": [
+    661,
+    979
+   ],
+   "sha256": "0c2b3fe2e732b29f787a229e447c376c1517b1249b33ab549d06f11b2ae2134a",
+   "product_images": "assets/tee-zodiac-colour-taurus.webp (Black) and assets/tee-zodiac-colour-taurus-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-gemini",
+   "name": "Gemini Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-gemini.webp",
+   "artwork_px": [
+    1500,
+    1950
+   ],
+   "sha256": "8cccc2ce1c2f79f0083405835479802a5bb45ddc950c552a8a55d1c99e95ae8e",
+   "product_images": "assets/tee-zodiac-gemini.webp (Black) and assets/tee-zodiac-gemini-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-gemini",
+   "name": "Gemini Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-gemini.webp",
+   "artwork_px": [
+    645,
+    960
+   ],
+   "sha256": "0c0594125ea7c071c79b10e946e5a1b160ea1322e60d0c4064d77b738e349693",
+   "product_images": "assets/tee-zodiac-colour-gemini.webp (Black) and assets/tee-zodiac-colour-gemini-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-cancer",
+   "name": "Cancer Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-cancer.webp",
+   "artwork_px": [
+    1500,
+    1844
+   ],
+   "sha256": "0f83b98eef21019fd2cdf175a9834d27c38250a1d54a774bb303a3ed04ecf46a",
+   "product_images": "assets/tee-zodiac-cancer.webp (Black) and assets/tee-zodiac-cancer-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-cancer",
+   "name": "Cancer Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-cancer.webp",
+   "artwork_px": [
+    678,
+    1061
+   ],
+   "sha256": "cb6ffda3a280c34454ba471c5e47070fb0d79ca5fba7039a56cc999390bd7e02",
+   "product_images": "assets/tee-zodiac-colour-cancer.webp (Black) and assets/tee-zodiac-colour-cancer-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-leo",
+   "name": "Leo Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-leo.webp",
+   "artwork_px": [
+    1500,
+    1870
+   ],
+   "sha256": "bb3d26d88bfaa2c94d2e75a17aaca9c05b025a79b8dd6b3f84afc8f6374c36e2",
+   "product_images": "assets/tee-zodiac-leo.webp (Black) and assets/tee-zodiac-leo-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-leo",
+   "name": "Leo Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-leo.webp",
+   "artwork_px": [
+    684,
+    1049
+   ],
+   "sha256": "823ef7d1a30984e0f1dfec1e253ab484562724d60ad8ba28400df23f966ca8fc",
+   "product_images": "assets/tee-zodiac-colour-leo.webp (Black) and assets/tee-zodiac-colour-leo-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-virgo",
+   "name": "Virgo Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-virgo.webp",
+   "artwork_px": [
+    1500,
+    1854
+   ],
+   "sha256": "3d8c34f1b5f5075e156ba620dfbde2d37554cf5237a6e643cab4f89dc9b1be74",
+   "product_images": "assets/tee-zodiac-virgo.webp (Black) and assets/tee-zodiac-virgo-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-virgo",
+   "name": "Virgo Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-virgo.webp",
+   "artwork_px": [
+    679,
+    1060
+   ],
+   "sha256": "de6b8207f6b5d9ee9a88443f44842586f3633f375fb3c3ad4497dac277ab47ab",
+   "product_images": "assets/tee-zodiac-colour-virgo.webp (Black) and assets/tee-zodiac-colour-virgo-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-libra",
+   "name": "Libra Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-libra.webp",
+   "artwork_px": [
+    1500,
+    1826
+   ],
+   "sha256": "c573adf69fedd99e966c1da9444861d48098e78cacdecef8a271208b48b45edf",
+   "product_images": "assets/tee-zodiac-libra.webp (Black) and assets/tee-zodiac-libra-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-libra",
+   "name": "Libra Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-libra.webp",
+   "artwork_px": [
+    604,
+    862
+   ],
+   "sha256": "7ae11545053e2f9e8af401a6a5b87c7f740ecf59a7756b04d19cb67e5b8079af",
+   "product_images": "assets/tee-zodiac-colour-libra.webp (Black) and assets/tee-zodiac-colour-libra-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-scorpio",
+   "name": "Scorpio Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-scorpio.webp",
+   "artwork_px": [
+    1500,
+    1848
+   ],
+   "sha256": "64acf387146f2d4342eb450d8cfdd34ccba3f5fba928ddcb539f4c27656ca150",
+   "product_images": "assets/tee-zodiac-scorpio.webp (Black) and assets/tee-zodiac-scorpio-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-scorpio",
+   "name": "Scorpio Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-scorpio.webp",
+   "artwork_px": [
+    574,
+    878
+   ],
+   "sha256": "b1b9aba7e957941b2f6614cb2296b93ac5559852717946015f2e5138a50686de",
+   "product_images": "assets/tee-zodiac-colour-scorpio.webp (Black) and assets/tee-zodiac-colour-scorpio-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-sagittarius",
+   "name": "Sagittarius Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-sagittarius.webp",
+   "artwork_px": [
+    1500,
+    1823
+   ],
+   "sha256": "572992973e486e393121b56cc4da7f21b77571e16e7b83724ecc4307cbaebf9b",
+   "product_images": "assets/tee-zodiac-sagittarius.webp (Black) and assets/tee-zodiac-sagittarius-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-sagittarius",
+   "name": "Sagittarius Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-sagittarius.webp",
+   "artwork_px": [
+    808,
+    1102
+   ],
+   "sha256": "529f6226db5d13a773836caa1f45d945e1b93ef7eff02dc7078dd5ff66699d2e",
+   "product_images": "assets/tee-zodiac-colour-sagittarius.webp (Black) and assets/tee-zodiac-colour-sagittarius-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-capricorn",
+   "name": "Capricorn Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-capricorn.webp",
+   "artwork_px": [
+    1500,
+    1816
+   ],
+   "sha256": "29bb4a22bacd4ba0a2ca59af6c9a8a9a6255400aee1ebad6c777d3512f1d820b",
+   "product_images": "assets/tee-zodiac-capricorn.webp (Black) and assets/tee-zodiac-capricorn-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-capricorn",
+   "name": "Capricorn Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-capricorn.webp",
+   "artwork_px": [
+    600,
+    879
+   ],
+   "sha256": "bf539db63628e557993966421f841ef79180b9fed95f297547ae9fa7dc70bd23",
+   "product_images": "assets/tee-zodiac-colour-capricorn.webp (Black) and assets/tee-zodiac-colour-capricorn-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-aquarius",
+   "name": "Aquarius Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-aquarius.webp",
+   "artwork_px": [
+    1500,
+    1808
+   ],
+   "sha256": "57071d206b87c67f29fb85738945a4b55013d2d8631e3db9f81c1d25b5194e36",
+   "product_images": "assets/tee-zodiac-aquarius.webp (Black) and assets/tee-zodiac-aquarius-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-aquarius",
+   "name": "Aquarius Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-aquarius.webp",
+   "artwork_px": [
+    585,
+    873
+   ],
+   "sha256": "52c1a39ba1cc84424dc5dc5a12d76754d22db0cf34498be6c1a839c042c3c8ef",
+   "product_images": "assets/tee-zodiac-colour-aquarius.webp (Black) and assets/tee-zodiac-colour-aquarius-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-pisces",
+   "name": "Pisces Zodiac Line Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 999,
+   "final_artwork": "assets/final-designs/zodiac-pisces.webp",
+   "artwork_px": [
+    1500,
+    1820
+   ],
+   "sha256": "77a3fc48c9f607e6e65b69241595f4d2d686a8127e9848860d94b826727acc90",
+   "product_images": "assets/tee-zodiac-pisces.webp (Black) and assets/tee-zodiac-pisces-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "zodiac-colour-pisces",
+   "name": "Pisces Zodiac Premium Colour Oversized Tee",
+   "category": "Zodiac",
+   "price_inr": 1299,
+   "final_artwork": "assets/final-designs/zodiac-colour-pisces.webp",
+   "artwork_px": [
+    597,
+    882
+   ],
+   "sha256": "6d79305e251ef138767cfc0e9af9a241e12c4c97f55c803575839955397ee887",
+   "product_images": "assets/tee-zodiac-colour-pisces.webp (Black) and assets/tee-zodiac-colour-pisces-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "ferret-gear-eye",
+   "name": "Ferret Gear Eye Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/ferret-gear-eye.webp",
+   "artwork_px": [
+    2200,
+    1313
+   ],
+   "sha256": "17e60f3596cd23e652f589e8fce06cfc76f9c71ef887b8f5ca61cc0a7c5b32fc",
+   "product_images": "assets/tee-ferret-gear-eye.webp (Black) and assets/tee-ferret-gear-eye-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "mechanical-feather",
+   "name": "Mechanical Feather Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/mechanical-feather.webp",
+   "artwork_px": [
+    1443,
+    2200
+   ],
+   "sha256": "9277023cf999386fd790b0a1b0f785b7caec83dcae8e34261b2e118b8ab61c39",
+   "product_images": "assets/tee-mechanical-feather.webp (Black) and assets/tee-mechanical-feather-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "tiny-robot-balloon",
+   "name": "Tiny Robot Balloon Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/tiny-robot-balloon.webp",
+   "artwork_px": [
+    1101,
+    2200
+   ],
+   "sha256": "56196b529bf9628b4a2565be58063130269eddbf50bb4fd4c843082af51283b1",
+   "product_images": "assets/tee-tiny-robot-balloon.webp (Black) and assets/tee-tiny-robot-balloon-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "owl-gear-face",
+   "name": "Owl Gear Face Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/owl-gear-face.webp",
+   "artwork_px": [
+    1788,
+    2200
+   ],
+   "sha256": "3c6bec8c16bdfa8849d298802207651178f2d7605aa7677ebfa1c2025e8a4557",
+   "product_images": "assets/tee-owl-gear-face.webp (Black) and assets/tee-owl-gear-face-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "paper-plane-stars",
+   "name": "Paper Plane Stars Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/paper-plane-stars.webp",
+   "artwork_px": [
+    1579,
+    2200
+   ],
+   "sha256": "e422d10af1dd8b876b7fcdc7849edab662a4cf5a359f35d594dce8140d727459",
+   "product_images": "assets/tee-paper-plane-stars.webp (Black) and assets/tee-paper-plane-stars-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "cat-moon",
+   "name": "Cat Moon Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/cat-moon.webp",
+   "artwork_px": [
+    1989,
+    2200
+   ],
+   "sha256": "85fb70e091f2359a9410b1486eab238c4fe84da6b3ff72a872eeda5daf17eb06",
+   "product_images": "assets/tee-cat-moon.webp (Black) and assets/tee-cat-moon-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "ferret-burrow-peek",
+   "name": "Ferret Burrow Peek Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/ferret-burrow-peek.webp",
+   "artwork_px": [
+    2200,
+    1766
+   ],
+   "sha256": "1df6fe7ffcfd019a4fd8806255fc48f1e279782956558516cc3184559fc765fc",
+   "product_images": "assets/tee-ferret-burrow-peek.webp (Black) and assets/tee-ferret-burrow-peek-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "mountain-tent",
+   "name": "Mountain Tent Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/mountain-tent.webp",
+   "artwork_px": [
+    2200,
+    1338
+   ],
+   "sha256": "deafb47ef63ace9a4fccee89eaded8a5085f5035667dcfb0424084677f0a39ea",
+   "product_images": "assets/tee-mountain-tent.webp (Black) and assets/tee-mountain-tent-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "mechanical-butterfly",
+   "name": "Mechanical Butterfly Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/mechanical-butterfly.webp",
+   "artwork_px": [
+    2200,
+    1735
+   ],
+   "sha256": "d4f04293f3693c6b107af9fb63532f5f3e2515e00884f488b2b6018bedb1cdce",
+   "product_images": "assets/tee-mechanical-butterfly.webp (Black) and assets/tee-mechanical-butterfly-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "lighthouse",
+   "name": "Lighthouse Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/lighthouse.webp",
+   "artwork_px": [
+    2200,
+    1607
+   ],
+   "sha256": "d1b9e7a22b72635fbfe24b32f871e3715bef5b2994dc31dda1841c7f7dd5d9c2",
+   "product_images": "assets/tee-lighthouse.webp (Black) and assets/tee-lighthouse-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "paper-boat-moon",
+   "name": "Paper Boat Moon Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/paper-boat-moon.webp",
+   "artwork_px": [
+    2200,
+    1755
+   ],
+   "sha256": "706f976001341b6050a829989de5035ec5709c2ab4531b20df812377fa6d07e0",
+   "product_images": "assets/tee-paper-boat-moon.webp (Black) and assets/tee-paper-boat-moon-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  },
+  {
+   "id": "wave-boat",
+   "name": "Wave Boat Oversized Tee",
+   "category": "Quiet Lines",
+   "price_inr": 899,
+   "final_artwork": "assets/final-designs/wave-boat.webp",
+   "artwork_px": [
+    2200,
+    1349
+   ],
+   "sha256": "a5a395a2172f596aa35a50967839364dd0acd07e3c8bcfa26412c13b6edcd29b",
+   "product_images": "assets/tee-wave-boat.webp (Black) and assets/tee-wave-boat-<colour>.webp, each with -400/-800 variants",
+   "status": "final-approved"
+  }
+ ],
+ "cat_sidecar_placement_note": "Cat Sidecar (cat-sidecar) final placement, corrected 2026-12-30: small chest print only, about 64% of the earlier oversized placement (274x167 px on the 1600x2000 product photo, was 428x261), fully inside the left chest with a clear gap from the sleeve seam, centred at the same height as the tail-C mark on the opposite (right) chest. Design/artwork unchanged. Applies to tee-cat-sidecar and tee-cat-detail product photos in all 12 colours, each with -400/-800 variants. Checked 2026-12-30: Cat Sidecar is the only front artwork; the other 55 designs carry only the small tail-C on the front (tee-front), which sits inside the chest and does not reach either sleeve, so no other front print needed shrinking."
 }

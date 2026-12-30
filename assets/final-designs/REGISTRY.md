@@ -19,6 +19,18 @@ strong on every colour. On dark tees (Black, Navy, Maroon, Burgundy,
 Bottle Green) the standing kanji prints cream and both figures carry a
 thin cream rugged edge; the figure itself stays dark.
 
+**Cat Sidecar final placement (corrected 2026-12-30):** `cat-sidecar` is a
+small chest print only — about 64% of the earlier oversized placement
+(274×167 px on the 1600×2000 product photo, was 428×261 reaching the sleeve
+seam), fully inside the left chest with a clear gap from the sleeve seam,
+centred at the same height as the tail-C mark on the opposite (right) chest.
+The design/artwork itself is unchanged. Applies to the `tee-cat-sidecar`
+front and `tee-cat-detail` chest-detail photos in all 12 colours, each with
+`-400` / `-800` variants. Checked the same day: Cat Sidecar is the only
+front artwork — the other 55 designs carry only the small tail-C on the
+front (`tee-front`), inside the chest and clear of both sleeves, so no
+other front print needed shrinking.
+
 | # | Id | Design | Category | Price (₹) | Final artwork | Artwork px |
 |---|----|--------|----------|-----------|---------------|------------|
 | 1 | `sacred-geometry-colour` | Sacred Geometry Oversized Tee | Sacred Geometry | 1,299 | `assets/final-designs/sacred-geometry-colour.webp` | 1981×3000 |
